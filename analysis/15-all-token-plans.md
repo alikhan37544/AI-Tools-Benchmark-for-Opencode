@@ -2,14 +2,14 @@
 
 > **Snapshot: October 26, 2026; spot-updated November 17, 2026.** Extends `13-best-value-coding-plans.md` with every subscription, credit-bundle and pay-as-you-go "token plan" found across GitHub Copilot, Anthropic, OpenAI, Google, Cursor, Windsurf, Kiro, plus the Chinese and aggregator providers. Every figure has a source URL. Confidence: 🟢 verified · 🟡 inferred/relative · 🔴 blocked or unverified.
 >
-> ⚠️ **Nov 17, 2026 spot update (plus Nov 18 GLM-5.3 correction).** AA scores in this file are **v4.3.2 — a retired scale** (AA re-baselined to **v5.0.1** on Nov 3: the Go ceiling is now **Argon 50**, K3.1 Pro 46, Qwen4 Max 43; the cheap tier compressed to 27–29). Req/mo figures are the **frozen heavy mix**; measured-profile capacities from provider-side logs are in [12](./12-opencode-vs-direct.md) (DeepSeek **47,619 measured** (Nov 18 re-pull) vs 32,258 heavy at the same **10×** multiplier; GLM-5.3 **3,331 measured** / 3,720 heavy at **20×**). DeepSeek ZDR is renewed monthly, valid **through Nov 30, 2026**. **Argon retention corrected to 55-day (Nov 18).**
+> ⚠️ **Nov 27, 2026 spot update (current).** AA scores in this file are **v4.3.2 — a retired scale** (re-baselined to **v5.0.2** Nov 24: Argon 51, K3.1 Pro 47, Haiku 37, DS 32, Q3.8 Flash 28). Req/mo figures are the **frozen heavy mix**; measured-profile capacities are in [12](./12-opencode-vs-direct.md) (DeepSeek **46,642 measured** (Nov 27, $0.002144 pinned) vs 32,258 heavy at **10×**; GLM-5.3 **3,227 measured** / 3,720 heavy at **20×**). DeepSeek ZDR is renewed monthly, valid **through Dec 31, 2026**. **Argon 55-day retained; Dec-1 time-bomb** (50% off ends Nov 30 — use-or-lose). **GLM-5.4 + Flash-50%-off (Nov 24–Dec 24) flagged** — second-pool math flagged for recompute, do not re-rank. **Alibaba Token Plan refresh:** Lite $6/20k · Essential $10/45k · Standard $18/80k · Pro $43/200k — still 🔴 Blocked. **Claude Max/Ultra rename (Oct 30)** + Fable 5.2 API cut applied below. **Trae Lite watch-item → [16](./16-cursor-windsurf-ide-plans.md)** (no renumber). **StepFun out-of-stock availability flag** — verify stock.
 
 ## 0. TL;DR — the absolute best deals for India
 
 | Rank | Plan | Price | Why it wins | India? |
 |---|---|---|---|---|
-| **#1** | **OpenCode Go** | **$10/mo** | 32 models, UPI, free floor, highest ceiling (Argon AA 50 on v5.0.1; K3.1 Pro 46), best $/req for mid-tier | 🟢 UPI |
-| **#2** | **DeepSeek Flash direct API** | **$0.15/$0.60 per 1M** (off-peak base; peak 2×) | Cheapest frontier-class API; no subscription; 1M ctx; vision; ZDR through Nov 30, 2026 | 🟢 global |
+| **#1** | **OpenCode Go** | **$10/mo** | API-31 / docs-30 / console-32-stale, UPI, free floor (DS + Hy4-flash + HungerG), highest ceiling (Argon AA 51 on v5.0.2; K3.1 Pro 47), best $/req for mid-tier | 🟢 UPI |
+| **#2** | **DeepSeek Flash direct API** | **$0.15/$0.60 per 1M** (off-peak base; peak 2×) | Cheapest frontier-class API; no subscription; 1M ctx; vision; ZDR through Dec 31, 2026 | 🟢 global |
 | **#3** | **Alibaba Qwen3.7-Flash** | **$0.03/$0.13 per 1M** (Singapore) | Cheapest per-token anywhere; 32K–1M ctx | 🟢 global |
 | **#4** | **Tencent Hy3** | **$0.132/$0.528 per 1M** | Cheapest open-weights coding model; 262K ctx; free GLM models on Z.ai | 🟢 global |
 | **#5** | **Mistral Small 4** | **$0.15/$0.60 per 1M** (90% cache discount) | Dedicated coding model (Codestral $0.30/$0.90); batch 50% off | 🟢 global |
@@ -29,7 +29,7 @@
 
 | Plan | Price | Models / access | Heavy req/mo (profile) | $/req (best model) | India payment | OpenCode? |
 |---|---|---|---|---|---|---|
-| **OpenCode Go** | $10/mo (Plus $40) | 32 Go models + Zen + free | 269 K3.1 Pro · 728 Argon · 4,975 M3.1 Flash · 3,720 GLM-5.3 · 32,258 DS | $0.0372 (K3.1) · $0.0027 (GLM-5.3) · $0.0003 (DS) | 🟢 UPI | 🟢 native |
+| **OpenCode Go** | $10/mo (Plus $40) | API-31/docs-30 + Zen + free | 269 K3.1 Pro · 728 Argon · 4,975 M3.1 Flash · 3,720 GLM-5.3 · 32,258 DS | $0.0372 (K3.1) · $0.0027 (GLM-5.3) · $0.0003 (DS) | 🟢 UPI | 🟢 native |
 | **OpenCode Go Plus** | $40/mo | Same, 4× caps | 4× above | Same | 🟢 UPI | 🟢 native |
 | **GitHub Copilot Pro** | $10/mo | 25+ models (Opus 5.5, GPT-6 Astra, Gemini 4 Argon, Claude Sonnet, Kimi K3, Grok) | ~364 Sonnet 5.5 · ~2,586 GPT-5.6 Luna · ~182 Opus 5.5 | $0.0274 (Sonnet) · $0.0549 (Opus) | 🟡 card/PayPal | 🟢 native (device flow) |
 | **GitHub Copilot Pro+** | $39/mo | Same + premium models (Fable 5, GPT-6 Astra/Sol, Opus 5.5) | ~1,699 Sonnet · ~850 Opus · ~251 Fable/Astra | $0.0229 (Sonnet) · $0.0459 (Opus) | 🟡 card/PayPal | 🟢 native |
@@ -37,8 +37,8 @@
 | **GitHub Copilot Business** | $19/seat/mo | Org pooled, premium catalog minus Sonnet 4.6/GPT-5.4 nano | ~461 Sonnet · ~231 Opus · ~68 Fable/Astra | $0.0412 (Sonnet) · $0.0824 (Opus) | 🟡 Azure subscription | 🟢 native |
 | **GitHub Copilot Enterprise** | $39/seat/mo | Same + priority access, larger pool | ~947 Sonnet · ~473 Opus · ~140 Fable/Astra | $0.0412 (Sonnet) · $0.0824 (Opus) | 🟡 Azure subscription | 🟢 native |
 | **Claude Pro** | $20/mo (or $17 annual) | Claude Opus/Sonnet/Haiku; Claude Code included | ~243 Opus (if spent on API) | $0.0824 (Opus) | 🟡 card only | ❌ subscription creds blocked in OpenCode; use API key |
-| **Claude Max 5x** | $100/mo | 5× Pro; $100/mo API credits | ~1,214 Opus (API credits) | $0.0824 (Opus) | 🟡 card only | ❌ subscription creds blocked |
-| **Claude Max 20x** | $200/mo | 20× Pro; $200/mo API credits | ~2,427 Opus (API credits) | $0.0824 (Opus) | 🟡 card only | ❌ subscription creds blocked |
+| **Claude Max (renamed Oct 30 — was Max 5x)** | $100/mo | 5× Pro; $100/mo API credits | ~1,214 Opus (API credits) | $0.0824 (Opus) | 🟡 card only | ❌ subscription creds blocked |
+| **Claude Ultra (renamed Oct 30 — was Max 20x)** | $200/mo | 20× Pro; $200/mo API credits | ~2,427 Opus (API credits) | 🟡 card only | ❌ subscription creds blocked |
 | **Claude Team Standard** | $20/seat/mo (annual) | 1.25× Pro; pooled weekly | ~304 Opus (per seat) | $0.0824 (Opus) | 🟡 card only | ❌ subscription creds blocked |
 | **Claude Team Premium** | $100/seat/mo (annual) | 6.25× Pro; pooled weekly | ~1,519 Opus (per seat) | $0.0824 (Opus) | 🟡 card only | ❌ subscription creds blocked |
 | **Claude Enterprise** | $20/seat/mo + API usage | Seat = access only; all usage at API rates | Unlimited (API rates) | $0.0824 (Opus) | 🟡 sales-assisted | ❌ subscription creds blocked |
@@ -79,7 +79,7 @@
 | **MiniMax M Plan Go** | $22/mo | M3.1 Flash text only | Opaque (break-even: ~10,945 req/mo) | Unknown | 🟡 Stripe | 🟢 OpenCode-supported |
 | **MiniMax M Plan Explore** | $55/mo (3× Go) | M3.1 Flash text only | Opaque (3× Go) | Unknown | 🟡 Stripe | 🟢 OpenCode-supported |
 | **MiniMax M Plan Build** | $132/mo (7.5× Go) | M3.1 Flash text only | Opaque (7.5× Go) | Unknown | 🟡 Stripe | 🟢 OpenCode-supported |
-| **Alibaba Token Plan** | $6–$68 | Qwen3.8 Max/Flash | — | — | 🔴 Singapore-only | 🔴 blocked India |
+| **Alibaba Token Plan (refresh Nov 27)** | Lite $6/20k · Essential $10/45k · Standard $18/80k · Pro $43/200k | Qwen3.8 Max/Flash | — | — | 🔴 Singapore-only | 🔴 blocked India |
 | **Meta Muse Code** | $5–$200 | Muse Spark | — | — | 🔴 US-first | 🔴 blocked India |
 | **OpenRouter** | No subscription; 5.5% fee on credits | 500+ models, 80+ providers | PAYG | Model price + 5.5% | 🟡 card/AliPay/USDC; UPI via +6% bridge | 🟢 OpenAI-compatible |
 | **Mistral (direct)** | No subscription; PAYG | Mistral Small 4, Codestral, Large 3/4, Ministral 3 | PAYG | $0.15/$0.60 (Small 4) | 🟡 card | 🟢 OpenAI-compatible |
@@ -132,9 +132,9 @@
 
 ### Rank 1: OpenCode Go ($10/mo) — BEST OVERALL
 - **India:** 🟢 UPI, no phone gate, no country restriction
-- **Models:** 32 Go models + Zen + free floor (DS Flash Free, GLM-5.3-Flash Free)
-- **Best $/req:** DeepSeek V4.1 Flash at $0.0003/req (32,258 heavy req/mo; **47,619 at the measured fleet profile**); GLM-5.3 at $0.0027/req (3,720 heavy; 3,331 measured, 20×); M3.1 Flash at $0.0020 (4,975 heavy)
-- **Ceiling:** Argon AA 50 at $0.0137/req (728 req/mo, **55-day retained** — corrected Nov 18) — the Go ceiling on v5.0.1; K3.1 Pro AA 46 at $0.0372 (269 req/mo, privacy-safe).
+- **Models:** API-31/docs-30 + Zen + free floor (DS Flash Free, Hy4 Flash Free, HungerG Free)
+- **Best $/req:** DeepSeek V4.1 Flash at $0.0003/req (32,258 heavy req/mo; **46,642 at the Nov 27 measured fleet profile, $0.002144 pinned**); GLM-5.3 at $0.0027/req (3,720 heavy; 3,227 measured, 20×); M3.1 Flash at $0.0020 (4,975 heavy; 4,905 measured)
+- **Ceiling:** Argon AA 51 at ~$0.0137/req (851 req/mo measured Nov 27, **55-day retained**) — the Go ceiling on v5.0.2; K3.1 Pro AA 47 at $0.0372 (188 req/mo measured Nov 27, privacy-safe). **Argon Dec-1 time-bomb** (50% off ends Nov 30).
 - **Why #1:** Only plan combining a 50-AA ceiling, 32-model breadth, UPI, free floor, and OpenCode-native integration at $10
 - **Weakness:** One shared allowance (pools not additive across models); premium solo-coverage is small; weekly roster churn
 
@@ -142,7 +142,7 @@
 - **India:** 🟢 global endpoint, card/Alipay/WeChat top-up
 - **Price:** $0.15/$0.60 (off-peak base), **2× at peak** (01:00–04:00 & 06:00–10:00 UTC Mon–Fri)
 - **Value:** ~$2.27/1k heavy req off-peak, ~$4.54 at peak — cheapest frontier-class API
-- **ZDR:** Through Nov 30, 2026 (renewed monthly — re-verify)
+- **ZDR:** Through Dec 31, 2026 (renewed monthly — re-verify)
 - **Why #2:** No subscription needed; pay only for what you use; off-peak doubles capacity; 1M context; vision
 - **Weakness:** No bundled allowance; need to manage top-ups; ZDR expiry risk
 
@@ -253,8 +253,8 @@
 ### 4.4 The free tier landscape
 | Free option | Quality (AA v4.3.2, retired scale) | Limits | Training? | India? |
 |---|---|---|---|---|
-| DeepSeek V4.1 Flash Free | AA 39 | Unlimited-ish | No (ZDR) | 🟢 |
-| GLM-5.3-Flash Free | AA 42 | Unlimited-ish | No (ZDR) | 🟢 |
+| DeepSeek V4.1 Flash Free | AA 32 (v5.0.2; 1017 ckpt) | Unlimited-ish | No (ZDR through Dec 31) | 🟢 |
+| GLM-5.3-Flash Free (page-silent removed Nov 27) | AA 28 (v5.0.1) | Removed | — | — |
 | Beam Free | AA 30 | Limited time/regions | No (30-day) | 🟢 (India not excluded) |
 | Groq free tier | gpt-oss-20b/120b | 1,000 req/day | Standard | 🟢 |
 | Z.ai free GLM-4.7-Flash | AA ~? | Free | Not verified | 🟢 |

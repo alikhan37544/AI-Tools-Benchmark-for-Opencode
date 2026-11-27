@@ -174,8 +174,11 @@ Pricing now lives at devin.ai/pricing. Windsurf is rebranded "Devin Desktop."
 - **India:** Yes — Google AI plans are available in India (Pro ₹1,950/mo). Antigravity is a Google product with India support. 🟢
 - **OpenCode compatibility:** Antigravity is an IDE; OpenCode complementary. 🟡
 
+### 3.12b Trae Lite — watch-item (NEW Nov 27, no renumber)
+- **Status:** watch-item only — not ranked, no numbers published in this repo. Track plan price/quota/India availability before comparing with the ranked plans in [13](./13-best-value-coding-plans.md). Do not renumber the existing ranks.
+
 ### 3.12 Bonus: OpenCode itself
-- **Price:** Free (MIT, open source). Optional: OpenCode Go $10/mo (32 curated models, generous limits) or Go Plus $40/mo (higher limits). Zen = pay-as-you-go at API rates. Enterprise = custom (SSO, internal gateway). 🟢 Source: opencode.ai/go.
+- **Price:** Free (MIT, open source). Optional: OpenCode Go $10/mo (API-31 / docs-30 / console-32-stale roster, generous limits) or Go Plus $40/mo (higher limits). Zen = pay-as-you-go at API rates. Enterprise = custom (SSO, internal gateway). 🟢 Source: opencode.ai/go.
 - **Model access (Go):** Kimi K3.1 Pro, MiniMax M3/M3.1 Flash, GPT 6/5.6 Luna, Claude Haiku 5.5, Gemini 4 Argon, GLM-5.3, DeepSeek V4.1 Flash/Pro, Qwen 3.8, Grok 4.7, Muse Spark, and more. No Claude Sonnet/Opus or GPT-5.5 in Go (use Zen/BYOK for those). 🟢
 - **India:** OpenCode is a CLI tool, works globally. Payment for Go via card (Stripe). No UPI mentioned but card works. 🟡
 - **Compatibility:** OpenCode runs in terminal alongside any IDE (Cursor, Windsurf, VS Code). It cannot consume Cursor/Windsurf subscriptions — BYOK or Go/Zen only. Anthropic blocked Claude subscription credentials for third-party tools (Jan 2026), so Claude Pro/Max cannot be used with OpenCode; use API keys. 🟢

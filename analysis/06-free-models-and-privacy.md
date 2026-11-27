@@ -1,8 +1,15 @@
 # 06 — Free Models, Privacy & Local Options
 
-> **Snapshot: October 1, 2026; refreshed October 13, 16, 25, November 17 and 18, 2026.** Data policies change without notice — re-verify before sending client/PHI data. **Nov 17: AA v5.0.1 re-baseline applied** — scores below are v5.0.1 unless labeled (v4.3.2); compare within v5.0.1 only. **Nov 18: Argon 55-day retention correction; M3.1 Flash Free deprecated.**
+> **Snapshot: October 1, 2026; refreshed October 13, 16, 25, November 17, 18 and 27, 2026.** Data policies change without notice — re-verify before sending client/PHI data. **Nov 17: AA v5.0.1 re-baseline applied** — scores below are v5.0.2 unless labeled (v4.3.2 = retired; v5.0.1 superseded Nov 24). **Nov 18: Argon 55-day retention correction; M3.1 Flash Free deprecated. Nov 27: DS ZDR → Dec 31; GLM-5.3-Flash Free page-silent removed; +HungerG Free; LongCat free→paid.**
 >
-> 🆕 **Nov 18 — the important corrections:**
+> 🆕 **Nov 27 — the important corrections (current):**
+> - **DeepSeek ZDR renewed monthly — currently valid through December 31, 2026** (was Nov 30).
+> - **GLM-5.3-Flash Free page-silent removed** (Nov 27) — the zero-retention free floor is now **DeepSeek V4.1 Flash Free + Hy4 Flash Free (+HungerG Free Nov 24, no training)**.
+> - **LongCat free→paid** (LongCat 2.5 Free removed; LongCat-2.5 paid $60/11,400-5h/China-hosted).
+> - **Tidepool / Seaglass / Iceman-Free carry training warnings** — never for client/PHI.
+> - Argon 55-day retention stands (worst on roster); Nov-30 discount expiry is use-or-lose (Dec-1 time-bomb).
+>
+> 🆕 **Nov 18 — history (superseded Nov 27):**
 > - **Gemini 4 Argon retention is 55 days, not 0-day.** Go's privacy table now documents 55-day retention with the footnote "Requests are retained for up to 55 days for abuse monitoring in accordance with Google's Gemini API Terms" (PAYG section corroborates "Google APIs: retained up to 55 days"). Not trained, but **55 days is the worst retention on the Go roster** — every "Argon ZDR / 0-day" claim below is updated. Argon is fine for non-client work; for client/PHI the privacy-safe escalation is **Kimi K3.1 Pro (0-day, not trained, AA 46)**.
 > - **MiniMax M3.1 Flash Free was deprecated Nov 17, 2026** (PAYG deprecated-models table; absent from the live free list). Past-tense below. Free twins that state zero-retention: **DeepSeek V4.1 Flash Free + GLM-5.3-Flash Free** only.
 > - **DeepSeek ZDR is renewed monthly — currently valid through November 30, 2026.**
@@ -26,23 +33,24 @@
 
 | Model | Provider | Zero-retention? | Trained on? | Notes |
 |---|---|---|---|---|
-| **DeepSeek V4.1 Flash Free** ⭐ | DeepSeek | ✅ | ❌ | Free twin of the daily driver (1M ctx, vision). **Not measured on v5.0.1** — the free twin serves the base checkpoint (unmeasured); the 1017 checkpoint scores AA 33. The best zero-retention free workhorse on OpenCode. Limited time. |
-| **GLM-5.3-Flash Free** ⭐ | Zhipu | ✅ | ❌ | **AA 28** (v5.0.1), multimodal-in, MIT lineage. The best free model on the platform and the best free zero-retention pick. Limited time. |
-| **Beam Free** | Reflection AI | ❌ (30-day) | ❌ | 501B/23B MoE, **AA 18** (v5.0.1; was 30 on v4.3.2), Apache-2.0 weights. Limited time + limited regions (**India is not excluded**). 30-day retention, no training. |
-| **LongCat 2.5 Free** 🆕 | — (Go-only SKU) | ✅ (0-day) | ❌ | **NEW Nov 17.** Unmeasured on AA v5.0.1 (Go-only SKU). **China-hosted — needs Regions = Global** (explicit opt-in, like DeepSeek). Unlimited (limited time). |
-| **Hy4 Flash Free** 🆕 | Tencent | ✅ (0-day) | ❌ | **NEW Nov 17.** Unmeasured on AA v5.0.1 (Go-only SKU; paid Hy4 GA = AA 35). Unlimited (limited time). |
-| **Iceman Contributor Free** 🆕 🚩 | — (Go-only SKU) | ❌ | ✅ **TRAINS ON DATA** | **NEW Nov 17.** Unlimited (limited time) **but trained on** — same red flag as Contributor SKUs. Never for client/PHI/credentials/proprietary code. |
+| **DeepSeek V4.1 Flash Free** ⭐ | DeepSeek | ✅ | ❌ | Free twin of the daily driver (1M ctx, vision). **Not measured on v5.0.2** — the free twin serves the base checkpoint (unmeasured); the 1017 checkpoint scores AA 32. The best zero-retention free workhorse on OpenCode. Limited time. |
+| **GLM-5.3-Flash Free** (page-silent removed Nov 27) | Zhipu | — | — | Was AA 28 (v5.0.1) zero-retention pick — use **Hy4 Flash Free** instead. |
+| **Beam Free** | Reflection AI | ❌ (30-day) | ❌ | 501B/23B MoE, **AA 18** (v5.0.2; was 30 on v4.3.2), Apache-2.0 weights. Limited time + limited regions (**India is not excluded**). 30-day retention, no training. |
+| **LongCat 2.5 Free** (removed Nov 27) | — | — | — | Replaced by **LongCat-2.5 paid ($60, 11,400/5h, China-hosted)**. |
+| **Hy4 Flash Free** | Tencent | ✅ (0-day) | ❌ | Unmeasured on AA v5.0.2 (Go-only SKU; paid Hy4 GA = AA 35). Unlimited (limited time). |
+| **HungerG Free (NEW Nov 24)** | — | ✅ (no training) | ❌ | Free for a limited time. Not on AA. |
+| **Iceman Contributor Free** 🚩 | — (Go-only SKU) | ❌ | ✅ **TRAINS ON DATA** | Unlimited (limited time) **but trained on** — same red flag as Contributor SKUs. **Tidepool / Seaglass / Iceman-Free carry training warnings.** Never for client/PHI/credentials/proprietary code. |
 | **Flint 40B Free** 🆕 | stealth/unknown | ❌ (30-day) | ✅ may train | **NEW Oct 25.** 40B-class; data may improve the model. Non-sensitive exploration only. |
 | **MiMo-V2.6-Flash Free** | Xiaomi | ? | ✅ may train | Free-period training may occur — open-source work only. |
 | **Nemotron 3.5 Super VL Free / Nemotron 3 Ultra / 3.5 Lightning Free** | NVIDIA | ❌ logged | ✅ trial terms | Vision/agent trial endpoints; **do not submit personal/confidential data**. |
 | **Big Pickle** | stealth | ❌ | ✅ data used to improve model | Identity unknown (GLM-family audit); high-variance reliability. |
 | **Jev 1.13 Free** | TypeSafe AI | — | — | Structured-decision model, not a chat model. |
 
-**Removed from the free list this cycle:** Space Bunny Free (paid/removed), LongCat 2.5 Preview Free (window ended — it returned as **LongCat 2.5 Free** in November), LL Alpha Free, Muse Spark 1.3 Contributor Free, Exo Free. **Added Nov 17:** LongCat 2.5 Free, Hy4 Flash Free, Iceman Contributor Free.
+**Removed from the free list this cycle (Nov 27):** GLM-5.3-Flash Free (page-silent removed), LongCat 2.5 Free (→paid LongCat-2.5 $60/11,400-5h/China-hosted). History: Space Bunny Free, LongCat 2.5 Preview Free, LL Alpha Free, Muse Spark 1.3 Contributor Free, Exo Free, MiniMax M3.1 Flash Free (deprecated Nov 17). **Added Nov 17:** Hy4 Flash Free, Iceman Contributor Free. **Added Nov 24:** HungerG Free (no training).
 
 **Rules of thumb:**
 - Free + “feedbacks/improve the model” = **do not use for client work, PHI, credentials, or proprietary code**. (Iceman Contributor Free is squarely in this bucket.)
-- **The two ⭐ twins (DeepSeek + GLM) state zero-retention and no training** — clean enough to carry real non-critical work. The old “strong enough (AA 39–42)” framing used v4.3.2 numbers; on **v5.0.1** the floor is lower (GLM-5.3-Flash Free **28**, DeepSeek Free unmeasured — 33 via the 1017 checkpoint) — compare within v5.0.1 only. Still limited-time windows: keep a fallback lane configured.
+- The **DS + Hy4-flash twins (+HungerG)** state zero-retention/no-training — clean enough to carry real non-critical work (GLM-5.3-Flash Free page-silent removed Nov 27; LongCat free→paid). Compare within v5.0.2 only. Still limited-time windows: keep a fallback lane configured.
 - Free models keep working **after your Go limits run out** — they are your floor and a genuinely capable one.
 
 ---
@@ -119,7 +127,7 @@ The economics: the discount (~$1.15 per 1M input tokens) is what Meta effectivel
 | MiMo-V2.6-Pro/Flash paid | OpenCode zero-retention | ✅ |
 | Kimi K3.1 Pro / K3 / K2.7 | Zero-retention per OpenCode; K3 open weights | ✅ (still confirm) |
 | Qwen3.8 Max/Flash, Qwen3.7 Plus | Zero-retention per OpenCode | ✅ |
-| DeepSeek V4.1 Flash / V4 Pro | Zero-retention listed; ZDR agreement **renewed monthly, valid through November 30, 2026** ✅ | ✅ (re-verify after Nov 30) |
+| DeepSeek V4.1 Flash / V4 Pro | Zero-retention listed; ZDR agreement **renewed monthly, valid through December 31, 2026** ✅ | ✅ (re-verify after Dec 31) |
 | **DeepSeek V4.1 Flash Free / GLM-5.3-Flash Free** | **Zero-retention, no training per OpenCode docs** | ✅ for non-critical free work — the safest free options |
 | **LongCat 2.5 Free** 🆕 | **0-day retention, not trained** per Go docs; **China-hosted** (needs Regions = Global opt-in) | ✅ for non-critical work after your own verification — mind the cross-border hosting |
 | **Hy4 Flash Free** 🆕 | **0-day retention, not trained** per Go docs | ✅ for non-critical work |
@@ -167,7 +175,7 @@ Source context: prior local research in this repo’s history; current model rec
 4. Remember that **session titles, plans and summaries** are generated by a small model — they still contain snippets. Some OpenCode deployments use cheap models (often a DeepSeek/Qwen flash) for titles.
 5. Your local OpenCode DB currently stores session content (and is ~39GB on the primary machine). If a client requires it, prune old sessions or use per-project workspaces.
 6. When in doubt, run the sensitive-transform steps on the local model.
-7. **Re-check DeepSeek ZDR after November 30, 2026** — the agreement is renewed monthly with an explicit expiry (currently Nov 30).
+7. **Re-check DeepSeek ZDR after December 31, 2026** — the agreement is renewed monthly with an explicit expiry (currently Dec 31).
 
 ---
 

@@ -1,8 +1,10 @@
 # 08 — Oh My OpenCode (now oh-my-openagent / OmO): The Complete Guide + Go Model Map for Heavy Work
 
 > **Snapshot: October 1, 2026, refreshed October 13, 16, 25 and November 17, 2026.** **Nov 17: AA v5.0.1 re-baseline applied** — every AA score and allowance in the model map (§5) is v5.0.1 / measured profile (heavy mix noted) unless labeled (v4.3.2).
-> **Nov 18 delta:** usage re-based to the Nov 18 pull (**35,013 requests/30d: 3,457 in / 799 out / 198,806 cache-read** — DeepSeek **$0.00210/req → 47,619 req/mo**); **GLM-5.3 caps $15→$200 (Plus $400, Teams $205)** — it is a bulk lane now (3,331 req/mo measured, 20×), not a ration; **Argon retention corrected to 55-day** (worst on roster — privacy-safe escalation is K3.1 Pro). OpenCode **v2.3.2** is latest (v2.3.1: timed-out shell → background, background compaction summary, GPT-6.2 models in ChatGPT picker, plugin updates from Settings, comment-on-selection, read/glob/grep/Code-Mode shapes; v2.3.2: GPT-6.2 prompt caching on Responses routes + webfetch structured-output fix; v1 **1.19.6**); this machine still runs **v2.3.0** (upgrade pending).
-> **Nov 17 delta:** OmO **5.1.75** is current (Nov 16). Since 5.1.48 the theme is **accounts + remote sessions**: `omo login` now signs in (the "accounts aren't available yet" refusal is gone), and the moment it completes it **enables remote sessions for the device** (`omo remote disable` opts out). The thread gateway can **wake a session that is not running** on this or another of your devices (senpi `2026.11.15-2`, device service 0.1.39); memory sync across devices landed with a wave of reliability fixes (5.1.73–5.1.75); computer-use v3 scaffolding keeps landing but is **not user-visible yet**. **OpenCode v2 dual-host support is still NOT shipped:** PR [#9391](https://github.com/code-yeongyu/oh-my-openagent/pull/9391) remains open — the branch has grown to carry the tools/hooks and agents slices (parity matrix at 13 live / 13 todo rows) and an external real-engine harness reports 26/28 checks passing on OpenCode 2.2.7 with two known bridge defects. This machine runs **OpenCode v2.3.0 (v2.3.2 latest — upgrade pending)**, so OmO Ultimate stays v1-only (v1 **1.19.6**) or OmO Native. The model-map advice below is **re-tuned on Nov 17–18: `gemini-4-argon` (AA 50) primary for non-client work (55-day retention), `kimi-k3.1-pro` (AA 46) escalation/fallback AND privacy-safe pick** (upstream's 5.1.47 K3.1 Pro prompts still cover the Kimi rung), MiMo-Pro reasoning slots, free-twin floor.
+> **Nov 27 delta (current):** usage re-based to the Nov 27 pull (**38,901 requests/30d: 3,250 in / 800 out / 207,357 cache-read** — DeepSeek **$0.002144/req pinned → 46,642 req/mo**); **GLM-5.3 bulk lane (3,227 req/mo, 20×)**; **Argon 55-day** (worst on roster — privacy-safe escalation K3.1 Pro AA 47). OpenCode **v2.4.2** latest; this machine runs **v2.4.1**. OmO **5.1.84** current. **Dual-host PAUSED** (see §Nov 27 status). Free floor: DS + Hy4-flash + HungerG.
+> **Nov 18 delta (history — superseded Nov 27):** usage was the Nov 18 pull (**35,013 requests/30d: 3,457 in / 799 out / 198,806** — DeepSeek **$0.00210/req → 47,619 req/mo**); **GLM-5.3 caps $15→$200** — bulk lane (3,331 req/mo, 20×); **Argon 55-day**. OpenCode **v2.3.2** was latest; this machine ran **v2.3.0**.
+> **Nov 27 delta:** OmO **5.1.84** is current. **Dual-host PAUSED** — PR [#9391](https://github.com/code-yeongyu/oh-my-openagent/pull/9391) (correct repo: code-yeongyu/oh-my-openagent) is on hold, not merged; OmO Ultimate stays v1-only (v1 **1.19.6**) or OmO Native on v2. This machine runs **OpenCode v2.4.1 (v2.4.2 latest)**.
+> **Nov 17 delta (history):** OmO **5.1.75** was current (Nov 16). Since 5.1.48 the theme is **accounts + remote sessions**: `omo login` now signs in (the "accounts aren't available yet" refusal is gone), and the moment it completes it **enables remote sessions for the device** (`omo remote disable` opts out). The thread gateway can **wake a session that is not running** on this or another of your devices (senpi `2026.11.15-2`, device service 0.1.39); memory sync across devices landed with a wave of reliability fixes (5.1.73–5.1.75); computer-use v3 scaffolding keeps landing but is **not user-visible yet**. **OpenCode v2 dual-host support is still NOT shipped:** PR [#9391](https://github.com/code-yeongyu/oh-my-openagent/pull/9391) remains open — the branch has grown to carry the tools/hooks and agents slices (parity matrix at 13 live / 13 todo rows) and an external real-engine harness reports 26/28 checks passing on OpenCode 2.2.7 with two known bridge defects. This machine runs **OpenCode v2.3.0 (v2.3.2 latest — upgrade pending)**, so OmO Ultimate stays v1-only (v1 **1.19.6**) or OmO Native. The model-map advice below is **re-tuned on Nov 27: `gemini-4-argon` (AA 51) primary for non-client work (55-day retention), `kimi-k3.1-pro` (AA 47) escalation/fallback AND privacy-safe pick** (upstream's 5.1.47 K3.1 Pro prompts still cover the Kimi rung), MiMo-Pro reasoning slots, free floor (DS + Hy4-flash + HungerG).
 > **Oct 25 delta:** OmO **5.1.48** was current Oct 25. **5.1.47 added Kimi K3.1 Pro-specific Sisyphus/Atlas prompts** — upstream now handles the AA 55.1 (v4.3.2-era; 46 on v5.0.1) model that replaced K3 at the top of the Go roster. **5.1.48** shipped the `senpi 2026.10.25-2` engine, cut the 748-skill startup from **83s to 1.4s**, and added **nested task session trees** (child work is grouped under its parent instead of flooding the session list). **Gemini 4 Argon is now `gemini-4-argon` at $2/$10/$0.10 with a $30 cap and is documented ZDR/not trained** — the old Contributor caveat is withdrawn; **Step 5 is paid at a $15 cap** (4× promo ended); **LongCat 2.5 Preview Free is gone** (it returned as LongCat 2.5 Free in November). Primary sources: [code-yeongyu/oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent), [omo.dev/docs](https://omo.dev/docs), [OpenCode V2 migration issue #6169](https://github.com/code-yeongyu/oh-my-openagent/issues/6169), [opencode.ai/docs](https://opencode.ai/docs/) + [opencode.ai/v2/docs](https://opencode.ai/v2/docs/).
 > **Naming (important):** the project renamed to **oh-my-openagent (OmO)**. The npm package is still `oh-my-opencode` (dual-published); install with `bunx oh-my-openagent install`. Do NOT `bunx omo` — unrelated package by a different author. Config files accept both `oh-my-openagent.json[c]` and legacy `oh-my-opencode.json[c]`.
 
@@ -18,7 +20,7 @@
 
 Non-interactive install: `bunx oh-my-openagent install --no-tui --platform=opencode …`. Requires OpenCode ≥1.4.0 (use **v1.18.x–1.19.x**, never v2 for Ultimate). Verify with `bunx oh-my-openagent doctor --verbose` — it prints the effective version, resolved models per slot, and capability fallbacks.
 
-⚠️ **Version-channel trap (updated Nov 17):** latest is **5.1.75** (Nov 16); npm `oh-my-openagent` still serves the stale **4.19.4** Ultimate channel. 5.x ships via **GitHub releases / `omo-ai` / unpkg**. If `doctor` reports 4.x, you installed the stale channel — reinstall from GitHub. `omo login` now signs in and enables remote sessions for the device (the old "accounts aren't available yet" refusal is gone); `senpi 2026.11.15-2` is the matching native engine build.
+⚠️ **Version-channel trap (updated Nov 27):** latest is **5.1.84**; npm `oh-my-openagent` still serves the stale **4.19.4** Ultimate channel. 5.x ships via **GitHub releases / `omo-ai` / unpkg**. If `doctor` reports 4.x, you installed the stale channel — reinstall from GitHub. `omo login` now signs in and enables remote sessions for the device (the old "accounts aren't available yet" refusal is gone); `senpi 2026.11.15-2` is the matching native engine build.
 
 Config locations (4.x legacy): project `.opencode/oh-my-opencode.json` > user `~/.config/opencode/oh-my-opencode.json`. New unified (5.x): `~/.omo/omo.jsonc` + `.omo/omo.jsonc`, with `[opencode]` / `[native]` / `[codex]` blocks and `profiles.<name>` layers. A migration engine imports legacy configs once (`oh-my-openagent config migrate --dry-run`).
 
@@ -64,7 +66,7 @@ Go-relevant fallback rungs already in upstream chains: `plan-consultant` → **k
 
 ### 3b. Upstream default chains, verbatim (5.1.x, Oct 25 — override only what you must)
 
-These are the exact fallback chains from upstream `configuration.md` / `omo-json.md`. Profiles: `daily-normal` = `claude-opus-5-5 (medium) → kimi-k3 (max) → glm-5.3 (max)`; `daily-heavy` = `claude-fable-5-1 (xhigh)`. **New in 5.1.34:** `gemini-4-argon (high)` sits directly ahead of the previous pro rung in the oracle/momus/plan-reviewer chains (GPT heads keep first place). **New in 5.1.47: K3.1 Pro-specific Sisyphus/Atlas prompts** — upstream's Kimi rungs now have a prompt path tuned for `kimi-k3.1-pro`. On Go, K3.1 Pro **strictly dominates K3** (AA 46 vs 17@low — K3 is unscored at max on v5.0.1; 191 vs 155 measured req/mo, same $15 cap), so the configs below pin K3.1 Pro with K3 as the fallback.
+These are the exact fallback chains from upstream `configuration.md` / `omo-json.md`. Profiles: `daily-normal` = `claude-opus-5-5 (medium) → kimi-k3 (max) → glm-5.3 (max)`; `daily-heavy` = `claude-fable-5-1 (xhigh)`. **New in 5.1.34:** `gemini-4-argon (high)` sits directly ahead of the previous pro rung in the oracle/momus/plan-reviewer chains (GPT heads keep first place). **New in 5.1.47: K3.1 Pro-specific Sisyphus/Atlas prompts** — upstream's Kimi rungs now have a prompt path tuned for `kimi-k3.1-pro`. On Go, K3.1 Pro **strictly dominates K3** (AA 47 vs 17@low — K3 is unscored at max on v5.0.2; 188 vs 152 measured req/mo, same $15 cap held), so the configs below pin K3.1 Pro with K3 as the fallback.
 
 | Slot | Upstream chain (first = default) |
 |---|---|
@@ -116,32 +118,32 @@ Today you run `deepseek-v4.1-flash` and hand-write prompts like *"spin up 3 agen
 
 ## 5. Go model map for VERY heavy work (the money section)
 
-OMO multiplies volume: one `ultrawork` fans out to main + researchers + workers + verifier + retries — **plan for 3–5× requests vs single-agent, 6–12× for `mass ulw` / Team Mode / Ralph loops**. Divide every allowance below by ~4 for OMO-week planning. Numbers use the **measured fleet profile** (3,457 in / 799 out / 198,806 cache-read per request — 35,013 provider-side requests, Nov 18 pull); the frozen heavy mix (7.8k in / 1.1k out / 146k cache) is the conservative secondary and vendor (Console-published) estimates are ~3–7× lighter (see `04`).
+OMO multiplies volume: one `ultrawork` fans out to main + researchers + workers + verifier + retries — **plan for 3–5× requests vs single-agent, 6–12× for `mass ulw` / Team Mode / Ralph loops**. Divide every allowance below by ~4 for OMO-week planning. Numbers use the **measured fleet profile** (3,250 in / 800 out / 207,357 cache-read per request — 38,901 provider-side requests, Nov 27 pull; DS $0.002144/req pinned); the frozen heavy mix (7.8k in / 1.1k out / 146k cache) is the conservative secondary (labeled history).
 
-**Rule 0:** the orchestrator (Sisyphus primary) is the ONE slot where intelligence matters most. Use **`gemini-4-argon` (high)**: **AA 50 — the Go ceiling** — plus Vals launch 69.24% (#1 Go agentic), not trained but **55-day retained (worst on roster — non-client work only)**, **862 req/mo** measured (728 heavy), and 50%-off through Nov 30. It is also an upstream rung (5.1.34). Escalation/fallback: **`kimi-k3.1-pro` (max)** (AA 46, **191 req/mo** measured / 269 heavy) — the upstream Kimi rung with **5.1.47 K3.1 Pro-specific Sisyphus/Atlas prompts**; use it for 1M-ctx/Max-effort work, for client/PHI planning, or if Argon orchestration degrades (Argon has no Sisyphus-specific prompt path). Everything else is negotiable. Community reports agree: Kimi K2.6/K3/K3.1 "behaves very similarly to Claude"; weak primaries (Haiku/Flash/free) cause delegation loops and half-finished work.
+**Rule 0:** the orchestrator (Sisyphus primary) is the ONE slot where intelligence matters most. Use **`gemini-4-argon` (high)**: **AA 51 — the Go ceiling** — plus Vals repriced Nov-21, not trained but **55-day retained (worst on roster — non-client work only)**, **851 req/mo** measured (728 heavy), and 50%-off through Nov 30 (use-or-lose). It is also an upstream rung (5.1.34). Escalation/fallback: **`kimi-k3.1-pro` (max)** (AA 47, **188 req/mo** measured / 269 heavy) — the upstream Kimi rung with **5.1.47 K3.1 Pro-specific Sisyphus/Atlas prompts**; use it for 1M-ctx/Max-effort work, for client/PHI planning, or if Argon orchestration degrades (Argon has no Sisyphus-specific prompt path). Everything else is negotiable. Community reports agree: Kimi K2.6/K3/K3.1 "behaves very similarly to Claude"; weak primaries (Haiku/Flash/free) cause delegation loops and half-finished work.
 
 **Shared-budget warning:** several slots below share one model's allowance (e.g. Config B runs ultrabrain + deep + architect all on `mimo-v2.6-pro`). OMO-week math per slot assumes the full allowance — divide further when slots share. Free slots (`glm-5.3-flash-free`, `deepseek-v4.1-flash-free`, `beam-free`) share nothing and cost $0 while their windows last.
 
 | OMO slot | Best Go pick | Reasoning | Allowance math |
 |---|---|---|---|
-| **sisyphus primary** | **gemini-4-argon, high** (escalation/fallback: kimi-k3.1-pro max) | AA 50 = Go ceiling + Vals #1 Go (launch 69.24%), not trained but 55-day retained; upstream rung since 5.1.34 | $30 tier: 431/wk, 862/mo measured (364/728 heavy) → **~108 OMO-req/wk**. Ration it: primary does planning/delegation, not bulk reads. Non-client only. Escalation: kimi-k3.1-pro (96/wk, 191/mo measured → ~24 OMO-req/wk; privacy-safe) |
-| **plan-consultant (Metis)** | **kimi-k3.1-pro, max** | Upstream Kimi rung + 5.1.47 K3.1 Pro prompts; gap analysis needs Claude-like | 96/wk, 191/mo measured → **~24 OMO-req/wk** — shares K3.1 Pro's budget with the escalation rung, keep consults tight |
+| **sisyphus primary** | **gemini-4-argon, high** (escalation/fallback: kimi-k3.1-pro max) | AA 51 = Go ceiling + Vals repriced Nov-21, not trained but 55-day retained; upstream rung since 5.1.34 | $30 tier: ~851/mo measured (728 heavy) → **~108 OMO-req/wk**. Ration it: primary does planning/delegation, not bulk reads. Non-client only. Escalation: kimi-k3.1-pro (~188/mo measured → ~24 OMO-req/wk; privacy-safe) |
+| **plan-consultant (Metis)** | **kimi-k3.1-pro, max** | Upstream Kimi rung + 5.1.47 K3.1 Pro prompts; gap analysis needs Claude-like | ~188/mo measured → **~24 OMO-req/wk** — shares K3.1 Pro's budget with the escalation rung, keep consults tight |
 | **ultrabrain / deep-high / unspecified-low** | **mimo-v2.6-pro, max** | AA 30 (v5.0.1); matches upstream 2nd rung | $15 tier: 2,569/wk, 5,138/mo measured (1,537/3,074 heavy) → **~642 OMO-req/wk** |
 | **unspecified-high / artistry / deep executor** | **glm-5.3, max** | AA 32, Claude-like; upstream 2nd/3rd rung | $200 tier: 1,666/wk, 3,331/mo measured (1,860/3,720 heavy) → **~416 OMO-req/wk**. Bulk lane now — spend freely |
 | **oracle / architect consults** | **grok-4.7, xhigh** (fallback mimo-v2.6-pro) | AA 35; upstream rung; consults are low-volume | 68/wk, 135/mo measured (79/158 heavy) → **~17 OMO consults/wk** |
 | **plan-reviewer** | **glm-5.3, max** (bulk alt: glm-5.3-flash high) | Review needs teeth; flash variant for volume | same as above (bulk lane now) / 4,359/wk (you) for flash |
 | **librarian** | **mimo-v2.6-flash, low** (fallback deepseek-v4.1-flash max) | Docs/OSS grep needs AA ~27, not the 46+ tier | 23,728/wk, 47,455/mo measured (16,586/33,171 heavy) → **~5,932 OMO-req/wk** |
-| **explore** | **deepseek-v4.1-flash, max** (alt: claude-haiku-5-5 medium) | Upstream has deepseek-flash rung; AA 33 (1017 ckpt; base unmeasured on v5.0.1) | 23,810/wk, 47,619/mo measured (16,129/32,258 heavy) → **~5,950 OMO-req/wk** |
+| **explore** | **deepseek-v4.1-flash, max** (alt: claude-haiku-5-5 medium) | Upstream has deepseek-flash rung; AA 32 (1017 ckpt; base unmeasured on v5.0.2) | ~46,642/mo measured (32,258 heavy) → **~5,950 OMO-req/wk** |
 | **free bulk coding** | **glm-5.3-flash-free, high** (alt: deepseek-v4.1-flash-free) | AA 28 zero-retention at $0 (DS free unmeasured on v5.0.1 — 33 via 1017 ckpt); Step 5's free window ended | unlimited (free window) → **unlimited OMO-req/wk** |
 | **visual-engineering** | **kimi-k3, max** (bulk CSS: glm-5.3-flash) | Upstream visual chain ends at kimi-k3 (Design Arena #3 — not an AA pick; K3 is unscored at max, 17@low) | ration; flash does 4,359/wk (you) |
 | **multimodal-looker** | **deepseek-v4.1-flash, max** | Native vision on the daily driver; retired vision-exp route merged into V4.1 | shares explore budget |
-| **quick** | **claude-haiku-5-5, low/medium** (alt: mimo-v2.6-flash low) | Fastest Claude (AA 36 max — best cheap lab model); Sonnet-class coding in Copilot tests; upstream quick tail is Haiku-class | ~2,234/wk at ≤100K context (you, the subagent option) → **~559 OMO-req/wk** (measured 170k-prompt mix bills >100K: 447/wk) |
+| **quick** | **claude-haiku-5-5, low/medium** (alt: mimo-v2.6-flash low) | Fastest Claude (AA 37 max — best cheap lab model); Sonnet-class coding in Copilot tests; upstream quick tail is Haiku-class | ~2,191/wk at ≤100K context (you, the subagent option) → **~548 OMO-req/wk** (measured 170k-prompt mix bills >100K: ~438/wk) |
 | **writing** | **glm-5.3-flash, low** | AA 28 prose at volume (avoid Contributor for client docs — trains on data) | 4,359/wk (you) |
 | **deep-low bulk research** | **glm-5.3-flash-free, high** (alt: deepseek-v4.1-flash-free / beam-free) | AA 28 zero-retention at $0 — the new value bulk lane (Step 5 is paid now) | unlimited (free window) |
 
 ### Config A — HEAVY-MAX: maximum intelligence, everything maxed (burst-oriented, ~2–4 heavy days)
 
-No compromises: the smartest validated Go pick per slot, every reasoning dial at maximum, verbosity guards on (see effort table below). Session model (Sisyphus primary): **`opencode-go/gemini-4-argon` at `high`** (AA 50 ceiling, 55-day retention — non-client only) — escalation/fallback **`opencode-go/kimi-k3.1-pro` at `max`** (the 5.1.47 Kimi prompts cover it). Paste into `~/.omo/omo.jsonc` (5.x):
+No compromises: the smartest validated Go pick per slot, every reasoning dial at maximum, verbosity guards on (see effort table below). Session model (Sisyphus primary): **`opencode-go/gemini-4-argon` at `high`** (AA 51 ceiling, 55-day retention — non-client only) — escalation/fallback **`opencode-go/kimi-k3.1-pro` at `max`** (the 5.1.47 K3.1 Pro-specific Sisyphus/Atlas prompts cover it). Paste into `~/.omo/omo.jsonc` (5.x):
 
 ```jsonc
 {
@@ -174,16 +176,16 @@ No compromises: the smartest validated Go pick per slot, every reasoning dial at
   }
 }
 // Look_at vision: opencode-go/deepseek-v4.1-flash (native vision). Final visual verify: opencode-go/qwen3.8-max (OSWorld #1, rationed ~8/day).
-// Optional add (non-client work only): set "architect" to opencode-go/gemini-4-argon (high) — upstream rung since 5.1.34, not trained but 55-day retained; shares the primary's 862 req/mo budget.
+// Optional add (non-client work only): set "architect" to opencode-go/gemini-4-argon (high) — upstream rung since 5.1.34, not trained but 55-day retained; shares the primary's 851 req/mo budget.
 ```
 
-Maxed-out notes: Kimi `max` on K3 is unscored on v5.0.1 (the only K3 score is 17 @low — measurement-artifact risk, don't over-read) and costs ~1.74× low — always `max`, temp 1.0, never switch models/effort mid-session (kills cache + quality). Argon `high` is the AA 50 ceiling and the primary; K3.1 Pro (AA 46) is the escalation ration on max. Grok `xhigh` needs `textVerbosity:low` (xhigh burns ~81K output tokens/task otherwise). Haiku `max` = AA 36 (vs 25 med, 19 low) — worth it here, not for volume. MiMo-Pro: any effort level behaves identically, keep max. Qwen Max `xhigh`, DS effort 100, Step `high`, GLM-5.3 `max` (default, can't disable thinking).
+Maxed-out notes: Kimi `max` on K3 is unscored on v5.0.2 (the only K3 score is 17 @low — measurement-artifact risk, don't over-read) and costs ~1.74× low — always `max`, temp 1.0, never switch models/effort mid-session (kills cache + quality). Argon `high` is the AA 51 ceiling and the primary; K3.1 Pro (AA 47) is the escalation ration on max. Grok `xhigh` needs `textVerbosity:low` (xhigh burns ~81K output tokens/task otherwise). Haiku `max` = AA 37 (vs 25 med, 19 low) — worth it here, not for volume. MiMo-Pro: any effort level behaves identically, keep max. Qwen Max `xhigh`, DS effort 100, Step `high`, GLM-5.3 `max` (default, can't disable thinking).
 
 OMO-week budget (measured profile, weekly ÷ 4): primary Argon ~108 (non-client only) · K3.1 Pro escalation/consults ~24 · mimo-pro slots ~642 shared across ultrabrain/deep/unspecified-low · glm-5.3 slots ~416 shared (bulk lane now) · grok consults ~17 · Qwen Max verify ~26 shared with nothing (dedicated) · DS explore ~5,950 · mimo-flash ~5,932 · haiku-max (burns faster than the ~559 med estimate — watch it) · glm-flash writing (draws from the 1,090 pool). **5h burst ceilings:** Argon 172, K3.1 Pro 38, K3 31, mimo-pro 1,028, GLM-5.3 666, Grok 27 per 5h — a maxed Ralph afternoon can dent K3.1 Pro's 5h window (GLM-5.3's is now 13× roomier); that is what Config B fixes.
 
 ### Config B — VALUE-8H: maximum intelligence, minimum cost (best bang for buck — start here)
 
-Intelligence first, priced for **8 hours of intermittent heavy programming per day**. Same premium-primary doctrine (the one slot where intelligence decides everything) — now **`gemini-4-argon` (AA 50)** rationed to **~29 plans/consults per day** (862 req/mo measured), planning/delegation only, never bulk; **`kimi-k3.1-pro` (AA 46, ~6/day)** is the escalation + plan-consultant rung (5.1.47 K3.1 Pro prompts). The value masterstroke: **`deep-low` runs on `glm-5.3-flash-free` (AA 28, zero-retention, $0)** — your old manual-DeepSeek bulk lane, now free and cleaner (the free DeepSeek twin is the alternate). Only one paid premium besides the primary: `mimo-v2.6-pro` (AA 30 at $0.00292/req measured) for reasoning; review/artistry/volume drop to `glm-5.3-flash`; consults move from Grok to mimo-pro (saves the $15 Grok allowance entirely):
+Intelligence first, priced for **8 hours of intermittent heavy programming per day**. Same premium-primary doctrine (the one slot where intelligence decides everything) — now **`gemini-4-argon` (AA 51)** rationed to **~28 plans/consults per day** (851 req/mo measured), planning/delegation only, never bulk; **`kimi-k3.1-pro` (AA 47, ~6/day)** is the escalation + plan-consultant rung (5.1.47 K3.1 Pro prompts). The value masterstroke: **`deep-low` runs on `hy4-flash-free` (zero-retention, $0)** — your old manual-DeepSeek bulk lane, now free and cleaner (the free DeepSeek twin / HungerG are the alternates; GLM-5.3-Flash Free page-silent removed Nov 27). Only one paid premium besides the primary: `mimo-v2.6-pro` (AA 30 at $0.00286/req measured) for reasoning; consults move from Grok to mimo-pro (saves the $15 Grok allowance entirely):
 
 ```jsonc
 {
@@ -218,9 +220,9 @@ Intelligence first, priced for **8 hours of intermittent heavy programming per d
 }
 ```
 
-Why this wins: the orchestrator is the AA 50 ceiling (Argon; the 5.1.47 K3.1 Pro prompts cover the escalation/consult rung), reasoning stays AA 30 (cheapest frontier-class per call), and ~70% of OMO volume (deep-low, explore, librarian, quick, writing) runs at $0–$0.003/req. The mimo-pro allowance (~180/day shared across ultrabrain/deep-high/unspecified/architect) covers an 8h heavy day because consults are low-volume by design.
+Why this wins: the orchestrator is the AA 51 ceiling (Argon; the 5.1.47 K3.1 Pro prompts cover the escalation/consult rung), reasoning stays AA 30 (cheapest frontier-class per call), and ~70% of OMO volume (deep-low, explore, librarian, quick, writing) runs at $0–$0.003/req. The mimo-pro allowance (~175/day shared across ultrabrain/deep-high/unspecified/architect) covers an 8h heavy day because consults are low-volume by design.
 
-**8h daily budgets (monthly ÷ 30, measured profile):** Argon ~29/day (non-client only) — when spent, escalate to K3.1 Pro ~6/day, then drop to the free GLM-5.3-Flash lane (AA 28, zero-retention) for the rest of the day; mimo-pro ~171/day shared; GLM-Flash ~291/day; DS ~1,590/day; haiku-medium ~149/day (AA 25 at medium — flip to max/AA 36 only for hard quick tasks); mimo-flash ~1,582/day; free twins ∞. A heavy 8h day burns roughly: 10–20 Argon + 4–6 K3.1 Pro + 60–100 mimo-pro + 200–400 Flash-tier + unlimited free twins — inside every cap with margin.
+**8h daily budgets (monthly ÷ 30, measured profile, Nov 27 triple):** Argon ~28/day (non-client only) — when spent, escalate to K3.1 Pro ~6/day, then drop to the free Hy4-flash lane (zero-retention) for the rest of the day; mimo-pro ~175/day shared; GLM-Flash ~281/day; DS ~1,555/day; haiku-medium ~146/day (AA 25 at medium — flip to max/AA 37 only for hard quick tasks); mimo-flash ~1,588/day; free floor ∞. A heavy 8h day burns roughly: 10–20 Argon + 4–6 K3.1 Pro + 60–100 mimo-pro + 200–400 Flash-tier + unlimited free floor — inside every cap with margin.
 
 ### Config C — ECO-24: super-duper min cost with best intelligence, runs 24/7 and never runs out
 
@@ -287,15 +289,15 @@ Honest limits of C: the free GLM lane is **not validated as a Sisyphus primary**
 
 | Model | Max-quality setting | Cost vs default | Critical flags |
 |---|---|---|---|
-| Kimi K3.1 Pro | `max` (low/high/max; always reasons) | AA 46; 191 req/mo measured (269 heavy) | 1M ctx, vision; 5.1.47 Sisyphus/Atlas prompts; temp 1.0; keep full reasoning history |
+| Kimi K3.1 Pro | `max` (low/high/max; always reasons) | AA 47; 188 req/mo measured (269 heavy) | 1M ctx, vision; 5.1.47 Sisyphus/Atlas prompts; temp 1.0; keep full reasoning history |
 | Kimi K3 (fallback) | `max` (low/high/max only, always reasons) | unscored at max on v5.0.1 (17 @low only); ~1.74× cost vs low | temp 1.0, return full `reasoning_content` every turn, never switch model/effort mid-session |
 | MiMo-V2.6-Pro | any level on (none=off; all others identical) | no max gain — keep max | temp/top_p forced 1.0; keep reasoning across tool turns |
 | GLM-5.3 | `max` (default; thinking can't be disabled) | baseline | — |
-| **Gemini 4 Argon** | `high` (upstream rung; AA shows no max effort — High/Medium only) | **AA 50 — Go ceiling; not trained BUT 55-day retained**; 862 req/mo measured | non-client work only without a contract check; slow (~57s median consult) |
+| **Gemini 4 Argon** | `high` (upstream rung; AA shows no max effort — High/Medium only) | **AA 51 — Go ceiling; not trained BUT 55-day retained**; 851 req/mo measured | non-client work only without a contract check; slow (~57s median consult) |
 | Grok 4.7 | `xhigh` | ~81K output tokens/task at xhigh | **mandatory `textVerbosity:low`**; never set presence/frequency penalty or stop (400s); >200K prompt doubles rates |
 | Qwen3.8 Max | `xhigh` (default; high/max are aliases) | thinking billed as output, 262K budget | temp 1.0 / top_p 0.95 in thinking |
 | DeepSeek V4.1 Flash | effort 100 (1–100; default high=75) | scales linearly-ish | evals use temp 1.0 / top_p 0.95 |
-| Claude Haiku 5.5 | `max` → AA 36 (xhigh 35, high 30, **med 25 default**, low 19) | 440M-token verbosity at max | **omit temp/top_p/top_k entirely** (≠1/≠0.99 = 400); max only where AA 36 matters |
+| Claude Haiku 5.5 | `max` → AA 37 (xhigh 35, high 30, **med 25 default**, low 19) | 440M-token verbosity at max | **omit temp/top_p/top_k entirely** (≠1/≠0.99 = 400); max only where AA 37 matters |
 | Step 5 (paid) | `high` (= max; low/med/high) | $15/mo cap (4× promo ended) | medium is default; high for code; open weights available |
 
 ### Slot budget math: sustained 24/7 rate vs 8h daily budget (your profile)
@@ -304,24 +306,24 @@ Rule: **monthly ÷ 730h is the binding sustained rate** for every paid model (ti
 
 | Model | $/req | 5h / wk / mo | Sustained/h (24/7) | 8h-day budget | Role in configs |
 |---|---|---|---|---|---|
-| GLM-5.3-Flash Free / DS V4.1 Flash Free | $0 | ∞ | ∞ | ∞ | **B/C free lanes (zero-retention)** |
+| Hy4 Flash Free / DS V4.1 Flash Free / HungerG Free | $0 | ∞ | ∞ | ∞ | **B/C free lanes (zero-retention/no-training)** |
 | Beam Free | $0 | ∞ | ∞ | ∞ | free overflow (no training, 30-day) |
-| Muse Spark 1.3* | $0.00090 | 13,287 / 33,219 / 66,437 | 91 | 2,215 | not assigned (trains on data) |
-| MiMo-V2.6-Flash | $0.00126 | 9,491 / 23,728 / 47,455 | 65 | 1,582 | explore/librarian/quick volume |
-| DeepSeek V4.1 Flash | $0.00210 | 9,524 / 23,810 / 47,619 | 65 | 1,587 | explore/looker, B/C day shift |
-| LongCat-2.0 | $0.00296 | 4,053 / 10,133 / 20,266 | 28 | 675 | C overflow lane |
-| Claude Haiku 5.5 (>100K) | $0.01679 | 179 / 447 / 893 | 1.2 | 30 | measured 170k-prompt mix bills this tier |
-| Claude Haiku 5.5 (≤100K) | $0.00336 | 893 / 2,234 / 4,467 | 6.1 | 149 | quick (med AA 25; max AA 36) — the subagent-context option |
-| Qwen3.8 Flash | $0.00507 | 1,182 / 2,956 / 5,911 | 8.1 | 197 | C overflow lane |
-| GLM-5.3-Flash | $0.00688 | 1,744 / 4,359 / 8,718 | 12 | 291 | review/writing/C-reasoning |
-| MiMo-V2.6-Pro | $0.00292 | 1,028 / 2,569 / 5,138 | 7.0 | 171 | A/B reasoning (shared) |
-| Step 5 (paid) | $0.02549 | 118 / 294 / 588 | 0.81 | 20 | B/C paid quality step-up |
-| Gemini 4 Argon | $0.03478 | 172 / 431 / 862 | 1.2 | 29 | **A/B primary (non-client; 55-day)** + hard consults |
-| Kimi K3.1 Pro | $0.07867 | 38 / 96 / 191 | 0.26 | 6.4 | A/B escalation + plan-consultant (5.1.47 prompts) |
-| Kimi K3 (fallback) | $0.09700 | 31 / 78 / 155 | 0.21 | 5.2 | primary fallback |
-| GLM-5.3 | $0.06004 | 666 / 1,666 / 3,331 | 4.6 | 111 | A review/artistry (+B overflow — bulk lane now) |
-| Qwen3.8 Max | $0.07391 | 41 / 102 / 203 | 0.28 | 6.8 | A visual verify |
-| Grok 4.7 | $0.11111 | 27 / 68 / 135 | 0.18 | 4.5 | A consults |
+| Muse Spark 1.3* | $0.00090 | 13,338 / 33,344 / 66,688 | 91 | 2,223 | not assigned (trains on data) |
+| MiMo-V2.6-Flash | $0.00126 | 9,527 / 23,817 / 47,634 | 65 | 1,588 | explore/librarian/quick volume |
+| DeepSeek V4.1 Flash | $0.002144 | 9,328 / 23,321 / 46,642 | 65 | 1,555 | explore/looker, B/C day shift |
+| LongCat-2.5 paid | $0.00318 | 3,775 / 9,437 / 18,873 | 26 | 629 | C overflow lane ($60/11,400-5h, China-hosted; replaces removed LongCat-2.0) |
+| Claude Haiku 5.5 (>100K) | $0.017118 | 175 / 438 / 876 | 1.2 | 29 | measured 170k-prompt mix bills this tier |
+| Claude Haiku 5.5 (≤100K) | $0.003424 | 876 / 2,191 / 4,381 | 6.0 | 146 | quick (med AA 25; max AA 37) — the subagent-context option |
+| Qwen3.8 Flash | $0.005181 | 1,158 / 2,895 / 5,790 | 7.9 | 193 | C overflow lane (AA 28 on v5.0.2) |
+| GLM-5.3-Flash | $0.007108 | 1,688 / 4,221 / 8,441 | 12 | 281 | review/writing/C-reasoning |
+| MiMo-V2.6-Pro | $0.00286 | 1,048 / 2,621 / 5,242 | 7.3 | 175 | A/B reasoning (shared) |
+| Step 5 (paid) | $0.02615 | 115 / 287 / 574 | 0.80 | 19 | B/C paid quality step-up |
+| Gemini 4 Argon | $0.03524 | 170 / 426 / 851 | 1.2 | 28 | **A/B primary (non-client; 55-day)** + hard consults |
+| Kimi K3.1 Pro | $0.07998 | 38 / 94 / 188 | 0.26 | 6.3 | A/B escalation + plan-consultant (5.1.47 prompts) |
+| Kimi K3 (fallback) | $0.09896 | 30 / 76 / 152 | 0.21 | 5.1 | primary fallback |
+| GLM-5.3 | $0.06198 | 645 / 1,614 / 3,227 | 4.5 | 108 | A review/artistry (+B overflow — bulk lane now) |
+| Qwen3.8 Max | $0.07564 | 40 / 99 / 198 | 0.28 | 6.6 | A visual verify |
+| Grok 4.7 | $0.11498 | 26 / 65 / 130 | 0.18 | 4.3 | A consults |
 
 ECO-24 lane total: ∞ + 65 + 65 + 28 + 12 + 8.1 + 6.1 ≈ **184 req/h sustained** of solo-usage lane capacity — against the **one shared allowance** (normalized per model limit), a 24/7 loop at 20–50 req/h spread across lanes keeps the normalized draw far below the 5h sub-limit and cannot exhaust the pool. VALUE-8H heavy day (≈10–20 Argon + 6–9 K3.1 Pro + 60–100 mimo-pro + 200–400 Flash-tier + ∞ free twins) fits inside every daily budget with margin.
 
@@ -344,13 +346,13 @@ When Go fails (lost delegation, plan-reviewer never reaches APPROVE, architectur
 
 ## 6. OpenCode v1 vs v2 compatibility matrix
 
-**Nov 17 status:** OpenCode v2 dual-host support is **still not shipped**. PR [#9391](https://github.com/code-yeongyu/oh-my-openagent/pull/9391) (additive scaffold: V1 untouched, `./v2` entry, parity matrix as CI test) remains **open**, but the branch has grown since mid-October: the tools/hooks and agents slices are now on it and the parity matrix sits at **13 live / 13 todo rows**; an external real-engine parity harness (fazulfi/omo-v2-contrib + a community fork) reports 26/28 checks passing against OpenCode 2.2.7, with two known bridge defects (agent temperature not reaching the provider; prompt to a session without an explicit model). The tools/hooks slice [#9415](https://github.com/code-yeongyu/oh-my-openagent/pull/9415) is also still open. **This machine is on OpenCode v2.3.0 (v2.3.2 latest — upgrade pending)**, so the practical options today are: (a) OmO Native 5.1.75 (safe on v2), or (b) keep a v1 **1.19.6** install for OmO Ultimate.
+**Nov 27 status:** OpenCode v2 dual-host support is **PAUSED** (not shipped, not actively merging). PR [#9391](https://github.com/code-yeongyu/oh-my-openagent/pull/9391) (correct repo: code-yeongyu/oh-my-openagent; additive scaffold: V1 untouched, `./v2` entry, parity matrix as CI test) is on hold; the tools/hooks slice [#9415](https://github.com/code-yeongyu/oh-my-openagent/pull/9415) is also still open. **This machine is on OpenCode v2.4.1 (v2.4.2 latest)**, so the practical options today are: (a) OmO Native 5.1.84 (safe on v2), or (b) keep a v1 **1.19.6** install for OmO Ultimate.
 
 | OMO | OpenCode v1 (`opencode.json` + `plugin`) | OpenCode v2 (`opencode.jsonc` + `plugins`) |
 |---|---|---|
 | 4.x legacy (`oh-my-opencode.json`, Sisyphus/Oracle/Librarian/Explore) | ✅ Supported (needs ≥1.0.132; installer wants ≥1.4.0) | ❌ Broken (`plugin` key, `prompt/permission/tools`, `scout`, TUI keys rejected) |
 | 4.19.x (unified migration to `~/.omo/omo.jsonc`) | ✅ Supported, coexistence path | ⚠️ Partial — migration moves files; no native v2 plugin mapping shipped; needs 5.x build |
-| 5.x (5.1.75, Nov 16) | ✅ Supported | ❌ Not shipped — dual-host scaffold in review (PR #9391 open; tools/hooks + agents slices on the branch, parity 13 live / 13 todo; PR #9415; ~17 documented API gaps) |
+| 5.x (5.1.84, Nov 27) | ✅ Supported | ❌ **PAUSED** — dual-host scaffold on hold (PR #9391, correct repo code-yeongyu/oh-my-openagent; tools/hooks + agents slices on the branch, parity 13 live / 13 todo; PR #9415; ~17 documented API gaps) |
 | **OmO Native 5.0+** (`omo-ai`, own engine) | ✅ Side-by-side (never touches OpenCode files; `omo setup` imports) | ✅ Independent — **the safe v2-era path** before Ultimate-v2 stabilizes |
 | opensoft fork `dev` | ✅ Same as upstream | ⚠️ Same as upstream (no extra v2 layer); check fork releases |
 

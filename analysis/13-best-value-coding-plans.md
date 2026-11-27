@@ -2,7 +2,9 @@
 
 > **Snapshot: October 25, 2026; spot-updated November 17, 2026.** Ranking is on **verified $ per heavy request at the frozen profile** (7.8k input / 1.1k output+reasoning / 146k cache read), then adjusted for **model quality (AA v4.3.2)**, **quota transparency**, **OpenCode compatibility**, **privacy**, and **India availability**.
 >
-> ⚠️ **Nov 17, 2026 spot update (plus Nov 18 GLM-5.3 correction).** AA scores in this file are **v4.3.2 — a retired scale** (AA re-baselined to **v5.0.1** on Nov 3; e.g. K3.1 Pro 55.1 → 46, Argon 53 → 50, cheap tier compressed to 27–29). The scores are kept here as labeled history; the v5.0.1 rebase lives in [02](./02-benchmarks.md)/[05](./05-intelligence-per-dollar.md). Req/mo figures are the **frozen heavy mix** (conservative); measured-profile capacities from provider-side logs are in [12](./12-opencode-vs-direct.md) — e.g. DeepSeek **47,619 measured** (Nov 18 re-pull) vs 32,258 heavy at the same 10× multiplier. **Nov 18: GLM-5.3 caps went $15 → $200 (Plus $400, Teams $205)** — heavy req/mo **279 → 3,720**, plan $/req **$0.0358 → $0.0027**; Go now beats Z.ai Lite for GLM-only at 0.56× the price. **Gemini 4 Argon's 50% discount ends Nov 30, 2026** (then $4/$20 at a $60 cap). **Argon retention corrected to 55-day (Nov 18)** — privacy-safe escalation is K3.1 Pro.
+> ⚠️ **Nov 27, 2026 spot update (current).** AA scores in this file are **v4.3.2 — a retired scale** (re-baselined to **v5.0.2** Nov 24: Argon 51, K3.1 Pro 47, Haiku 37, DS 32, Q3.8 Flash 28). Req/mo figures are the **frozen heavy mix** (conservative; do not re-rank); measured-profile capacities are in [12](./12-opencode-vs-direct.md) (DeepSeek **46,642 measured** (Nov 27 re-pull, $0.002144 pinned) vs 32,258 heavy at 10×; GLM-5.3 **3,227 measured** / 3,720 heavy at 20×). **GLM-5.4 note:** Z.ai tiers Nov 23, ~2/3 credits — second-pool math flagged for recompute, do not re-rank. **PAYG promos (verify live):** GLM 5.3 60% off (Nov 24–Dec 24) · DS Flash 60% off · DS V4 Pro flat repricing noted. **Alibaba Token Plan refresh:** Lite $6/20k · Essential $10/45k · Standard $18/80k · Pro $43/200k — still 🔴 Blocked. **Claude Max/Ultra rename (Oct 30)** + Fable 5.2 API cut — see [15](./15-all-token-plans.md). **Argon Dec-1 time-bomb** (50% off ends Nov 30 — use-or-lose). **Trae Lite watch-item → [16](./16-cursor-windsurf-ide-plans.md)** (no renumber). **StepFun out-of-stock availability flag** — verify stock before buying. **DeepSeek ZDR → Dec 31.**
+>
+> ⚠️ **Nov 17–18 history (superseded Nov 27):** v5.0.1 rebase; GLM-5.3 caps $15→$200; Argon 55-day; DeepSeek 47,619 measured (Nov 18).
 >
 > **Why “heavy request” and not “tokens per dollar”:** every plan advertises a different unit (dollars, credits, requests, “3× usage”). The only unit that survives contact with an agentic coding session is **requests at your real token profile**. A plan that looks cheap per token but caps you at 200 requests/month is not cheap.
 >
@@ -136,7 +138,7 @@ This is deliberately harsh: it assumes every request is a heavy agentic one. Lig
 
 ### Excluded — Alibaba Token Plan and Meta Muse Code
 
-- **Alibaba Token Plan:** Lite $6/11,500 credits, Essential $10/25,500, Standard $18/45,000, Pro $68/180,000; night 60%/50% discounts; **Singapore region only**, India not selectable, phone country must match. Credit-per-request is not published. **Cannot rank for India.**
+- **Alibaba Token Plan (refresh Nov 27):** Lite $6/20k credits, Essential $10/45k, Standard $18/80k, Pro $43/200k; **Singapore region only**, India not selectable, phone country must match. Credit-per-request is not published. **Cannot rank for India — still 🔴 Blocked.**
 - **Meta Muse Code:** Everyday $5, High $15, Power $50, Maximum $200; Contributor mode default; **US-first, no India availability**. Muse Spark is reachable through Go (Contributor SKU, trains on data). **Cannot rank for India.**
 
 ---
@@ -185,7 +187,7 @@ This is deliberately harsh: it assumes every request is a heavy agentic one. Lig
 3. **Annual prepay amplifies risk.** Z.ai annual is −30%, Xiaomi −12%, Kimi annual saves ~20%. Only prepay annually after a monthly test.
 4. **FX and tax.** All prices are USD; Indian cards add ~2–3.5% FX. Some sellers add tax at checkout. OpenCode top-ups add **4.6% + $0.31**.
 5. **Roster churn.** Go changed composition twice in October. A plan that is #1 today can lose a model tomorrow; the free floor and multi-model breadth are the hedge.
-6. **Privacy is part of value.** Muse Spark Contributor (Go) trains on data; Argon on Go is now **not trained BUT 55-day retained** (corrected Nov 18 — worst on the roster); DeepSeek ZDR is renewed monthly, valid **through Nov 30, 2026**. A cheap plan you cannot use for client work is not cheap.
+6. **Privacy is part of value.** Muse Spark Contributor (Go) trains on data; Argon on Go is now **not trained BUT 55-day retained** (worst on the roster); DeepSeek ZDR is renewed monthly, valid **through Dec 31, 2026**. A cheap plan you cannot use for client work is not cheap.
 7. **Do not use foreign-number/region workarounds** for Alibaba or Meta. The account risk outweighs the savings.
 
 ---
