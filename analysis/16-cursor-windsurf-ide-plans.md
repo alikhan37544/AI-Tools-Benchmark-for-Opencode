@@ -1,7 +1,7 @@
 # AI Coding IDE/Tool Plans — Research Report (late October 2026)
 
 **Audience:** Solo developer in India, optimizing for *real token value* (not IDE features).
-**Date of research:** ~Oct 26, 2026 (prices verified against official pages where reachable).
+**Date of research:** ~Oct 26, 2026; **re-checked Dec 6, 2026** (OpenCode Go roster now 32 models; no pricing/availability changes in this file).
 **Confidence key:** 🟢 high (official page) · 🟡 medium (reputable third-party, may lag) · 🔴 low/unverified.
 
 > **Big 2026 shift you must know:** Cursor was acquired by SpaceX/xAI (~$60B, closing Q3 2026) and is now sold as **"The X Subscription"** (Grok + Cursor + X combined). Windsurf/Codeium was acquired by Cognition and is rebranded as **Devin Desktop**. Amazon Q Developer is being sunset in favor of **Kiro**. Continue.dev was acquired by Cursor. Sourcegraph Cody is enterprise-only. Tabnine discontinued its free/individual tier and is enterprise-only.

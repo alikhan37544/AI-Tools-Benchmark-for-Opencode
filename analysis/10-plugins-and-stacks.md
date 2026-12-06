@@ -1,7 +1,7 @@
 # 10 — Best Plugins, MCPs, Skills & Daily-Life Tooling
 
 > **Snapshot: October 1, 2026, refreshed October 16 and 25.** Sources: [opencode.ai/docs/ecosystem](https://opencode.ai/docs/ecosystem/) (official, PR-welcome), [awesome-opencode](https://github.com/awesome-opencode/awesome-opencode), [opencode.im](https://opencode.im/) (community hub), Reddit r/opencodeCLI setup threads, plugin repos.
-> **This machine runs OpenCode v2.4.5** (latest; v1 is 1.19.6; OmO 5.1.99; dual-host PAUSED). V1 snippets below still work on v1; v2 deltas: `plugin`→`plugins`, `mcp.{name}`→`mcp.servers.{name}`, `enabled:false`→`disabled:true`, snake_case OAuth, `opencode mcp add/list/auth`, and **v1-style plugins do not run on v2** (see `09`). Note **session sharing was retired platform-wide (Oct 15–16)** — share-based workflows need a replacement.
+> **Dec 6 check:** this machine runs OpenCode **v2.4.5** (latest; v1 1.19.6; OmO 5.1.99; dual-host PAUSED). v2.4.0–2.4.5 added MCP resilience (tools survive dropped connections), a desktop question UI, automations, and bundled ripgrep 16 — no plugin-breaking changes for the stacks below. V1 snippets below still work on v1; v2 deltas: `plugin`→`plugins`, `mcp.{name}`→`mcp.servers.{name}`, `enabled:false`→`disabled:true`, snake_case OAuth, `opencode mcp add/list/auth`, and **v1-style plugins do not run on v2** (see `09`). Note **session sharing was retired platform-wide (Oct 15–16)** — share-based workflows need a replacement.
 
 ---
 
