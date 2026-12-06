@@ -16,12 +16,12 @@ Each refresh starts with 4–5 parallel research agents, each read-only (they ne
 | **Usage re-pull** | Fresh 30-day provider-side totals, fleet token triple, DeepSeek peak blend, meter readings, MTD, account scope | Console API (`/console/api/go/status`, `/console/api/usage/models?range=30d`, `/console/api/activity/go?range=mtd`, `/zen/go/v1/usage`) authenticated with the Go API key from `~/.local/share/opencode/auth.json` — undocumented, may change without notice |
 | **Plans / promos / India** | Competitor plan changes, expiring promos, India availability deltas | Vendor billing/FAQ pages (never marketing pages alone), dated third-party trackers (≥2 sources for any change) |
 
-Contradictions between agents are treated as findings, not noise (e.g. Nov 27: API JSON says Kimi K3.1 Pro $60 cap while the Console page says $15 — published as an unresolved contradiction, not a cap change).
+Contradictions between agents are treated as findings, not noise (e.g. Nov 27: API JSON said Kimi K3.1 Pro $60 while the Console page said $15 — published as an unresolved contradiction; **Dec 6: both now say $60, resolved**).
 
 ## 2. Source hierarchy
 
 1. **Vendor docs, model cards, API JSON** — facts about pricing, context, modalities.
-2. **Artificial Analysis Intelligence Index, always with version** (v5.0.1 Nov 3 → v5.0.2 Nov 24, 2026) — the cross-vendor scale. Scores from different generations are never mixed; old figures stay as labeled history.
+2. **Artificial Analysis Intelligence Index, always with version** (v5.0.1 Nov 3 → v5.0.2 Nov 24, 2026; still current Dec 6) — the cross-vendor scale. Scores from different generations are never mixed; old figures stay as labeled history.
 3. **Independent harnesses** — Vals AI, LMArena, Terminal-Bench, SWE-bench, OpenHands, ARC, OSWorld.
 4. **Vendor benchmark tables** — useful but self-selected; labeled 🟡/🔴.
 5. **Community** — r/opencode, Hacker News, X, blogs. Good for burn rates and reliability, bad for precise scores.
@@ -31,7 +31,7 @@ Contradictions between agents are treated as findings, not noise (e.g. Nov 27: A
 
 Limit math is grounded in measured token profiles, not vendor estimates:
 
-- **Provider-side (cross-machine, primary):** aggregate req/token/cost stats from the Console API across all Go accounts and machines. This yields the **fleet triple** (input / output+reasoning / cache-read per request — e.g. 3,250 / 800 / 207,357 on Nov 27) plus per-lane write rates. Partial peak-heavy days are kept as separate blends, never mixed into the 30-day basis.
+- **Provider-side (cross-machine, primary):** aggregate req/token/cost stats from the Console API across all Go accounts and machines. This yields the **fleet triple** (input / output+reasoning / cache-read per request — e.g. 3,272 / 816 / 212,380 on Dec 6) plus per-lane write rates. Partial peak-heavy days are kept as separate blends, never mixed into the 30-day basis.
 - **Machine-local (sanity check):** aggregate per-model stats from the local OpenCode SQLite DB (read-only; schema `session_message`, `type='assistant'`). Only aggregates leave the machine — no session content, titles, or client data, ever.
 - **DeepSeek exception:** DeepSeek V4.1 Flash $/req is *directly measured* (peak/off-peak blend derived from list-cost vs pure-peak/pure-off-peak cost), never triple-implied — because its peak/off-peak price split dominates the math.
 
@@ -73,10 +73,11 @@ Derived quantities: `$/req = (in·pi + out·po + cacheRead·pcr + write·pcw)/10
 | Any roster/cap/price/privacy change on Go docs or Console | Full refresh (all 5 waves) |
 | New AA index version | Re-baseline all scores + value math (old scale → labeled history) |
 | Billing-period reset (24th monthly) | Usage re-pull + meter window update at next refresh |
+| New model launch / cap reset | Re-score AA/Vals, recompute value/capacity, update roster + HTML + README |
 | Expiring promos / ZDR renewals (tracked with dates) | Re-verify on or just after expiry |
 | New OpenCode minor / OmO release | Tooling wave + config updates |
 | Otherwise | Lightweight check every ~1–2 weeks; full refresh monthly at minimum |
 
 ---
 
-*Process history: three parallel research waves (Oct 1) → India/Go-vs-direct/plan-value add-ons (Oct 25) → AA v5.0.1 re-baseline + measured-profile value math + site rebuild (Nov 17) → motion/scaling pass + dual QA gates formalized (Nov 18) → v5.0.2 re-baseline + roster churn (Nov 27). See [RESEARCH-GUIDE.md](./RESEARCH-GUIDE.md) for the per-cycle log and agent prompts.*
+*Process history: three parallel research waves (Oct 1) → India/Go-vs-direct/plan-value add-ons (Oct 25) → AA v5.0.1 re-baseline + measured-profile value math + site rebuild (Nov 17) → motion/scaling pass + dual QA gates formalized (Nov 18) → v5.0.2 re-baseline + roster churn (Nov 27) → **Dec 6: MiniMax M4 + GLM-5.4 + SubQ, K3.1 Pro $60 / Argon $15 cap reset, Step 5 AA 40, usage re-pull 38,541 req / $81.34**. See [RESEARCH-GUIDE.md](./RESEARCH-GUIDE.md) for the per-cycle log and agent prompts.*

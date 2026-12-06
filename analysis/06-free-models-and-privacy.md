@@ -1,13 +1,15 @@
 # 06 — Free Models, Privacy & Local Options
 
-> **Snapshot: October 1, 2026; refreshed October 13, 16, 25, November 17, 18 and 27, 2026.** Data policies change without notice — re-verify before sending client/PHI data. **Nov 17: AA v5.0.1 re-baseline applied** — scores below are v5.0.2 unless labeled (v4.3.2 = retired; v5.0.1 superseded Nov 24). **Nov 18: Argon 55-day retention correction; M3.1 Flash Free deprecated. Nov 27: DS ZDR → Dec 31; GLM-5.3-Flash Free page-silent removed; +HungerG Free; LongCat free→paid.**
+> **Snapshot: October 1, 2026; refreshed through December 6, 2026.** Data policies change without notice — re-verify before sending client/PHI data. **Nov 17: AA v5.0.1 re-baseline applied** — scores below are v5.0.2 unless labeled (v4.3.2 = retired; v5.0.1 superseded Nov 24). **Nov 18: Argon 55-day retention correction; M3.1 Flash Free deprecated. Nov 27: DS ZDR → Dec 31; GLM-5.3-Flash Free page-silent removed; +HungerG Free; LongCat free→paid.**
 >
-> 🆕 **Nov 27 — the important corrections (current):**
-> - **DeepSeek ZDR renewed monthly — currently valid through December 31, 2026** (was Nov 30).
-> - **GLM-5.3-Flash Free page-silent removed** (Nov 27) — the zero-retention free floor is now **DeepSeek V4.1 Flash Free + Hy4 Flash Free (+HungerG Free Nov 24, no training)**.
-> - **LongCat free→paid** (LongCat 2.5 Free removed; LongCat-2.5 paid $60/11,400-5h/China-hosted).
-> - **Tidepool / Seaglass / Iceman-Free carry training warnings** — never for client/PHI.
-> - Argon 55-day retention stands (worst on roster); Nov-30 discount expiry is use-or-lose (Dec-1 time-bomb).
+> 🆕 **Dec 6 — the important corrections (current):**
+> - **DeepSeek ZDR renewed monthly — currently valid through December 31, 2026.**
+> - **Zero-retention free floor = DeepSeek V4.1 Flash Free + Hy4 Flash Free.** **SubQ Savant 1.4 Free** (NEW Dec 6) is no-training but **retained/reviewed** — not ZDR.
+> - **Beam Free → Beam Contributor (Dec 1): it now TRAINS on prompts/completions** (30-day retention, limited regions). The old no-training claim is withdrawn. **Iceman Contributor Free also trains.**
+> - **Kimi K3.1 Pro, MiniMax M4, GLM-5.4, Hy4 flash, DeepSeek are 0-day.** **Argon is 55-day retained** (worst on roster) — non-client only without a contract check.
+> - **Kimi K2.7 Code deprecated Dec 1; HungerG Free page-silent removed; GLM-5.3-Flash Free page-silent removed; LongCat is paid.**
+>
+> 🆕 **Nov 27 — history (superseded Dec 6):** DS ZDR → Dec 31; GLM-5.3-Flash Free page-silent removed; +HungerG Free; LongCat free→paid; Argon 55-day.
 >
 > 🆕 **Nov 18 — history (superseded Nov 27):**
 > - **Gemini 4 Argon retention is 55 days, not 0-day.** Go's privacy table now documents 55-day retention with the footnote "Requests are retained for up to 55 days for abuse monitoring in accordance with Google's Gemini API Terms" (PAYG section corroborates "Google APIs: retained up to 55 days"). Not trained, but **55 days is the worst retention on the Go roster** — every "Argon ZDR / 0-day" claim below is updated. Argon is fine for non-client work; for client/PHI the privacy-safe escalation is **Kimi K3.1 Pro (0-day, not trained, AA 46)**.
@@ -34,11 +36,11 @@
 | Model | Provider | Zero-retention? | Trained on? | Notes |
 |---|---|---|---|---|
 | **DeepSeek V4.1 Flash Free** ⭐ | DeepSeek | ✅ | ❌ | Free twin of the daily driver (1M ctx, vision). **Not measured on v5.0.2** — the free twin serves the base checkpoint (unmeasured); the 1017 checkpoint scores AA 32. The best zero-retention free workhorse on OpenCode. Limited time. |
-| **GLM-5.3-Flash Free** (page-silent removed Nov 27) | Zhipu | — | — | Was AA 28 (v5.0.1) zero-retention pick — use **Hy4 Flash Free** instead. |
-| **Beam Free** | Reflection AI | ❌ (30-day) | ❌ | 501B/23B MoE, **AA 18** (v5.0.2; was 30 on v4.3.2), Apache-2.0 weights. Limited time + limited regions (**India is not excluded**). 30-day retention, no training. |
-| **LongCat 2.5 Free** (removed Nov 27) | — | — | — | Replaced by **LongCat-2.5 paid ($60, 11,400/5h, China-hosted)**. |
+
+| **Beam Contributor** (changed Dec 1) | Reflection AI | ❌ (30-day) | ✅ **trains** | 501B/23B MoE, **AA 18**, Apache-2.0 weights. Limited time + limited regions (India not excluded). Free in exchange for training on prompts/completions — never for client/PHI. |
+
 | **Hy4 Flash Free** | Tencent | ✅ (0-day) | ❌ | Unmeasured on AA v5.0.2 (Go-only SKU; paid Hy4 GA = AA 35). Unlimited (limited time). |
-| **HungerG Free (NEW Nov 24)** | — | ✅ (no training) | ❌ | Free for a limited time. Not on AA. |
+| **SubQ Savant 1.4 Free (NEW Dec 6)** | Subquadratic | ❌ (retained/reviewed) | ❌ | 4M-token context, text/image/PDF; free with a daily request limit. No training, but requests are retained and may be reviewed — not ZDR. Not on AA. |
 | **Iceman Contributor Free** 🚩 | — (Go-only SKU) | ❌ | ✅ **TRAINS ON DATA** | Unlimited (limited time) **but trained on** — same red flag as Contributor SKUs. **Tidepool / Seaglass / Iceman-Free carry training warnings.** Never for client/PHI/credentials/proprietary code. |
 | **Flint 40B Free** 🆕 | stealth/unknown | ❌ (30-day) | ✅ may train | **NEW Oct 25.** 40B-class; data may improve the model. Non-sensitive exploration only. |
 | **MiMo-V2.6-Flash Free** | Xiaomi | ? | ✅ may train | Free-period training may occur — open-source work only. |
@@ -46,11 +48,11 @@
 | **Big Pickle** | stealth | ❌ | ✅ data used to improve model | Identity unknown (GLM-family audit); high-variance reliability. |
 | **Jev 1.13 Free** | TypeSafe AI | — | — | Structured-decision model, not a chat model. |
 
-**Removed from the free list this cycle (Nov 27):** GLM-5.3-Flash Free (page-silent removed), LongCat 2.5 Free (→paid LongCat-2.5 $60/11,400-5h/China-hosted). History: Space Bunny Free, LongCat 2.5 Preview Free, LL Alpha Free, Muse Spark 1.3 Contributor Free, Exo Free, MiniMax M3.1 Flash Free (deprecated Nov 17). **Added Nov 17:** Hy4 Flash Free, Iceman Contributor Free. **Added Nov 24:** HungerG Free (no training).
+**Removed from the free list this cycle (Dec 6):** HungerG Free (page-silent), GLM-5.3-Flash Free (page-silent), LongCat 2.5 Free (→paid), Kimi K2.7 Code (paid model, deprecated Dec 1). History: Space Bunny Free, LongCat 2.5 Preview Free, LL Alpha Free, Muse Spark 1.3 Contributor Free, Exo Free, MiniMax M3.1 Flash Free (deprecated Nov 17). **Added:** SubQ Savant 1.4 Free (Dec 6); Beam Contributor (Dec 1, now trains).
 
 **Rules of thumb:**
 - Free + “feedbacks/improve the model” = **do not use for client work, PHI, credentials, or proprietary code**. (Iceman Contributor Free is squarely in this bucket.)
-- The **DS + Hy4-flash twins (+HungerG)** state zero-retention/no-training — clean enough to carry real non-critical work (GLM-5.3-Flash Free page-silent removed Nov 27; LongCat free→paid). Compare within v5.0.2 only. Still limited-time windows: keep a fallback lane configured.
+- The **DS + Hy4 Flash** twins state zero-retention/no-training — clean enough to carry real non-critical work. **SubQ** is no-training but retained/reviewed; Beam/Iceman train; LongCat is paid. Compare within v5.0.2 only. Still limited-time windows: keep a fallback lane configured.
 - Free models keep working **after your Go limits run out** — they are your floor and a genuinely capable one.
 
 ---
@@ -59,7 +61,7 @@
 
 **Verified Oct 1, 2026; re-verified Oct 25.** `muse-spark-1.3` and `muse-spark-1.3-contributor` are the **same weights/specs**. They are two separate SKUs that differ in price, rate limits, and data rights.
 
-> **Correction (Oct 25):** the Oct 16 version of this file described **Gemini 4 Argon** as a second Contributor SKU. That is no longer true. Go’s current listing is `gemini-4-argon` (not “Contributor”), and the privacy table says **“Not used / 0 days.”** Treat Argon as **ZDR/no-training** on Go; the Zen Standard Argon SKU is the same model at 50% off through Nov 30. **Only Muse Spark 1.3/1.2 Contributor trains.**
+> **Correction (Oct 25):** the Oct 16 version of this file described **Gemini 4 Argon** as a second Contributor SKU. That is no longer true. Go’s current listing is `gemini-4-argon` (not “Contributor”), and the privacy table says **“Not used / 0 days.”** Treat Argon as **not trained but 55-day retained** on Go; the Zen Standard Argon SKU is the same model at list price after the Nov 30 promo ended. **Muse Spark 1.3/1.2 Contributor, Beam Contributor and Iceman train.**
 
 | | muse-spark-1.3 (Standard) | muse-spark-1.3-contributor |
 |---|---|---|
@@ -138,13 +140,13 @@ The economics: the discount (~$1.15 per 1M input tokens) is what Meta effectivel
 | Claude (Zen only, not Go) | Anthropic 30-day retention | ⚠️ same |
 | **Gemini 4 Argon (Go)** | **Not trained BUT retained 55 days** per Go’s privacy table (corrected Nov 18 — was "Not used / 0 days") — worst retention on the roster | ⚠️ non-client work without a contract check; **for client/PHI use K3.1 Pro (0-day, not trained) instead** — the Oct 16 training warning stays withdrawn |
 | **Muse Spark Contributor (paid)** | **Trains on prompts/completions; terms ban sensitive/confidential/personal data** (Standard SKU does neither) | ❌ never for client/PHI — see §1b |
-| **Beam Free** | 30-day retention (safety), **no training** | ⚠️ non-critical only |
+| **Beam Contributor** | 30-day retention, **trains on prompts/completions** | ⚠️ non-client only |
 | **Flint 40B Free** | **30-day retention; data may be used to improve the model** | ❌ not for sensitive/private work |
 | **MiMo-V2.6-Flash Free** | May train during free period | ❌ non-sensitive only |
 | **Nemotron free** | Logged; trial terms | ❌ not for sensitive/private work |
 | **Big Pickle** | Data may improve the model | ❌ for critical/PHI |
 | **Jev 1.13 Free** | Structured-decision model | — not a chat/coding model |
-| Step 5 Preview (paid) | Zero-retention per OpenCode; **open weights (self-host option)** | ✅ (still confirm) |
+| Step 5 (paid, re-released Nov 30) | Zero-retention per OpenCode; **API now marks it proprietary** — old open-weights claim needs re-verification | ✅ (still confirm) |
 
 OpenCode hosts all models in the US. Enterprise/team workspace admins can disable specific models workspace-wide — useful if you ever onboard others.
 
@@ -161,7 +163,7 @@ Go is now so cheap for near-frontier models that local inference is **not** a co
 | Fast autocomplete (FIM) | Qwen2.5-Coder 14B or Devstral Small 2 (384K ctx) |
 | Experimentation | LM Studio (you already run it on :1234) or Ollama |
 
-Given the price and quality of DeepSeek V4.1 Flash / M3.1 Flash / GLM-5.3-Flash on Go, the local box is best kept for: (a) zero-network sensitive transforms, (b) autocomplete, (c) learning. Don’t expect a 16GB GPU to replace the Go roster for agentic coding in 2026. **Step 5 Preview’s open weights** (600B/27B-active, BF16/FP8) are on HuggingFace — too big for the 5060 Ti at full precision, but FP8 + CPU offload or a quantized build is the first *frontier-adjacent* model you can self-host for zero-retention-sensitive work. **Kimi K3.1 Pro is 3T-class** — not a local candidate.
+Given the price and quality of DeepSeek V4.1 Flash / M3.1 Flash / GLM-5.3-Flash on Go, the local box is best kept for: (a) zero-network sensitive transforms, (b) autocomplete, (c) learning. Don’t expect a 16GB GPU to replace the Go roster for agentic coding in 2026. **Step 5’s open weights** (preview-era; 600B/27B-active, BF16/FP8) are on HuggingFace — the Nov 30 re-release is marked proprietary by the API, so re-verify — too big for the 5060 Ti at full precision, but FP8 + CPU offload or a quantized build is the first *frontier-adjacent* model you can self-host for zero-retention-sensitive work. **Kimi K3.1 Pro is 3T-class** — not a local candidate.
 
 Source context: prior local research in this repo’s history; current model recommendations should be re-checked against [ollama.com/library](https://ollama.com/library) and [HuggingFace trending](https://huggingface.co/models?pipeline_tag=text-generation&sort=trending) at update time.
 

@@ -2,13 +2,13 @@
 
 > **Snapshot: October 26, 2026; spot-updated November 17, 2026.** Extends `13-best-value-coding-plans.md` with every subscription, credit-bundle and pay-as-you-go "token plan" found across GitHub Copilot, Anthropic, OpenAI, Google, Cursor, Windsurf, Kiro, plus the Chinese and aggregator providers. Every figure has a source URL. Confidence: 🟢 verified · 🟡 inferred/relative · 🔴 blocked or unverified.
 >
-> ⚠️ **Nov 27, 2026 spot update (current).** AA scores in this file are **v4.3.2 — a retired scale** (re-baselined to **v5.0.2** Nov 24: Argon 51, K3.1 Pro 47, Haiku 37, DS 32, Q3.8 Flash 28). Req/mo figures are the **frozen heavy mix**; measured-profile capacities are in [12](./12-opencode-vs-direct.md) (DeepSeek **46,642 measured** (Nov 27, $0.002144 pinned) vs 32,258 heavy at **10×**; GLM-5.3 **3,227 measured** / 3,720 heavy at **20×**). DeepSeek ZDR is renewed monthly, valid **through Dec 31, 2026**. **Argon 55-day retained; Dec-1 time-bomb** (50% off ends Nov 30 — use-or-lose). **GLM-5.4 + Flash-50%-off (Nov 24–Dec 24) flagged** — second-pool math flagged for recompute, do not re-rank. **Alibaba Token Plan refresh:** Lite $6/20k · Essential $10/45k · Standard $18/80k · Pro $43/200k — still 🔴 Blocked. **Claude Max/Ultra rename (Oct 30)** + Fable 5.2 API cut applied below. **Trae Lite watch-item → [16](./16-cursor-windsurf-ide-plans.md)** (no renumber). **StepFun out-of-stock availability flag** — verify stock.
+> ⚠️ **Dec 6, 2026 spot update (current).** AA is **v5.0.2**: **Argon 51 · K3.1 Pro 47 · MiniMax M4 47 · Qwen4 Max 43 · GLM-5.4 42 · Step 5 40 · Haiku 37 · DeepSeek 32 · GLM-5.3 32**. Measured-profile capacities (Dec 6 pull): **DeepSeek 45,382/mo** ($0.002204 pinned, 10×), **K3.1 Pro 739/mo** at $60 (break-even 123), **MiniMax M4 951/mo** at $15 (break-even 634), **Argon 209/mo** after the promo ended (break-even 139, 55-day retained), **GLM-5.3 3,155/mo** (20×), **Step 5 562/mo** (re-released AA 40), **GLM-5.4 237/mo**. **DeepSeek ZDR valid through Dec 31, 2026.** **Alibaba Token Plan:** Lite $6/20k · Essential $10/45k · Standard $18/80k · Pro $43/200k — still 🔴 Blocked. **Claude Max/Ultra rename** + Fable 5.2 API cut applied below. **Trae Lite watch-item → [16](./16-cursor-windsurf-ide-plans.md)**. **StepFun out-of-stock flag** — verify stock. This file keeps the frozen heavy mix for cross-plan comparability; measured capacities are in [12](./12-opencode-vs-direct.md).
 
 ## 0. TL;DR — the absolute best deals for India
 
 | Rank | Plan | Price | Why it wins | India? |
 |---|---|---|---|---|
-| **#1** | **OpenCode Go** | **$10/mo** | API-31 / docs-30 / console-32-stale, UPI, free floor (DS + Hy4-flash + HungerG), highest ceiling (Argon AA 51 on v5.0.2; K3.1 Pro 47), best $/req for mid-tier | 🟢 UPI |
+| **#1** | **OpenCode Go** | **$10/mo** | API-32 / docs-32, UPI, free floor (DS Free + Hy4 Flash Free + SubQ), highest ceiling (Argon AA 51; K3.1 Pro / MiniMax M4 47), best $/req for mid-tier | 🟢 UPI |
 | **#2** | **DeepSeek Flash direct API** | **$0.15/$0.60 per 1M** (off-peak base; peak 2×) | Cheapest frontier-class API; no subscription; 1M ctx; vision; ZDR through Dec 31, 2026 | 🟢 global |
 | **#3** | **Alibaba Qwen3.7-Flash** | **$0.03/$0.13 per 1M** (Singapore) | Cheapest per-token anywhere; 32K–1M ctx | 🟢 global |
 | **#4** | **Tencent Hy3** | **$0.132/$0.528 per 1M** | Cheapest open-weights coding model; 262K ctx; free GLM models on Z.ai | 🟢 global |
@@ -29,7 +29,7 @@
 
 | Plan | Price | Models / access | Heavy req/mo (profile) | $/req (best model) | India payment | OpenCode? |
 |---|---|---|---|---|---|---|
-| **OpenCode Go** | $10/mo (Plus $40) | API-31/docs-30 + Zen + free | 269 K3.1 Pro · 728 Argon · 4,975 M3.1 Flash · 3,720 GLM-5.3 · 32,258 DS | $0.0372 (K3.1) · $0.0027 (GLM-5.3) · $0.0003 (DS) | 🟢 UPI | 🟢 native |
+| **OpenCode Go** | $10/mo (Plus $40) | API-32/docs-32 + Zen + free | 752 K3.1 Pro · 885 M4 · 182 Argon · 4,975 M3.1 Flash · 3,723 GLM-5.3 · 32,607 DS | $0.0133 (K3.1) · $0.0113 (M4) · $0.0550 (Argon) · $0.0027 (GLM-5.3) · $0.0003 (DS) | 🟢 UPI | 🟢 native |
 | **OpenCode Go Plus** | $40/mo | Same, 4× caps | 4× above | Same | 🟢 UPI | 🟢 native |
 | **GitHub Copilot Pro** | $10/mo | 25+ models (Opus 5.5, GPT-6 Astra, Gemini 4 Argon, Claude Sonnet, Kimi K3, Grok) | ~364 Sonnet 5.5 · ~2,586 GPT-5.6 Luna · ~182 Opus 5.5 | $0.0274 (Sonnet) · $0.0549 (Opus) | 🟡 card/PayPal | 🟢 native (device flow) |
 | **GitHub Copilot Pro+** | $39/mo | Same + premium models (Fable 5, GPT-6 Astra/Sol, Opus 5.5) | ~1,699 Sonnet · ~850 Opus · ~251 Fable/Astra | $0.0229 (Sonnet) · $0.0459 (Opus) | 🟡 card/PayPal | 🟢 native |
@@ -132,9 +132,9 @@
 
 ### Rank 1: OpenCode Go ($10/mo) — BEST OVERALL
 - **India:** 🟢 UPI, no phone gate, no country restriction
-- **Models:** API-31/docs-30 + Zen + free floor (DS Flash Free, Hy4 Flash Free, HungerG Free)
-- **Best $/req:** DeepSeek V4.1 Flash at $0.0003/req (32,258 heavy req/mo; **46,642 at the Nov 27 measured fleet profile, $0.002144 pinned**); GLM-5.3 at $0.0027/req (3,720 heavy; 3,227 measured, 20×); M3.1 Flash at $0.0020 (4,975 heavy; 4,905 measured)
-- **Ceiling:** Argon AA 51 at ~$0.0137/req (851 req/mo measured Nov 27, **55-day retained**) — the Go ceiling on v5.0.2; K3.1 Pro AA 47 at $0.0372 (188 req/mo measured Nov 27, privacy-safe). **Argon Dec-1 time-bomb** (50% off ends Nov 30).
+- **Models:** API-32/docs-32 + Zen + free floor (DS Flash Free, Hy4 Flash Free, SubQ; Beam/Iceman train)
+- **Best $/req:** DeepSeek V4.1 Flash at $0.0003/req (32,607 heavy req/mo; **45,382 at the Dec 6 measured fleet profile, $0.002204 pinned**); GLM-5.3 at $0.0027/req (3,723 heavy; 3,155 measured, 20×); M3.1 Flash at $0.0020 (4,975 heavy; 4,801 measured); MiniMax M4 at $0.0113/req (885 heavy; 951 measured, AA 47)
+- **Ceiling:** Argon AA 51 at ~$0.0550/req (209 req/mo measured Dec 6, **55-day retained**); K3.1 Pro AA 47 at $0.0133/req (739 req/mo measured, privacy-safe); MiniMax M4 AA 47 at $0.0113/req (951 req/mo — the premium value pick).
 - **Why #1:** Only plan combining a 50-AA ceiling, 32-model breadth, UPI, free floor, and OpenCode-native integration at $10
 - **Weakness:** One shared allowance (pools not additive across models); premium solo-coverage is small; weekly roster churn
 
@@ -254,8 +254,8 @@
 | Free option | Quality (AA v4.3.2, retired scale) | Limits | Training? | India? |
 |---|---|---|---|---|
 | DeepSeek V4.1 Flash Free | AA 32 (v5.0.2; 1017 ckpt) | Unlimited-ish | No (ZDR through Dec 31) | 🟢 |
-| GLM-5.3-Flash Free (page-silent removed Nov 27) | AA 28 (v5.0.1) | Removed | — | — |
-| Beam Free | AA 30 | Limited time/regions | No (30-day) | 🟢 (India not excluded) |
+| GLM-5.3-Flash Free (page-silent removed) | AA 28 (v5.0.2) | Removed | — | — |
+| Beam Contributor | AA 18 | Limited time/regions | **Yes (trains)** | 🟢 (India not excluded) |
 | Groq free tier | gpt-oss-20b/120b | 1,000 req/day | Standard | 🟢 |
 | Z.ai free GLM-4.7-Flash | AA ~? | Free | Not verified | 🟢 |
 | Z.ai free GLM-4.5-Flash | AA ~? | Free | Not verified | 🟢 |

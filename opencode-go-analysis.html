@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenCode Go — Model Intelligence &amp; Value Report · Nov 27 2026 (AA v5.0.2)</title>
-<meta name="description" content="OpenCode Go benchmark report: AA Intelligence Index v5.0.2 scores, pricing, caps, measured usage, value and capacity for all 31 Go models. Snapshot Nov 27, 2026.">
+<title>OpenCode Go — Model Intelligence &amp; Value Report · Dec 6 2026 (AA v5.0.2)</title>
+<meta name="description" content="OpenCode Go benchmark report: AA Intelligence Index v5.0.2 scores, pricing, caps, measured usage, value and capacity for all 32 Go models. Snapshot Dec 6, 2026.">
 <style>
 /* ============ design tokens ============ */
 :root{
@@ -87,6 +87,8 @@ pre{
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 pre code{background:none;border:none;padding:0;margin:0;color:var(--txt);white-space:pre}
+/* Long inline code in prose must wrap on mobile instead of widening the card */
+p code,li code,td code{white-space:normal;overflow-wrap:anywhere}
 
 /* ============ hero ============ */
 .hero{padding:30px 26px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#121828 0%,#0d1220 55%,#0a0d14 100%)}
@@ -512,22 +514,47 @@ table.tbl tbody tr:hover td{background-color:rgba(108,140,255,.09)}
 }
 /* QA Nov 27: prose chips wrap at all widths (13px inner overflow at 1440) */
 p.prose .chip{white-space:normal}
+
+/* ============ what's new / notice ============ */
+.notice-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:14px 0 0;padding:10px 13px;border-radius:var(--radius);
+  background:linear-gradient(90deg,rgba(78,201,143,.12),rgba(108,140,255,.08));
+  border:1px solid rgba(78,201,143,.3);color:var(--txt-2);font-size:13px;
+}
+.notice-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(78,201,143,.7);flex:none}
+.notice-bar .k{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--green);white-space:nowrap}
+.notice-bar .txt{min-width:0;flex:1 1 320px;line-height:1.5}
+.notice-bar .txt b{color:#fff}
+.notice-bar a{white-space:nowrap;font-weight:650}
+.notice-close{background:none;border:0;color:var(--dim);font-size:18px;line-height:1;cursor:pointer;padding:0 2px;font-family:inherit}
+.notice-close:hover{color:#fff}
+.whatsnew{margin:18px 0 6px}
+.wn-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+.wn-head h2{margin:0}
+.wn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.wn-card{padding:15px 16px;margin:0}
+.wn-card .chip{font-size:10px;margin-bottom:8px}
+.wn-card h3{font-size:14px;margin:0 0 5px}
+.wn-card p{margin:0;font-size:12.5px;line-height:1.55;color:var(--txt-2)}
+.wn-card p b{color:#fff}
+@media (max-width:600px){.notice-bar{margin:10px 0 0}.notice-bar .txt{flex-basis:100%;order:3}.whatsnew{margin-top:14px}}
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="hero-inner">
-    <p class="hero-eyebrow"><span class="dot"></span> OpenCode Go · Nov 27, 2026 <span class="sep">·</span> AA v5.0.2 <span class="sep">·</span> Live snapshot</p>
+    <p class="hero-eyebrow"><span class="dot"></span> OpenCode Go · Dec 6, 2026 <span class="sep">·</span> AA v5.0.2 <span class="sep">·</span> Live snapshot</p>
     <h1>Model Intelligence &amp; Value Report</h1>
-<p class="hero-sub">Re-scored <b>November 24, 2026</b>, usage &amp; deltas through <b>November 27</b> <span class="sep">·</span> AA Intelligence Index <b>v5.0.2</b> <span class="sep">·</span> 31 Go models / 37 priced tiers <span class="sep">·</span> capacity &amp; value from 30 days of provider-side requests <span class="sep">·</span> Vals AI v2.2 <span class="sep">·</span> running OpenCode v2.4.1</p>
+<p class="hero-sub">Re-scored <b>November 24, 2026</b>, usage &amp; deltas through <b>December 6</b> <span class="sep">·</span> AA Intelligence Index <b>v5.0.2</b> <span class="sep">·</span> 32 Go models / 35 priced rows <span class="sep">·</span> capacity &amp; value from 30 days of provider-side requests <span class="sep">·</span> Vals AI v2.2 <span class="sep">·</span> running OpenCode v2.4.5</p>
     <div class="chiprow" id="hero-chips">
-      <div class="statchip"><span class="v">31</span><span class="l">Go models · 37 priced tiers</span></div>
+      <div class="statchip"><span class="v">32</span><span class="l">Go models · 35 priced rows</span></div>
       <div class="statchip accent"><span class="v">AA 51</span><span class="l">Gemini 4 Argon — the Go ceiling</span></div>
-      <div class="statchip"><span class="v">~47k</span><span class="l">DeepSeek V4.1 Flash req/mo · measured</span></div>
-      <div class="statchip danger"><span class="v">41,124 pts/$</span><span class="l">Muse Spark 1.3 value leader · trains</span></div>
-      <div class="statchip"><span class="v">38,901 req</span><span class="l">30-day measured usage · $78.31 list</span></div>
-      <div class="statchip"><span class="v">v2.4.1</span><span class="l">OpenCode on this machine · OmO 5.1.84</span></div>
+      <div class="statchip"><span class="v">~45k</span><span class="l">DeepSeek V4.1 Flash req/mo · measured</span></div>
+      <div class="statchip danger"><span class="v">40,430 pts/$</span><span class="l">Muse Spark 1.3 value leader · trains</span></div>
+      <div class="statchip"><span class="v">38,541 req</span><span class="l">30-day measured usage · $81.34 list</span></div>
+      <div class="statchip"><span class="v">v2.4.5</span><span class="l">OpenCode on this machine · OmO 5.1.99</span></div>
     </div>
   </div>
 </header>
@@ -565,15 +592,64 @@ p.prose .chip{white-space:normal}
 
 <main>
 
+  <div class="notice-bar" id="refresh-notice" role="status">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="k">Dec 6 refresh</span>
+    <span class="txt"><b>MiniMax M4</b> joins at AA 47 · <b>K3.1 Pro</b> cap confirmed at <b>$60</b> · <b>Argon</b> promo ended → $15 cap · <b>Step 5</b> re-scored 40 · usage re-pulled.</span>
+    <a href="#whats-new">What's new ↓</a>
+    <button class="notice-close" type="button" aria-label="Dismiss refresh notice">×</button>
+  </div>
+
 <!-- ==================== OVERVIEW ==================== -->
 <section id="overview" class="tabpanel active" aria-label="Overview">
+
+  <section id="whats-new" class="whatsnew" aria-label="What's new in this refresh">
+    <div class="wn-head">
+      <h2>What's new — Dec 6, 2026</h2>
+      <span class="chip chip-new">latest refresh</span>
+      <a class="small" href="#changes" style="margin-left:auto">Full change log ↓</a>
+    </div>
+    <div class="wn-grid">
+      <div class="card new wn-card">
+        <span class="chip chip-new">New models</span>
+        <h3>MiniMax M4 · GLM-5.4</h3>
+        <p><b>MiniMax M4</b> is the headline: AA 47, a $15 cap and ~951 measured req/mo — the best premium value on Go. <b>GLM-5.4</b> lands at AA 42 but is capacity-poor (~237 req/mo) next to Qwen4 Max.</p>
+      </div>
+      <div class="card new wn-card">
+        <span class="chip chip-new">Caps changed</span>
+        <h3>K3.1 Pro $60 · Argon $15</h3>
+        <p><b>Kimi K3.1 Pro</b> is confirmed at <b>$60</b> on both console and API → ~739 req/mo. The <b>Argon</b> 50%-off promo ended; it is now $4/$20 at a <b>$15 cap</b> → ~209 req/mo. Argon is still the AA 51 ceiling; M4 is now the value pick.</p>
+      </div>
+      <div class="card new wn-card">
+        <span class="chip chip-new">Step 5 is back</span>
+        <h3>Re-released at AA 40</h3>
+        <p><b>Step 5</b> returned Nov 30 with vision and a 1M context; AA re-scored it <b>40</b> (was 29). ~562 req/mo. The API now marks the SKU proprietary — re-verify the old open-weights claim.</p>
+      </div>
+      <div class="card new wn-card">
+        <span class="chip chip-new">Free floor</span>
+        <h3>Beam now trains · SubQ is new</h3>
+        <p><b>Beam Contributor</b> replaced Beam Free on Dec 1 and now <b>trains</b>. <b>SubQ Savant 1.4 Free</b> is a 4M-context lane with no training (but retained/reviewed). The zero-retention floor is still <b>DeepSeek Free + Hy4 Flash Free</b>.</p>
+      </div>
+      <div class="card new wn-card">
+        <span class="chip chip-new">Usage re-pull</span>
+        <h3>38,541 req / $81.34</h3>
+        <p>Provider-side, all machines, Nov 6–Dec 6. DeepSeek is pinned at <b>$0.002204/req</b> (35.2% peak) → <b>45,382 req/mo</b>. Fleet triple 3,272 / 816 / 212,380. Meter 13.0% ($7.81/$60).</p>
+      </div>
+      <div class="card new wn-card">
+        <span class="chip chip-new">Tooling</span>
+        <h3>OpenCode v2.4.5 · OmO 5.1.99</h3>
+        <p>MCP servers survive dropped connections, new desktop question UI, run automations now, bundled ripgrep 16.0.0. This machine is on <b>v2.4.5</b>. Dual-host is still paused (PR #9391 open, last updated Nov 19).</p>
+      </div>
+    </div>
+  </section>
+
   <h2>Which model, in one screen</h2>
   <div class="card key" id="answer-card">
-    <div class="answer-row"><span class="chip chip-new">daily driver</span><span><b>DeepSeek V4.1 Flash</b> — the session driver. <b class="stat">46,642</b> req/mo solo-usage coverage · 10× multiplier — meter says $60 (docs cap $100), see <a href="#limits" data-tab-link="limits">Capacity &amp; meter</a>.</span></div>
-    <div class="answer-row"><span class="chip chip-new">quality</span><span><b>MiniMax M3.1 Flash</b> — paid work that must be right the first time. <b class="stat">4,905</b> measured req/mo · Vals 51.75%, 141 tok/s.</span></div>
-    <div class="answer-row"><span class="chip chip-new">escalate</span><span><b>Gemini 4 Argon</b> (AA 51, 55-day retained) for planning and agentic execution · <b>Kimi K3.1 Pro</b> (AA 47, 1M ctx, 0-day, max effort) for the hardest 5% and privacy-safe escalation — 851 / 188 measured req/mo.</span></div>
+    <div class="answer-row"><span class="chip chip-new">daily driver</span><span><b>DeepSeek V4.1 Flash</b> — the session driver. <b class="stat">45,382</b> req/mo solo-usage coverage · 10× multiplier — meter says $60 (docs cap $100), see <a href="#limits" data-tab-link="limits">Capacity &amp; meter</a>.</span></div>
+    <div class="answer-row"><span class="chip chip-new">quality</span><span><b>MiniMax M4</b> — paid work that must be right the first time. <b class="stat">951</b> measured req/mo · AA 47, Vals 61.65%, 150 tok/s.</span></div>
+    <div class="answer-row"><span class="chip chip-new">escalate</span><span><b>Gemini 4 Argon</b> (AA 51, 55-day retained) for planning and agentic execution · <b>Kimi K3.1 Pro</b> (AA 47, 1M ctx, 0-day, max effort) for the hardest 5% and privacy-safe escalation — 209 / 739 measured req/mo.</span></div>
     <div class="answer-row"><span class="chip chip-new">explore</span><span><b>Claude Haiku 5.5 (≤100K)</b> <span class="chip chip-partial">×5 tier</span> for subagents and repo Q&amp;A — fastest Claude at 257 tok/s.</span></div>
-    <div class="answer-row"><span class="chip chip-new">free floor</span><span><b>DeepSeek V4.1 Flash Free</b> · Hy4 Flash Free twin — bulk and cap overflow at $0. (GLM-5.3-Flash Free was page-silently removed; MiniMax M3.1 Flash Free was deprecated Nov 17.)</span></div>
+    <div class="answer-row"><span class="chip chip-new">free floor</span><span><b>DeepSeek V4.1 Flash Free</b> · Hy4 Flash Free · <b>SubQ Savant 1.4 Free</b> — bulk and cap overflow at $0. (SubQ is no-training but retained/reviewed; Beam Contributor and Iceman now train.)</span></div>
     <div class="answer-row"><span class="chip chip-zdr">the $10 verdict</span><span><b>Worth it</b> when your usage lands on a high-multiplier lane — 10× = solo-usage DeepSeek coverage vs the $10 price. One shared allowance, normalized per model; a single-model workflow below its break-even is cheaper direct. Full routing → <a href="#tasks" data-tab-link="tasks">Tasks</a>.</span></div>
   </div>
 
@@ -590,7 +666,7 @@ p.prose .chip{white-space:normal}
     <div class="card">
       <h3 class="card-title">What Go is not</h3>
       <ul class="clean tight">
-<li><span class="bad">Not unlimited.</span> K3.1 Pro is 188 requests/month measured (269 on the heavy mix).</li> <li><span class="bad">Not a frontier pass.</span> Fable 5.2 (65), GPT-6.2 Astra (62), Gemini 4 Neon (62), Carbon (60) and Opus 5.5 (59) sit outside Go.</li>
+<li><span class="bad">Not unlimited.</span> K3.1 Pro is 739 requests/month measured (752 on the heavy mix); Argon is 209.</li> <li><span class="bad">Not a frontier pass.</span> Fable 5.2 (65), GPT-6.2 Astra (62), Gemini 4 Neon (62), Carbon (60) and Opus 5.5 (59) sit outside Go.</li>
 <li><span class="bad">Not private by default for Muse.</span> <span class="chip chip-danger">trains — non-client only</span></li> <li><span class="bad">Not India-neutral.</span> Go is the only plan here with documented UPI.</li>
       </ul>
     </div>
@@ -599,7 +675,7 @@ p.prose .chip{white-space:normal}
   <h2>Three findings that hold after the re-baseline</h2>
   <div class="card key">
     <h3 class="card-title">1 · Intelligence ceiling reversed</h3>
-    <p>Gemini 4 Argon (51) is now both the ceiling <i>and</i> the best top-end value on Go: 851 req/mo measured, 3× multiplier, <b>55-day retained (worst on the roster — not for client/PHI work without a contract check)</b>, 50%-off through Nov 30 (Dec 1 snap-back $2→$4 / $10→$20 halves coverage — use-or-lose). Privacy-safe escalation is <b>Kimi K3.1 Pro</b> (47, 0-day, 1M ctx, max effort). K3.1 Pro remains useful where its specific strengths matter — 1M context and a true max-effort variant.</p>
+    <p>Gemini 4 Argon (51) is still the ceiling but no longer the value story: the 50%-off promo ended Nov 30, the cap reset to $15 and list price returned to $4/$20/$0.20 — <b>~209 req/mo measured</b> at <b>55-day retention</b> (worst on the roster, not for client/PHI without a contract check). <b>MiniMax M4</b> (AA 47, 0-day, 1M ctx, ~951 req/mo) is the new premium value; <b>Kimi K3.1 Pro</b> (AA 47, $60 cap now confirmed, ~739 req/mo) is the privacy-safe max-effort escalation.</p>
   </div>
   <div class="chartcard">
     <p class="chart-title">Go vs frontier — the intelligence ladder</p>
@@ -610,43 +686,47 @@ p.prose .chip{white-space:normal}
 
   <div class="card key">
     <h3 class="card-title">2 · The value podium is stable — with one red flag</h3>
-    <p>Muse Spark 1.3 (41,124 pts/$) · MiMo-V2.6-Flash (21,435) · DeepSeek V4.1 Flash (14,925). Muse wins the math but <span class="chip chip-danger">trains — non-client only</span>; DeepSeek remains the volume king with <b>46,642</b> measured req/mo and a 10× multiplier (docs cap $100).</p>
+    <p>Muse Spark 1.3 (40,430 pts/$) · Hy4 flash (21,908) · MiMo-V2.6-Flash (21,074) · DeepSeek V4.1 Flash (14,522). Muse wins the math but <span class="chip chip-danger">trains — non-client only</span>; DeepSeek remains the volume king with <b>45,382</b> measured req/mo and a 10× multiplier (docs cap $100).</p>
   </div>
   <div class="chartcard">
     <p class="chart-title">Intelligence per dollar — AA pts/$</p>
     <p class="chart-sub">AA points per limit-dollar on the measured profile, best first.</p>
     <svg id="chart-value-bars" class="chart" viewBox="0 0 1000 680" role="img" aria-label="Horizontal bar chart of AA points per dollar by model on a log scale"></svg>
-    <p class="chart-caption">Source: CANON value table (AA v5.0.2 ÷ measured-profile $/req), Nov 27 2026. Free SKUs (Beam Free, Iceman, HungerG Free, Hy4 Flash Free) score ∞ and are excluded from the bars. Muse Spark 1.3 leads the math — trains, non-client only.</p>
+    <p class="chart-caption">Source: CANON value table (AA v5.0.2 ÷ measured-profile $/req), Dec 6 2026. Free SKUs (DeepSeek Free, Hy4 Flash Free, SubQ, Beam Contributor, Iceman) score ∞ and are excluded from the bars. Muse Spark 1.3 leads the math — trains, non-client only.</p>
   </div>
 
   <div class="card key">
     <h3 class="card-title">3 · The cheap tier compressed into noise</h3>
-    <p>Step 5 Preview / MiniMax M3.1 Flash score 29; GLM-5.3-Flash, GPT 6 Luna and Qwen3.8 Flash score 28; MiMo-V2.6-Flash 27. Within ±3 points is measurement noise — pick on capacity, price, speed and privacy, not on AA. The ladder chart above marks that band.</p>
+    <p>Step 5 was re-released on Nov 30 and re-scored <b>40</b> — no longer in the cheap tier. MiniMax M3.1 Flash scores 29; GLM-5.3-Flash, GPT 6 Luna and Qwen3.8 Flash 28; MiMo-V2.6-Flash 27. Within ±3 points is measurement noise — pick on capacity, price, speed and privacy, not on AA. The ladder chart above marks that band.</p>
   </div>
   <p class="small">Six more charts (two cost views, speed, capacity, your measured usage and the re-baseline) live in the <a href="#charts" data-tab-link="charts">Charts</a> tab.</p>
 
-  <h2>What changed — the Nov 27 refresh (AA v5.0.2)</h2>
+  <h2 id="changes">What changed — the Dec 6 refresh (AA v5.0.2 · provider-side re-pull)</h2>
   <p class="small">Rows expand for the detail. The full story behind each change is in the <a href="#bench" data-tab-link="bench">Benchmarks &amp; method</a> and <a href="#charts" data-tab-link="charts">Charts</a> tabs.</p>
   <div class="tblwrap">
     <table class="tbl" id="tbl-changes">
       <thead><tr><th scope="col">Change</th><th scope="col">What it means</th><th scope="col">Action</th></tr></thead>
       <tbody>
-        <tr class="change-row"><td class="name">AA v5.0.1 → v5.0.2 (Nov 24 rescore)</td><td>Five integer moves; composition unchanged.</td><td>Use only v5.0.2 numbers.</td></tr>
-        <tr class="detail-row"><td colspan="3">AA shipped v5.0.2 (Nov 24 — TB 4.0→4.1 rescore + FrontierCode regrade). Argon 50→<b>51</b>, K3.1 Pro 46→<b>47</b>, Haiku 5.5 36→<b>37</b> (both tiers), DeepSeek 33→<b>32</b>, Qwen3.8 Flash 29→<b>28</b>. Earlier history: AA shipped v5.0 (Oct 27) and v5.0.1 (Nov 3) and re-graded everything — K3.1 Pro 55.1 <span class="small">(v4.3.2)</span> → 46, Argon 53 → 50; deltas are large and non-uniform. Old scores appear once, labelled, in the re-baseline chart.</td></tr>
-        <tr class="change-row"><td class="name">Roster: −3 / +2 (API-31 / docs-30 chat)</td><td>LongCat-2.0, GLM-5.2 paid and LongCat 2.5 Free out; LongCat-2.5 paid and HungerG Free in.</td><td>Paid LongCat-2.5 for bulk; HungerG Free as a no-training free lane.</td></tr>
-        <tr class="detail-row"><td colspan="3">Removed: LongCat-2.0 (deprecated Nov 22), GLM-5.2 paid (deprecated Nov 19 — note console-page staleness if it still lists it), LongCat 2.5 Free (replaced by the paid SKU). Added: LongCat-2.5 paid ($0.30/$1.20/$0.006, Go $60/Plus $240, console est 11,400/5h, China-hosted 0-day, AA unmeasured) and HungerG Free (free/∞, limited-time, no-training per docs bullet + API training:false, AA unmeasured). History: 29→34→32, then Nov-27 delta −3/+2. The intelligence podium on Go is now <b>Argon 51 · K3.1 Pro 47 · Qwen4 Max 43</b>.</td></tr>
-        <tr class="change-row"><td class="name">Hy4 GA ≠ Hy4 preview</td><td>Same prices, different caps.</td><td>Pick deliberately — preview halves the allowance.</td></tr>
-        <tr class="detail-row"><td colspan="3">Two separate SKUs at identical prices but different caps: Hy4 (GA) $60/$240/$65 vs Hy4 preview $30/$120/$35. Only GA is scored (35); preview is a Go-only SKU.</td></tr>
-        <tr class="change-row"><td class="name">Tiered pricing found</td><td>Long-context work silently costs more.</td><td>Tier rows are tabulated in Models.</td></tr>
-        <tr class="detail-row"><td colspan="3">MiniMax M3 doubles its prices above 512K context; Qwen3.7 Plus triples above 256K. Haiku 5.5 &gt;100K is 5× the ≤100K tier.</td></tr>
-        <tr class="change-row"><td class="name">DeepSeek cap: docs $100 vs meter $60</td><td>Docs and meter disagree — closed unresolved.</td><td>Plan on docs' $100; read the meter verbatim.</td></tr>
-        <tr class="detail-row"><td colspan="3">The console meter still shows a $60 structure. Meter-accuracy bug <a href="https://github.com/anomalyco/opencode/issues/43032" target="_blank" rel="noopener">anomalyco/opencode#43032</a> was closed not-planned (Oct 11) — discrepancy persists. The cap history is documented once — in the <a href="#limits" data-tab-link="limits">Capacity &amp; meter</a> callout.</td></tr>
-        <tr class="change-row"><td class="name">Training SKUs flagged red</td><td>Muse Contributor and Iceman Contributor train.</td><td>Never route client, PHI or proprietary work there.</td></tr>
-        <tr class="detail-row"><td colspan="3">Muse Spark 1.3/1.2 Contributor and Iceman Contributor Free train on your data. Everything else is 0-day or 30-day retention, not trained.</td></tr>
-        <tr class="change-row"><td class="name">Primary basis = measured profile</td><td>Capacity math now runs on measured logs.</td><td>Heavy mix survives as a labelled secondary.</td></tr>
-        <tr class="detail-row"><td colspan="3">Value and capacity math now runs on 30-day provider-side logs (38,901 requests Oct 28–Nov 27: 3,250 in / 800 out / 207,357 cache-read per request; DeepSeek pinned at $0.002144/req on the measured 33.2% peak blend), not the old frozen heavy profile. Nov 26 watch: $0.00409/req peak-heavy day.</td></tr>
-        <tr class="change-row"><td class="name">v1-vs-v2 section archived</td><td>The fleet runs OpenCode v2.4.1 (v2.4.2 latest).</td><td>See <code>analysis/09-opencode-v1-vs-v2.md</code>.</td></tr>
-        <tr class="detail-row"><td colspan="3">The comparison tab is gone from this site; the write-up is archived in the repo.</td></tr>
+        <tr class="change-row"><td class="name">Usage re-pulled: 38,541 req / $81.34 / 30d</td><td>Provider-side, all machines; DeepSeek pinned at $0.002204/req (35.2% peak).</td><td>Capacity math re-based on 3,272 / 816 / 212,380 per request.</td></tr>
+        <tr class="detail-row"><td colspan="3">Window <b>Nov 6–Dec 6</b>: DeepSeek 35,884 requests ($79.07 list), Muse Spark 1.3 2,596 ($2.26), GPT-6 Luna 61 ($0.004) — <b>38,541 requests / $81.34 list</b> total. Fleet triple <b>3,272 input / 816 output+reasoning / 212,380 cache-read</b> per request. DeepSeek measured <b>$0.002204/req</b> at a <b>35.2% peak share</b> → <b>45,382 req/mo</b> at the $100 cap. New Go period <b>Nov 24 → Dec 24</b>: meter <b>13.0%</b> ($7.81/$60), MTD <b>5,041 req / $12.71 list</b>; single active account. Local-machine supplement (not mixed into the totals): 849 Go DeepSeek + 69 free DeepSeek requests in the same window.</td></tr>
+        <tr class="change-row"><td class="name">Kimi K3.1 Pro: $15 → $60 cap (resolved)</td><td>Console and API now agree; the contradiction is over.</td><td>~739 measured req/mo; still AA 47, 1M ctx, 0-day.</td></tr>
+        <tr class="detail-row"><td colspan="3">The Nov 27 $15 “hold” was based on the console; the <b>Dec 6 console now shows $60</b> (Go Plus $120, Teams $65), matching the API. At the measured profile <b>$0.08119/req</b> (frozen 12,004 cache-write) → <b>~739 req/mo</b>, 579 pts/$, break-even 123. Publish <b>$60</b>.</td></tr>
+        <tr class="change-row"><td class="name">Argon promo ended: $30 50%-off → $15 at list</td><td>Price doubled and the cap reset; coverage fell ~4×.</td><td>209 measured req/mo — a quality ceiling, not a volume lane.</td></tr>
+        <tr class="detail-row"><td colspan="3">The 50%-off window closed Nov 30. Argon is now <b>$4/$20/$0.20 at a $15 cap</b> → <b>~209 req/mo</b> measured (was 851 at $2/$10/$0.10 and a $30 cap). It remains the AA ceiling (51) and Vals #1 on Go (67.37%), but <b>MiniMax M4</b> (AA 47, ~951 req/mo, $15 cap) is the premium value pick.</td></tr>
+        <tr class="change-row"><td class="name">Roster: +4 / −2 (32 models)</td><td>MiniMax M4, GLM-5.4, SubQ Savant 1.4 Free, Beam Contributor in; Kimi K2.7 Code and HungerG Free out.</td><td>M4 is the new premium value; GLM-5.4 is capacity-poor; SubQ is a free 4M-ctx lane.</td></tr>
+        <tr class="detail-row"><td colspan="3"><b>Added:</b> <b>MiniMax M4</b> (Dec 3; AA 47, $0.80/$3.10/$0.05, $15 cap, ~951 req/mo), <b>GLM-5.4</b> (Dec 3; AA 42, $1.40/$4.40/$0.26, $15 cap, ~237 req/mo), <b>SubQ Savant 1.4 Free</b> (Dec 6 beta; 4M ctx, no training but retained/reviewed), <b>Beam Contributor</b> (Dec 1; replaces Beam Free, now <b>trains</b>). <b>Hy4 flash</b> moved from free to paid Nov 30 ($0.07/$0.281/$0.003, $100 cap, AA 24). <b>Removed:</b> Kimi K2.7 Code (deprecated Dec 1) and HungerG Free (page-silent). <b>Podium:</b> Argon 51 · K3.1 Pro / MiniMax M4 47 · Qwen4 Max 43 · GLM-5.4 42 · Step 5 40.</td></tr>
+        <tr class="change-row"><td class="name">Step 5 re-released and re-scored 40</td><td>The Nov 30 SKU is a different model from the 29-era preview.</td><td>562 measured req/mo; vision + 1M ctx.</td></tr>
+        <tr class="detail-row"><td colspan="3">Step 5 returned Nov 30 with vision and a 1M context; AA now scores it <b>40</b> (was 29 for the preview), 117 tok/s, 27.9s TFAAT, $1.48/AA task. Vals 53.06%. The API marks the new SKU <b>proprietary</b> — the old open-weights claim needs re-verification. $15 cap → ~562 req/mo.</td></tr>
+        <tr class="change-row"><td class="name">Vals re-priced Dec 3</td><td>Fable 5.2 70.06% #1; Argon 67.37% #6 (still #1 Go); Qwen4 Max 61.66%; M4 61.65%; K3.1 60.88%.</td><td>Use the Dec 3 board; old Nov 21 figures are history.</td></tr>
+        <tr class="detail-row"><td colspan="3">Vals Index (Dec 3): Claude Fable 5.2 <b>70.06%</b>, Gemini 4 Neon 69.23%, GPT-6.2 Astra 66.36%, Wonder Full 64.67%, <b>Qwen4 Max 61.66%</b>, <b>MiniMax M4 61.65%</b>, <b>Kimi K3.1 Pro 60.88%</b>, DeepSeek 59.66%, GLM-5.3 58.40%, Hy4 57.87%, Grok 4.7 56.53%, Step 5 53.06%, Beam 41.60%. Argon’s own page now shows <b>67.37% (#6 of 45)</b>, 45 min/test.</td></tr>
+        <tr class="change-row"><td class="name">Privacy: Beam now trains · SubQ retained</td><td>Beam Free became Beam Contributor; SubQ is no-training but not ZDR.</td><td>Zero-retention floor = DeepSeek Free + Hy4 Flash Free.</td></tr>
+        <tr class="detail-row"><td colspan="3">Beam Contributor (free) now <b>trains on prompts/completions</b> — the old no-training claim is withdrawn. SubQ Savant 1.4 Free does <b>not train</b>, but requests are <b>retained and may be reviewed</b>. Argon remains <b>55-day retained</b>; K3.1 Pro, MiniMax M4, GLM-5.4, Hy4 flash and DeepSeek are <b>0-day</b>. DeepSeek ZDR is valid through <b>Dec 31, 2026</b>. Muse Spark 1.3/1.2 and Iceman still train.</td></tr>
+        <tr class="change-row"><td class="name">Tooling: OpenCode v2.4.5 · OmO 5.1.99</td><td>MCP resilience, question UI, automations; dual-host still open.</td><td>This machine is on v2.4.5 (v1 1.19.6).</td></tr>
+        <tr class="detail-row"><td colspan="3">OpenCode <b>v2.4.5</b> (Dec 4): MCP servers survive dropped connections; new desktop question UI; run automations now; bundled ripgrep 16.0.0; Anthropic-compatible thinking signatures; markdown math. v2.4.0–2.4.4 added the built-in desktop browser, automations, video generation and pop-out settings. OmO <b>5.1.99</b> (Dec 5, senpi 2026.12.5). The v2 dual-host PR #9391 is still <b>open</b> (last updated Nov 19) — treat dual-host as paused. v1 latest is <b>1.19.6</b>.</td></tr>
+        <tr class="change-row"><td class="name">Telemetry: DeepSeek 187T/week</td><td>Hy4 flash fell 74% after going paid; SubQ entered at 1.4T.</td><td>Paid Hy4 flash is now a volume bet, not a default.</td></tr>
+        <tr class="detail-row"><td colspan="3">7 days to Dec 6 (tokens): DeepSeek V4.1 Flash <b>187T</b> (+2%), Hy4 flash <b>19T</b> (−74%), seaglass-alpha 5.8T (+291%), Muse Spark 1.3 4.1T (−10%), GLM-5.3-Flash 3.6T (−9%), MiMo-Flash 3.1T (+12%), Beam 2.5T (−51%), iceman 2.4T (+32%), GLM-5.3 2T (−30%), <b>SubQ Savant 1.4 1.4T (new)</b>. Source: opencode.ai/data, updated 2026-12-06T08:17Z.</td></tr>
+        <tr class="change-row"><td class="name">Primary basis = provider-side measured profile</td><td>All machines, not one local DB.</td><td>Heavy mix survives as a labelled secondary.</td></tr>
+        <tr class="detail-row"><td colspan="3">Value and capacity math now runs on <b>38,541 provider-side requests</b> (Nov 6–Dec 6): <b>3,272 in / 816 out / 212,380 cache-read</b> per request. DeepSeek is <b>$0.002204/req</b> (35.2% peak blend) — pinned, not recomputed. The frozen heavy mix (7.8k / 1.1k / 146k) stays as a labelled secondary. The local machine’s non-Go usage is reported separately and never mixed into the Go totals.</td></tr>
       </tbody>
     </table>
   </div>
@@ -655,7 +735,7 @@ p.prose .chip{white-space:normal}
 <!-- ==================== MODELS ==================== -->
 <section id="models" class="tabpanel" aria-label="Models and pricing">
   <h2>Models &amp; pricing — the full roster</h2>
-<p class="prose small">Prices are Go list prices per 1M tokens (input / output / cache-read / cache-write), verified live from <a href="https://opencode.ai/docs/go/" target="_blank" rel="noopener">opencode.ai/docs/go</a> on <b>Nov 27, 2026</b> <span class="chip chip-partial">tables moved to Console: console/go#pricing, console/go#limits — docs defer to Console as of Nov 17</span>. All intelligence numbers are <b>AA v5.0.2</b>. Latency columns: TTFT (time to first token) and <b>TFAAT (time to first answer token</b> — thinking-inclusive; TTFT + thinking time). Verbose-column gloss: <b>Exact</b> = the exact unrounded AA score from AA's page data; <b>AA $/task</b> = AA's measured cost to complete one Intelligence Index task. 31 models (API-31 / docs-30 chat count) expand to 37 priced rows where a tier boundary changes prices (Haiku 5.5 ×2, Grok 4.7 ×2, GPT 6 Luna ×2, GPT 5.6 Luna ×2, MiniMax M3 ×2, Qwen3.7 Plus ×2). Every column is sortable; the search box filters. Kimi K3.1 Pro cap held at <b>$15</b> (console page = billing authority; API metadata shows $60, unresolved).</p>
+<p class="prose small">Prices are Go list prices per 1M tokens (input / output / cache-read / cache-write), verified live from <a href="https://opencode.ai/docs/go/" target="_blank" rel="noopener">opencode.ai/docs/go</a> and the Console on <b>Dec 6, 2026</b> <span class="chip chip-partial">tables moved to Console: console/go#pricing, console/go#limits — docs defer to Console as of Nov 17</span>. All intelligence numbers are <b>AA v5.0.2</b>. Latency columns: TTFT (time to first token) and <b>TFAAT (time to first answer token</b> — thinking-inclusive; TTFT + thinking time). Verbose-column gloss: <b>Exact</b> = the exact unrounded AA score from AA's page data; <b>AA $/task</b> = AA's measured cost to complete one Intelligence Index task. <b>32 Go models</b> expand to <b>35 priced rows</b> where a tier boundary changes prices (Haiku 5.5 ×2, Grok 4.7 ×2, GPT 6 Luna ×2, GPT 5.6 Luna ×2, MiniMax M3 ×2, Qwen3.7 Plus ×2). Every column is sortable; the search box filters. <b>Kimi K3.1 Pro is $60</b> — console and API now agree. <b>Argon is $15 at list</b> after the promo ended.</p>
 
   <div class="tblwrap tall">
     <div class="tbltools">
@@ -689,12 +769,12 @@ p.prose .chip{white-space:normal}
     <div class="card">
       <h3 class="card-title">Footnotes</h3>
       <ul class="clean tight" id="roster-footnotes">
-<li><b>¹ Haiku 5.5 tiers:</b> the measured 170k-token request mix always bills at the <b>&gt;100K</b> tier ($0.50/$2.50/$0.05/$0.625). The ≤100K tier ($0.10/$0.50/$0.01/$0.125) only applies to short subagent/explore contexts — it is 5× cheaper. Both rows share one AA score (37 max on v5.0.2; spread was 36/35/30/25/19 max→low on v5.0.1).</li> <li><b>² DeepSeek pricing:</b> shown at <b>off-peak</b> rates; peak is ×2 (01:00–04:00 &amp; 06:00–10:00 UTC, Mon–Fri). Only DeepSeek V4.1 Flash's $/req in Value carries a measured 33.2% peak-share blend ($0.002144/req, Nov 27); V4 Pro's $/req is unblended off-peak — see ⁵.</li>
+<li><b>¹ Haiku 5.5 tiers:</b> the measured 170k-token request mix always bills at the <b>&gt;100K</b> tier ($0.50/$2.50/$0.05/$0.625). The ≤100K tier ($0.10/$0.50/$0.01/$0.125) only applies to short subagent/explore contexts — it is 5× cheaper. Both rows share one AA score (37 max on v5.0.2; spread was 36/35/30/25/19 max→low on v5.0.1).</li> <li><b>² DeepSeek pricing:</b> shown at <b>off-peak</b> rates; peak is ×2 (01:00–04:00 &amp; 06:00–10:00 UTC, Mon–Fri). Only DeepSeek V4.1 Flash's $/req in Value carries a measured 35.2% peak-share blend ($0.002204/req, Dec 6); V4 Pro's $/req is unblended off-peak — see ⁵.</li>
 <li><b>³ Checkpoint notes:</b> DeepSeek's catalog SKU is literally <b>“DeepSeek V4.1 Flash 1017”</b> — Go serves the 1017 checkpoint as the product (AA 32 = what you get); the earlier checkpoint ambiguity is resolved. Qwen3.8 Max's 34 belongs to the 0902 snapshot; the Go SKU is the 0803 snapshot, unscored — that checkpoint lottery stands.</li> <li><b>⁴ Tiered rows:</b> rows marked <span class="chip chip-derived">tier</span> only change prices above the boundary — their capacity is not separately computed; expect roughly half (double prices) to a third (triple prices) of the base-tier row.</li>
-<li><b>⁵ DeepSeek V4 Pro basis:</b> its $/req, req/mo, pts/$ and break-even are computed at <b>off-peak, unblended</b> prices — labelled <span class="chip chip-partial">off-peak basis; peak = 2×</span> on every row. Blended at the measured 33.2% peak share it would be ≈$0.01104/req → 1,359 req/mo · 2,083 pts/$ · break-even 906. Do not mix the two bases in one column.</li> <li><b>⁶ Kimi K3.1 Pro cap:</b> held at <b>$15</b> — the console page is the billing authority. API metadata shows $60 for this model; unresolved.</li> </ul> </div> <div class="card"> <h3 class="card-title">Not measured on v5.0.2</h3> <p class="small">These carry pricing and caps but <b>no intelligence score</b> — never quote an old-scale number for them:</p>
-<p> <span class="chip chip-unmeas">LongCat-2.5 (paid)</span> <span class="chip chip-unmeas">HungerG Free</span> <span class="chip chip-unmeas">Kimi K2.7 Code</span> <span class="chip chip-unmeas">Hy3</span> <span class="chip chip-unmeas">Qwen3.7 Plus</span> <span class="chip chip-unmeas">Muse Spark 1.2</span> <span class="chip chip-unmeas">DeepSeek V4.1 Flash (base ckpt)</span> <span class="chip chip-unmeas">Qwen3.8 Max (0803 SKU)</span> <span class="chip chip-unmeas">Kimi K3 (max)</span> <span class="chip chip-unmeas">Hy4 preview</span> </p>
+<li><b>⁵ DeepSeek V4 Pro basis:</b> its $/req, req/mo, pts/$ and break-even are computed at <b>off-peak, unblended</b> prices — labelled <span class="chip chip-partial">off-peak basis; peak = 2×</span> on every row. Blended at the measured 35.2% peak share it would be ≈$0.01142/req → 1,313 req/mo · 2,014 pts/$ · break-even 876. Do not mix the two bases in one column.</li> <li><b>⁶ Kimi K3.1 Pro cap:</b> <b>$60</b> — the Dec 6 console and API agree; the old $15/$60 contradiction is resolved.</li> </ul> </div> <div class="card"> <h3 class="card-title">Not measured on v5.0.2</h3> <p class="small">These carry pricing and caps but <b>no intelligence score</b> — never quote an old-scale number for them:</p>
+<p> <span class="chip chip-unmeas">LongCat-2.5 (paid)</span> <span class="chip chip-unmeas">SubQ Savant 1.4 Free</span> <span class="chip chip-unmeas">Hy3</span> <span class="chip chip-unmeas">Qwen3.7 Plus</span> <span class="chip chip-unmeas">Muse Spark 1.2</span> <span class="chip chip-unmeas">DeepSeek V4.1 Flash (base ckpt)</span> <span class="chip chip-unmeas">Qwen3.8 Max (0803 SKU)</span> <span class="chip chip-unmeas">Kimi K3 (max)</span> <span class="chip chip-unmeas">Hy4 preview</span> </p>
 <p class="small">History: <span class="chip chip-legacy">MiMo-V2.5 / MiMo-V2.5-Pro</span> were in the Nov 17 morning listing and were dropped from the live catalog the same day (roster 29→34→32). Nov-27 delta: <span class="chip chip-legacy">LongCat-2.0</span> (deprecated Nov 22) and <span class="chip chip-legacy">GLM-5.2 paid</span> (deprecated Nov 19) removed; <span class="chip chip-legacy">LongCat 2.5 Free</span> replaced by the paid SKU (roster → API-31/docs-30 chat).</p>
-<p class="small">Not on AA at all (Go-only SKUs): <span class="chip chip-danger">Iceman Contributor Free</span> <span class="chip">HungerG Free</span> <span class="chip">Hy4 Flash Free</span> </p>
+<p class="small">Not on AA at all (Go/Zen-only SKUs): <span class="chip chip-danger">Iceman Contributor Free</span> <span class="chip">SubQ Savant 1.4 Free</span> <span class="chip">Hy4 Flash Free</span> </p>
     </div>
   </div>
 </section>
@@ -726,7 +806,7 @@ p.prose .chip{white-space:normal}
 
   <h3>What the re-baseline changed</h3>
   <div class="grid2">
-    <div class="card"><h3 class="card-title">1 · Argon leads on Vals too</h3><p>Vals v2.2 puts Argon at <b>67.37%</b> — sixth overall (Nov 21 board), first among Go models.</p></div>
+    <div class="card"><h3 class="card-title">1 · Argon leads on Vals too</h3><p>Vals v2.2 puts Argon at <b>67.37%</b> — sixth overall (Dec 3 board), first among Go models.</p></div>
     <div class="card"><h3 class="card-title">2 · Harness gaps still dominate</h3><p>Vendor and independent scores disagree hardest on terminal harnesses: models posting 84–91 on vendor Terminal-Bench 2.1 scored 26–38 on standardized TB4.0 in the earlier pass. Treat any single harness number as a range; prefer models with two independent strong results.</p></div>
     <div class="card span2"><h3 class="card-title">3 · Part of the frontier gap is recency</h3><p>Fable 5.2 (65) is a November release — newer than most of the Go roster, so the gap to the frontier is not purely a scale artefact. Anchor comparisons on the models that exist on both sides of the fence.</p></div>
   </div>
@@ -785,14 +865,14 @@ p.prose .chip{white-space:normal}
     <p class="chart-title">Intelligence vs monthly capacity</p>
     <p class="chart-sub">Measured req/mo at Go caps, log x-axis vs AA v5.0.2. Area = pts/$. Median guides; top-right is better.</p>
     <svg id="chart-cap-scatter" class="chart" viewBox="0 0 1000 520" role="img" aria-label="Scatter plot of AA v5.0.2 intelligence versus measured monthly request capacity on a log scale"></svg>
-    <p class="chart-caption">Source: CANON value &amp; capacity computation, Nov 27 2026 (profile basis: 3,250 in / 800 out / 207,357 cache-read per request; DeepSeek pinned $0.002144/req). Free SKUs are excluded (∞ capacity). Haiku 5.5 appears at both price tiers.</p>
+    <p class="chart-caption">Source: CANON value &amp; capacity computation, Dec 6 2026 (profile basis: 3,272 in / 816 out / 212,380 cache-read per request; DeepSeek pinned $0.002204/req). Free SKUs are excluded (∞ capacity). Haiku 5.5 appears at both price tiers.</p>
   </div>
 
   <div class="chartcard">
     <p class="chart-title">Your measured usage — daily list value</p>
-    <p class="chart-sub">Oct 28 – Nov 27, 2026, per-day list value in USD (prior-window daily detail below). Nov 17 stands as the #1-day record; Nov 26 was peak-heavy at $0.00409/req.</p>
+    <p class="chart-sub">Nov 24 – Dec 6, 2026, per-day list value in USD (prior-window daily detail below). Nov 17 stands as the #1-day record; Nov 26 was peak-heavy at $0.00409/req.</p>
     <svg id="chart-usage" class="chart" viewBox="0 0 1000 380" role="img" aria-label="Bar chart of daily usage cost in USD from October 2026, highlighting the November 17 spike with November 18 marked partial"></svg>
-    <p class="chart-caption">Source: provider console API (<code>console/api/activity/go</code>, account acc_01KRFXCC…, Go period Nov 24–Dec 24; 30-day window Oct 28–Nov 27: 38,901 req / $78.31; single active account). Nov 17: 9,320 req / $18.70 / 2.64B tokens (standing #1 day). Nov 26 watch: $0.00409/req peak-heavy day. Daily values are rounded to cents.</p>
+    <p class="chart-caption">Source: provider console API (<code>console/api/activity/go</code>, account acc_01KRFXCC…, Go period Nov 24–Dec 24; 30-day window Nov 6–Dec 6: 38,541 req / $81.34; single active account). Nov 17: 9,320 req / $18.70 / 2.64B tokens (standing #1 day). Nov 26 watch: $0.00409/req peak-heavy day. Daily values are rounded to cents.</p>
   </div>
 
   <div class="chartcard">
@@ -819,24 +899,24 @@ p.prose .chip{white-space:normal}
         <th scope="col" class="note">Evidence</th>
       </tr></thead>
       <tbody>
-        <tr><td class="num">1</td><td class="name">Backend / API / refactors / migrations</td><td><b>Gemini 4 Argon</b> (hard) · DeepSeek V4.1 Flash (daily)</td><td>Kimi K3.1 Pro (1M ctx) · GLM-5.3</td><td>MiniMax M3.1 Flash</td><td><sup>¹</sup></td><td class="note">Argon AA 51 · Vals 67.37% · K3.1 Pro Vals 60.88% <span class="chip chip-indep">indep.</span></td></tr>
+        <tr><td class="num">1</td><td class="name">Backend / API / refactors / migrations</td><td><b>Gemini 4 Argon</b> (hard) · DeepSeek V4.1 Flash (daily)</td><td>Kimi K3.1 Pro (1M ctx) · GLM-5.3</td><td>MiniMax M4 / M3.1 Flash</td><td><sup>¹</sup></td><td class="note">Argon AA 51 · Vals 67.37% · K3.1 Pro 60.88% · M4 61.65% (Vals, Dec 3) <span class="chip chip-indep">indep.</span></td></tr>
         <tr><td class="num">2</td><td class="name">Frontend / UI (React, Tailwind, shadcn)</td><td><b>Muse Spark 1.3</b> <span class="chip chip-danger">trains</span></td><td>Kimi K3.1 Pro · Kimi K3</td><td>GLM-5.3-Flash</td><td>GPT-6.2 Astra / Fable 5.2</td><td class="note">Design Arena website #1 (earlier pass); K3 #3. Non-client only. <span class="chip chip-partial">partial</span></td></tr>
         <tr><td class="num">3</td><td class="name">Database / SQL</td><td><b>GLM-5.3</b></td><td>DeepSeek V4.1 Flash</td><td>MiniMax M3.1 Flash</td><td>Gemini-class agents</td><td class="note">Spider 2.0-Lite winning agent ran the GLM-5.2 lineage (earlier pass) <span class="chip chip-partial">partial</span></td></tr>
         <tr><td class="num">4</td><td class="name">Integrations / auth / webhooks / Kafka</td><td><b>Kimi K3.1 Pro</b></td><td>Hy4 preview</td><td>DeepSeek V4.1 Flash</td><td><sup>¹</sup></td><td class="note">MCP-Atlas: K3 84.2, Hy4 83.7; Toolathlon Hy4 74.1 (earlier pass) <span class="chip chip-partial">partial</span></td></tr>
-        <tr><td class="num">5</td><td class="name">Agentic terminal / DevOps / git / deploy</td><td><b>Gemini 4 Argon</b> · Kimi K3.1 Pro</td><td>Grok 4.7 · GLM-5.3</td><td>MiniMax M3.1 Flash · DeepSeek</td><td>GPT-6.2 Astra / <sup>¹</sup></td><td class="note">Vals v2.2: Argon 67.37% (first among Go models) · K3.1 Pro 60.88% <span class="chip chip-indep">indep.</span></td></tr>
-        <tr><td class="num">6</td><td class="name">Long-horizon autonomy (multi-hour)</td><td><b>Kimi K3.1 Pro</b> (1M ctx, max effort)</td><td>Step 5 Preview</td><td>DeepSeek V4.1 Flash · M3.1 Flash</td><td><sup>¹</sup></td><td class="note">SWE-Marathon 42.0 (earlier pass); METR horizon stale (May 2026) <span class="chip chip-partial">partial</span></td></tr>
+        <tr><td class="num">5</td><td class="name">Agentic terminal / DevOps / git / deploy</td><td><b>Gemini 4 Argon</b> · Kimi K3.1 Pro · MiniMax M4</td><td>Grok 4.7 · GLM-5.3</td><td>MiniMax M4 · DeepSeek</td><td>GPT-6.2 Astra / <sup>¹</sup></td><td class="note">Vals v2.2: Argon 67.37% (first among Go models) · K3.1 Pro 60.88% <span class="chip chip-indep">indep.</span></td></tr>
+        <tr><td class="num">6</td><td class="name">Long-horizon autonomy (multi-hour)</td><td><b>Kimi K3.1 Pro</b> (1M ctx, max effort) · MiniMax M4</td><td>Step 5 (AA 40)</td><td>DeepSeek V4.1 Flash · M3.1 Flash</td><td><sup>¹</sup></td><td class="note">SWE-Marathon 42.0 (earlier pass); METR horizon stale (May 2026) <span class="chip chip-partial">partial</span></td></tr>
         <tr><td class="num">7</td><td class="name">Visual QA / Playwright / GUI agents</td><td><b>Qwen3.8 Max</b> <span class="chip chip-danger">ckpt lottery</span></td><td>Kimi K3.1 Pro · Kimi K3</td><td>Qwen3.8 Flash</td><td>GPT-6.2 Astra</td><td class="note">OSWorld-Verified 86.1 #1 (earlier pass) <span class="chip chip-partial">partial</span></td></tr>
         <tr><td class="num">8</td><td class="name">Image / OCR / charts / screenshot→code</td><td><b>Qwen3.8 Max</b> · MiMo-V2.6-Pro</td><td>DeepSeek V4.1 Flash (vision)</td><td>Qwen3.8 Flash</td><td>GPT-6.2 Astra / Gemini Carbon</td><td class="note">MMMU-Pro 82.3; LMArena Vision #9 (earlier pass) <span class="chip chip-partial">partial</span></td></tr>
-        <tr><td class="num">9</td><td class="name">Planning / architecture reasoning</td><td><b>Gemini 4 Argon</b> (51, 55-day retained) · Kimi K3.1 Pro (47)</td><td>Grok 4.7 · Qwen4 Max</td><td>MiniMax M3.1 Flash / GLM-5.3-Flash</td><td>Fable 5.2 (65) / <sup>¹</sup></td><td class="note">AA v5.0.2 + Vals v2.2 (Argon 67.37% &gt; K3.1 Pro 60.88%) <span class="chip chip-indep">indep.</span></td></tr>
-        <tr><td class="num">10</td><td class="name">Debugging / root-cause analysis</td><td><b>Kimi K3.1 Pro</b> · Grok 4.7 (edge cases)</td><td>DeepSeek V4.1 Flash</td><td>MiniMax M3.1 Flash / free twins</td><td><sup>¹</sup></td><td class="note">K3 honesty battery 0/12 false “done” (earlier pass); family behaviour inherited <span class="chip chip-partial">partial</span></td></tr>
+        <tr><td class="num">9</td><td class="name">Planning / architecture reasoning</td><td><b>Gemini 4 Argon</b> (51, 55-day retained) · Kimi K3.1 Pro (47)</td><td>Grok 4.7 · Qwen4 Max</td><td>MiniMax M4 / GLM-5.3-Flash</td><td>Fable 5.2 (65) / <sup>¹</sup></td><td class="note">AA v5.0.2 + Vals v2.2 (Argon 67.37% &gt; K3.1 Pro 60.88%) <span class="chip chip-indep">indep.</span></td></tr>
+        <tr><td class="num">10</td><td class="name">Debugging / root-cause analysis</td><td><b>Kimi K3.1 Pro</b> · Grok 4.7 (edge cases)</td><td>DeepSeek V4.1 Flash</td><td>MiniMax M4 / free twins</td><td><sup>¹</sup></td><td class="note">K3 honesty battery 0/12 false “done” (earlier pass); family behaviour inherited <span class="chip chip-partial">partial</span></td></tr>
         <tr><td class="num">11</td><td class="name">Long context (huge repos / logs)</td><td><b>Kimi K3.1 Pro</b> (1M)</td><td>Gemini 4 Argon (1M, 55-day retained) · DeepSeek (1M, cheap cache)</td><td>DeepSeek V4.1 Flash</td><td>GPT-6 Astra / <sup>¹</sup></td><td class="note">1M native context; DeepSeek cache-read at $0.003/1M <span class="chip chip-indep">indep.</span></td></tr>
-        <tr><td class="num">12</td><td class="name">Bulk edits / boilerplate / tests</td><td><b>MiniMax M3.1 Flash</b></td><td>MiMo-V2.6-Flash · DeepSeek · Haiku 5.5 <span class="chip chip-partial">×5 tier</span> (≤100K)</td><td><b>DeepSeek V4.1 Flash Free ($0)</b></td><td>—</td><td class="note">M3.1 Flash 4,905 measured req/mo · MiMo-Flash 47,634 <span class="chip chip-indep">indep.</span></td></tr>
-        <tr><td class="num">13</td><td class="name">General intelligence / research</td><td><b>Gemini 4 Argon (51)</b> · Kimi K3.1 Pro (47)</td><td>Qwen4 Max (43) · Haiku 5.5 (37) <span class="chip chip-partial">×5 tier</span></td><td>MiniMax M3.1 Flash / free twins</td><td>Fable 5.2 (65) / <sup>¹</sup></td><td class="note">AA v5.0.2; Argon lowest hallucination rate on AA-Omniscience (earlier pass) <span class="chip chip-indep">indep.</span></td></tr>
+        <tr><td class="num">12</td><td class="name">Bulk edits / boilerplate / tests</td><td><b>MiniMax M3.1 Flash</b></td><td>MiMo-V2.6-Flash · DeepSeek · Haiku 5.5 <span class="chip chip-partial">×5 tier</span> (≤100K)</td><td><b>DeepSeek V4.1 Flash Free ($0)</b></td><td>—</td><td class="note">M3.1 Flash 4,801 measured req/mo · MiMo-Flash 46,830 <span class="chip chip-indep">indep.</span></td></tr>
+        <tr><td class="num">13</td><td class="name">General intelligence / research</td><td><b>Gemini 4 Argon (51)</b> · Kimi K3.1 Pro (47)</td><td>Qwen4 Max (43) · Haiku 5.5 (37) <span class="chip chip-partial">×5 tier</span></td><td>MiniMax M4 / free twins</td><td>Fable 5.2 (65) / <sup>¹</sup></td><td class="note">AA v5.0.2; Argon lowest hallucination rate on AA-Omniscience (earlier pass) <span class="chip chip-indep">indep.</span></td></tr>
         <tr><td class="num">14</td><td class="name">Data / ML notebooks</td><td><b>Kimi K3.1 Pro</b> · MiniMax M3.1 Flash</td><td>Qwen3.8 Flash</td><td>DeepSeek V4.1 Flash</td><td>Gemini-class agents</td><td class="note">MLE-bench Lite medal on the retired K2.7 line (earlier pass) <span class="chip chip-partial">partial</span></td></tr>
         <tr><td class="num">15</td><td class="name">Systems / overclock / ROM / homelab</td><td><b>Kimi K3.1 Pro</b> · Grok 4.7</td><td>MiMo-V2.6-Pro</td><td>DeepSeek V4.1 Flash</td><td>GPT-6 Sol / <sup>¹</sup></td><td class="note">Grok EEBench 64.0 (earlier pass) <span class="chip chip-partial">partial</span></td></tr>
         <tr><td class="num">16</td><td class="name">Voicebot / realtime telephony</td><td><b>DeepSeek V4.1 Flash</b></td><td>Kimi K3.1 Pro</td><td>MiMo-V2.6-Flash</td><td>— (audio models separate)</td><td class="note">Integration + proxy debugging; no dedicated bench exists <span class="chip chip-partial">partial</span></td></tr>
         <tr><td class="num">17</td><td class="name">Repo Q&amp;A / explore subagent</td><td><b>Claude Haiku 5.5 (≤100K)</b> <span class="chip chip-partial">×5 tier</span> · MiMo-V2.6-Flash</td><td>GLM-5.3-Flash</td><td>DeepSeek free twin / Hy4 Flash Free</td><td>—</td><td class="note">Fastest Claude (257 tok/s); ≤100K only — Models footnote ¹ <span class="chip chip-indep">indep.</span></td></tr>
-        <tr><td class="num">18</td><td class="name">Spec / plan writing</td><td><b>Kimi K3.1 Pro</b> · Gemini 4 Argon</td><td>Grok 4.7 · Muse Spark 1.3 <span class="chip chip-danger">trains</span></td><td>MiniMax M3.1 Flash</td><td><sup>¹</sup> / Fable 5.2</td><td class="note">AA v5.0.2; K3.1 Pro — the only max-effort top-end ration <span class="chip chip-indep">indep.</span></td></tr>
+        <tr><td class="num">18</td><td class="name">Spec / plan writing</td><td><b>Kimi K3.1 Pro</b> · Gemini 4 Argon</td><td>Grok 4.7 · Muse Spark 1.3 <span class="chip chip-danger">trains</span></td><td>MiniMax M4</td><td><sup>¹</sup> / Fable 5.2</td><td class="note">AA v5.0.2; K3.1 Pro — the only max-effort top-end ration <span class="chip chip-indep">indep.</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -844,9 +924,9 @@ p.prose .chip{white-space:normal}
 
   <h3>How to route this machine's work</h3>
   <div class="grid2">
-    <div class="card"><h3 class="card-title">Default day</h3><p><b>DeepSeek V4.1 Flash</b> as the session driver. <b>MiniMax M3.1 Flash</b> for paid quality work that must be right the first time. <b>DeepSeek V4.1 Flash Free</b> or the Hy4 Flash Free twin for bulk and whenever a cap binds. <b>Claude Haiku 5.5</b> <span class="chip chip-partial">×5 tier</span> for explore/subagent contexts <b>under 100K tokens</b>.</p></div>
-    <div class="card"><h3 class="card-title">Escalation ladder</h3><p><b>Argon</b> (AA 51, 55-day retained, 50%-off through Nov 30 — Dec 1 snap-back halves coverage) for planning and agentic execution. <b>K3.1 Pro</b> (AA 47, 1M context) for the hardest architecture and marathon debugging. <b>Qwen3.8 Max</b> <span class="chip chip-danger">ckpt lottery</span> for final visual verification. Outside Go: Opus 5.5 / Fable 5.2 only for must-not-fail work.</p></div>
-    <div class="card"><h3 class="card-title">Client / PHI work</h3><p>Paid, no-training routes only: <b>GLM-5.3-Flash</b>, <b>MiMo-V2.6-Pro</b>, <b>Argon</b> (55-day retained — keep client/PHI work contract-checked), <b>DeepSeek</b> (ZDR renewed, valid through Dec 31, 2026 — re-verify). Never a training SKU <span class="chip chip-danger">trains — non-client only</span>, never OpenAI on the CV contract that bans it.</p></div>
+    <div class="card"><h3 class="card-title">Default day</h3><p><b>DeepSeek V4.1 Flash</b> as the session driver. <b>MiniMax M4</b> for paid quality work that must be right the first time (AA 47, ~951 req/mo); M3.1 Flash for cheap bulk. <b>DeepSeek V4.1 Flash Free</b> or the Hy4 Flash Free twin for bulk and whenever a cap binds. <b>Claude Haiku 5.5</b> <span class="chip chip-partial">×5 tier</span> for explore/subagent contexts <b>under 100K tokens</b>.</p></div>
+    <div class="card"><h3 class="card-title">Escalation ladder</h3><p><b>Argon</b> (AA 51, 55-day retained, promo ended Nov 30 → ~209 req/mo) for the hardest non-client planning. <b>K3.1 Pro</b> (AA 47, 1M context, ~739 req/mo) for privacy-safe marathon work; <b>MiniMax M4</b> (AA 47, ~951 req/mo) is the premium value driver. <b>Qwen3.8 Max</b> <span class="chip chip-danger">ckpt lottery</span> for final visual verification. Outside Go: Opus 5.5 / Fable 5.2 only for must-not-fail work.</p></div>
+    <div class="card"><h3 class="card-title">Client / PHI work</h3><p>Paid, no-training routes only: <b>Kimi K3.1 Pro</b>, <b>MiniMax M4</b>, <b>GLM-5.4</b>, <b>GLM-5.3-Flash</b>, <b>MiMo-V2.6-Pro</b>, <b>DeepSeek</b> (ZDR renewed through Dec 31, 2026 — re-verify). <b>Argon</b> is 55-day retained — contract-check before client/PHI work. Never a training SKU <span class="chip chip-danger">trains — non-client only</span>, never OpenAI on the CV contract that bans it.</p></div>
     <div class="card"><h3 class="card-title">Frontend and visual work</h3><p><b>Muse Spark 1.3</b> wins Design Arena — <span class="chip chip-danger">trains — non-client only</span>. On client work use <b>K3.1 Pro</b> or <b>GLM-5.3</b> for generation, and <b>Qwen3.8 Max</b> <span class="chip chip-danger">ckpt lottery</span> only for the final screenshot verification pass; run the screenshot-diff loop on Qwen3.8 Flash or DeepSeek vision.</p></div>
   </div>
 </section>
@@ -854,7 +934,7 @@ p.prose .chip{white-space:normal}
 <!-- ==================== VALUE ==================== -->
 <section id="value" class="tabpanel" aria-label="Value and money">
   <h2>Value &amp; money — the one table</h2>
-<p class="prose small">Every money question — value, capacity and go-vs-direct — in one table, rendered from <code>MODELS</code>. Intelligence = AA v5.0.2. <b>$/req and req/mo use the measured profile</b> (3,250 in / 800 out+reasoning / 207,357 cache-read per request, 38,901 provider-side requests Oct 28–Nov 27; DeepSeek pinned at the measured $0.002144/req, 33.2% peak blend). Every req/mo figure here is <b>solo-usage coverage</b> — how much the plan covers if you use only that model — which is exactly how the docs define the per-model limits (see <a href="#limits" data-tab-link="limits">Capacity &amp; meter</a>). <b>Break-even</b> = the requests $10 buys at direct prices. <b>Go multiplier</b> = the model's cap ÷ $10 (a solo-usage ratio: 10× = solo DeepSeek coverage vs the $10 price).</p>
+<p class="prose small">Every money question — value, capacity and go-vs-direct — in one table, rendered from <code>MODELS</code>. Intelligence = AA v5.0.2. <b>$/req and req/mo use the measured profile</b> (3,272 in / 816 out+reasoning / 212,380 cache-read per request, 38,541 provider-side requests Nov 6–Dec 6; DeepSeek pinned at the measured $0.002204/req, 35.2% peak blend). Every req/mo figure here is <b>solo-usage coverage</b> — how much the plan covers if you use only that model — which is exactly how the docs define the per-model limits (see <a href="#limits" data-tab-link="limits">Capacity &amp; meter</a>). <b>Break-even</b> = the requests $10 buys at direct prices. <b>Go multiplier</b> = the model's cap ÷ $10 (a solo-usage ratio: 10× = solo DeepSeek coverage vs the $10 price).</p>
 
   <div class="tblwrap tall">
     <div class="tbltools">
@@ -913,19 +993,19 @@ p.prose .chip{white-space:normal}
 <!-- ==================== LIMITS ==================== -->
 <section id="limits" class="tabpanel" aria-label="Capacity and meter">
   <h2>Capacity &amp; meter — how long you can actually program</h2>
-<p class="prose small">Capacity is computed from your <b>measured fleet profile</b>: 30 days of provider-side logs, Oct 28–Nov 27 — <b>38,901 requests</b> averaging 3,250 input / 800 output+reasoning / 207,357 cache-read tokens per request. No session content or client data is used; only aggregates. The paid models <b>share one allowance</b> (docs, Nov 17), normalized per model: each limit below is <b>solo-usage coverage</b>. Sub-limits are structural: <b>5-hour = 20%</b> (rolling, starts on first use), <b>weekly = 50%</b> (resets Mon 00:00 UTC), <b>monthly = 100%</b> of the shared allowance. Per-model capacity lives in the <a href="#value" data-tab-link="value">money table</a> (Req/5h, Req/week, Req/mo columns).</p>
+<p class="prose small">Capacity is computed from your <b>measured fleet profile</b>: 30 days of provider-side logs, Nov 6–Dec 6 — <b>38,541 requests</b> averaging 3,272 input / 816 output+reasoning / 212,380 cache-read tokens per request. No session content or client data is used; only aggregates. The paid models <b>share one allowance</b> (docs, Nov 17), normalized per model: each limit below is <b>solo-usage coverage</b>. Sub-limits are structural: <b>5-hour = 20%</b> (rolling, starts on first use), <b>weekly = 50%</b> (resets Mon 00:00 UTC), <b>monthly = 100%</b> of the shared allowance. Per-model capacity lives in the <a href="#value" data-tab-link="value">money table</a> (Req/5h, Req/week, Req/mo columns).</p>
 
   <div class="grid2">
     <div class="card">
       <h3 class="card-title">Measured fleet profile — primary basis</h3>
       <table class="kv">
         <tbody>
-          <tr><td>Requests (30 days, Oct 28–Nov 27)</td><td class="num"><b>38,901</b></td></tr>
-          <tr><td>DeepSeek V4.1 Flash share</td><td class="num">dominates (33.2% peak)</td></tr>
-          <tr><td>Average per request</td><td class="num"><b>3,250 in / 800 out / 207,357 cache-read</b></td></tr>
+          <tr><td>Requests (30 days, Nov 6–Dec 6)</td><td class="num"><b>38,541</b></td></tr>
+          <tr><td>DeepSeek V4.1 Flash share</td><td class="num">dominates (35.2% peak)</td></tr>
+          <tr><td>Average per request</td><td class="num"><b>3,272 in / 816 out / 212,380 cache-read</b></td></tr>
           <tr><td>Cache-write (models that bill it)</td><td class="num">≈5,000/req (Kimi K3.1 Pro frozen 12,004; GPT-6 Luna frozen 3,248)</td></tr>
-          <tr><td>List value / average cost</td><td class="num"><b>$78.31 · $0.00201/req</b></td></tr>
-          <tr><td>DeepSeek pinned $/req</td><td class="num">$0.002144 (33.2% peak blend — do not recompute from triple)</td></tr>
+          <tr><td>List value / average cost</td><td class="num"><b>$81.34 · $0.00201/req</b></td></tr>
+          <tr><td>DeepSeek pinned $/req</td><td class="num">$0.002204 (35.2% peak blend — do not recompute from triple)</td></tr>
         </tbody>
       </table>
     </div>
@@ -938,14 +1018,14 @@ p.prose .chip{white-space:normal}
           <tr><td>DeepSeek $/req on this profile</td><td class="num">$0.0031</td></tr>
           <tr><td>vs measured profile</td><td class="num">~1.6× heavier per request</td></tr>
           <tr><td>Used for</td><td class="num">the labelled “heavy mix” columns only</td></tr>
-          <tr><td>Peak-share assumption</td><td class="num">frozen at 40% (measured reality: 33.2%)</td></tr>
+          <tr><td>Peak-share assumption</td><td class="num">frozen at 40% (measured reality: 35.2%)</td></tr>
         </tbody>
       </table>
       <p class="small">The vendor's own estimates assume a much lighter request (see the table below) — that is why vendor request counts and this report's differ. The estimate tables now live on the Console (console/go#limits); the docs defer to Console as of Nov 17.</p>
     </div>
   </div>
 
-  <h3>30-day measured usage — provider-side (as of the Nov 27 pull)</h3>
+  <h3>30-day measured usage — provider-side (as of the Dec 6 pull)</h3>
   <div class="tblwrap">
     <table class="tbl" id="tbl-usage30">
       <thead><tr>
@@ -958,20 +1038,20 @@ p.prose .chip{white-space:normal}
         <th scope="col" class="num">$/req</th>
       </tr></thead>
       <tbody>
-        <tr><td class="name">deepseek-v4.1-flash</td><td class="num">—</td><td class="num" colspan="3">share dominates the window; pinned $0.002144/req @ 33.2% peak blend</td><td class="num">—</td><td class="num">$0.002144</td></tr>
-        <tr><td class="name">kimi-k3.1-pro</td><td class="num">0</td><td class="num" colspan="3">no current-window rows — cache-write basis frozen at 12,004/req</td><td class="num">$0</td><td class="num">—</td></tr>
-        <tr><td class="name">gpt-6-luna</td><td class="num">59</td><td class="num" colspan="3">thin sample — excluded from basis; cache-write basis frozen at 3,248/req</td><td class="num">—</td><td class="num">—</td></tr>
-        <tr><td class="name">free SKUs (unlimited)</td><td class="num">—</td><td class="num" colspan="3">Beam Free · HungerG Free · Hy4 Flash Free</td><td class="num">$0</td><td class="num">$0</td></tr>
-        <tr class="total-row"><td class="name">Total (Oct 28–Nov 27)</td><td class="num">38,901</td><td class="num" colspan="3">single active account (second aged out of window)</td><td class="num">$78.31</td><td class="num">$0.00201</td></tr>
+        <tr><td class="name">deepseek-v4.1-flash</td><td class="num">35,884</td><td class="num">115,170,687</td><td class="num">29,876,376</td><td class="num">7,758,913,380</td><td class="num">$79.07</td><td class="num">$0.002204</td></tr>
+        <tr><td class="name">muse-spark-1.3-contributor</td><td class="num">2,596</td><td class="num">10,925,122</td><td class="num">1,592,879</td><td class="num">426,430,224</td><td class="num">$2.26</td><td class="num">$0.000872</td></tr>
+        <tr><td class="name">gpt-6-luna</td><td class="num">61</td><td class="num">28,841</td><td class="num">630</td><td class="num">0</td><td class="num">$0.0043</td><td class="num">$0.000071</td></tr>
+        <tr><td class="name">free SKUs (unlimited)</td><td class="num">—</td><td class="num" colspan="3">DeepSeek Free · Hy4 Flash Free · SubQ Savant · Beam Contributor (trains) · Iceman (trains)</td><td class="num">$0</td><td class="num">$0</td></tr>
+        <tr class="total-row"><td class="name">Total (Nov 6–Dec 6)</td><td class="num">38,541</td><td class="num" colspan="3">single active account (second aged out of window)</td><td class="num">$81.34</td><td class="num">$0.00211</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small">Current period (Nov 24 – Dec 24, account acc_01KRFXCC…) MTD through Nov 27: <b>1,096 requests · $3.54 list value</b>. Single active account now (second aged out of window); its activity/billing endpoints return 403 as before. Nov 17 stands as the #1 day on record; Nov 26 watch: <b>$0.00409/req</b> peak-heavy day. Local <code>opencode stats</code> on this box (all providers): 232 sessions · 2,166 prompts · 5.7B tokens · est. $247.02 lifetime · 99.0% tool success · 117 active days — local cost tables never reconcile directly against provider billing.</p>
+  <p class="small">Current period (Nov 24 – Dec 24, account acc_01KRFXCC…) MTD through Dec 6: <b>5,041 requests · $12.71 list value</b> (meter: $7.81 allowance). Single active account; the second aged out of the window. Nov 17 remains the #1 day on record (9,320 req / $18.70). <b>Local supplement (this machine only, not mixed into the totals):</b> 849 <code>opencode-go/deepseek-v4.1-flash</code> requests plus 69 <code>opencode/deepseek-v4.1-flash-free</code> requests in the same 30-day window — this box is ~2.4% of the account’s Go requests, which is why the provider-side pull is the primary basis.</p>
 
   <h3>Console meter vs docs — closed-unresolved discrepancy</h3>
   <div class="card danger">
     <h3 class="card-title">One shared meter — but it reads $60 while the docs say $100</h3>
-    <p>Console meter status (Nov 27): monthly <b>3.62% ($2.17/$60)</b>, resetting Dec 24. The single meter set now <b>explains itself</b> under the rewritten docs: “the paid models you use on Go <b>share one allowance</b>” — one pool, metered in 20/50/100 sub-limits. What still disagrees is the number: the meter's monthly limit shows <b>$60</b> while the docs list DeepSeek V4.1 Flash's cap at <b>$100</b> (history: $60 → $80 on Oct 8 → $100 in late Oct). The meter-vs-docs-$100 discrepancy persists — and its bug <a href="https://github.com/anomalyco/opencode/issues/43032" target="_blank" rel="noopener">anomalyco/opencode#43032</a> was closed not-planned (Oct 11).</p>
+    <p>Console meter status (Dec 6): monthly <b>13.0% ($7.81/$60)</b>, weekly <b>12.6% ($3.78/$30)</b>, 5-hour <b>0.2% ($0.02/$12)</b>; monthly resets Dec 24. The single meter set now <b>explains itself</b> under the rewritten docs: “the paid models you use on Go <b>share one allowance</b>” — one pool, metered in 20/50/100 sub-limits. What still disagrees is the number: the meter's monthly limit shows <b>$60</b> while the docs list DeepSeek V4.1 Flash's cap at <b>$100</b> (history: $60 → $80 on Oct 8 → $100 in late Oct). The meter-vs-docs-$100 discrepancy persists — and its bug <a href="https://github.com/anomalyco/opencode/issues/43032" target="_blank" rel="noopener">anomalyco/opencode#43032</a> was closed not-planned (Oct 11).</p>
     <ul class="clean tight">
 <li>Hypothesis (a): a stale per-model meter showing the pre-Oct-8 value.</li>
 <li>Hypothesis (b): an account-level pool metered at <code>opencode.allowance</code> values, which under-report vs list.</li> <li>Community cross-check: “the 5 hr limit is $12 but is actually $3 in Kimi usage” (r/opencode, Aug) fits the shared/normalized reading.</li> <li>Meter-accuracy bug <a href="https://github.com/anomalyco/opencode/issues/43032" target="_blank" rel="noopener">anomalyco/opencode#43032</a> closed not-planned (Oct 11) — discrepancy closed unresolved.</li>
@@ -980,7 +1060,7 @@ p.prose .chip{white-space:normal}
   </div>
 
   <h3>Why the Console's request estimates run 3–5× higher for you</h3>
-  <p class="prose small">The vendor's “estimated requests” assume a light request (hundreds of input tokens, ~55–71k cached, ~200–310 output). Your measured mix runs 3,250 input, 800 output and 207,357 cached per request. <b>Source: Console Go page estimates (per 5h); week/month derived ×2.5/×5</b> <span class="chip chip-partial">tables moved to Console: console/go#pricing, console/go#limits — docs defer to Console as of Nov 17</span>. Compare directly:</p>
+  <p class="prose small">The vendor's “estimated requests” assume a light request (hundreds of input tokens, ~55–71k cached, ~200–310 output). Your measured mix runs 3,272 input, 816 output and 212,380 cached per request. <b>Source: Console Go page estimates (per 5h); week/month derived ×2.5/×5</b> <span class="chip chip-partial">tables moved to Console: console/go#pricing, console/go#limits — docs defer to Console as of Nov 17</span>. Compare directly:</p>
   <div class="tblwrap">
     <table class="tbl" id="tbl-docs">
       <thead><tr>
@@ -1000,8 +1080,8 @@ p.prose .chip{white-space:normal}
         <tr><td class="name">Gemini 4 Argon</td><td class="num">—</td><td class="num">566</td><td class="num">1,415</td><td class="num">2,830</td><td class="num" data-rm="gemini-4-argon"></td><td class="num">3.3×</td></tr>
         <tr><td class="name">MiniMax M3.1 Flash</td><td class="num">—</td><td class="num">3,880</td><td class="num">9,700</td><td class="num">19,400</td><td class="num" data-rm="minimax-m3.1-flash"></td><td class="num">4.0×</td></tr>
         <tr><td class="name">Qwen4 Max</td><td class="num">420 / 66,000 / 200</td><td class="num">463</td><td class="num">1,158</td><td class="num">2,315</td><td class="num" data-rm="qwen4-max"></td><td class="num">5.2×</td></tr>
-        <tr><td class="name">Hy4 (GA)</td><td class="num">—</td><td class="num">2,710</td><td class="num">6,775</td><td class="num">13,550</td><td class="num" data-rm="hy4-ga"></td><td class="num">3.0×</td></tr>
-        <tr><td class="name">Hy4 preview</td><td class="num">—</td><td class="num">1,350</td><td class="num">3,375</td><td class="num">6,750</td><td class="num" data-rm="hy4-preview"></td><td class="num">3.0×</td></tr>
+        <tr><td class="name">Hy4 (GA)</td><td class="num">—</td><td class="num">2,710</td><td class="num">6,775</td><td class="num">13,550</td><td class="num" data-rm="hy4-ga"></td><td class="num">1.5×</td></tr>
+        <tr><td class="name">Hy4 preview</td><td class="num">—</td><td class="num">1,350</td><td class="num">3,375</td><td class="num">6,750</td><td class="num" data-rm="hy4-preview"></td><td class="num">1.5×</td></tr>
       </tbody>
     </table>
   </div>
@@ -1014,11 +1094,11 @@ p.prose .chip{white-space:normal}
   <div class="grid2">
     <div class="card">
       <h3 class="card-title">The off-peak cheat code (DeepSeek)</h3>
-      <p>DeepSeek peak pricing is <b>01:00–04:00 and 06:00–10:00 UTC, Mon–Fri</b> — roughly <b>06:30–09:30 and 11:30–15:30 IST</b> — at ×2. Evenings, nights and all weekend are off-peak. The measured peak share on your accounts is ≈33.2%; pushing more traffic out of the peak window is the single easiest capacity gain available.</p>
+      <p>DeepSeek peak pricing is <b>01:00–04:00 and 06:00–10:00 UTC, Mon–Fri</b> — roughly <b>06:30–09:30 and 11:30–15:30 IST</b> — at ×2. Evenings, nights and all weekend are off-peak. The measured peak share on your accounts is ≈35.2%; pushing more traffic out of the peak window is the single easiest capacity gain available.</p>
     </div>
     <div class="card">
       <h3 class="card-title">Go Plus ($40) and Teams ($20/member)</h3>
-      <p>Plus is not a flat 4×: it is <b>4×</b> on the $15 rations (K3.1 Pro, Qwen, Grok, Step 5, Haiku, GPT) and on the $20–$30 rations (M3.1 Flash $80, Argon $120 — Argon is a $30-cap model), <b>3×</b> on GLM-5.3-Flash ($180), and <b>2×</b> on the big pools — DeepSeek ($200), MiMo-Flash ($120) and GLM-5.3 ($400, still 40× vs the ticket). Excellent if you live on GLM-5.3 or Argon; for DeepSeek drivers, <b>Go + a $30 Zen overflow</b> is more flexible for the same $40. Teams is <b>$20 per member per month with a 2-member minimum ($40/month)</b> — the second seat covers the next member who joins at no extra charge; after that, mid-period joiners pay $20. Every member gets their own (shared-across-models) allowance, every model cap gets +$5/mo per member, and Extra Usage starts on.</p>
+      <p>Plus is not a flat 4×: it is <b>4×</b> on the $15 rations (Argon $60, MiniMax M4 $60, GLM-5.4 $60, Step 5 $60, Qwen4 Max $60, Qwen3.8 Max, Grok, Kimi K3, Haiku, GPT) and on M3.1 Flash ($80), <b>2×</b> on K3.1 Pro ($120), <b>3×</b> on GLM-5.3-Flash ($180) and Qwen3.8 Flash ($90), and <b>2×</b> on the big pools — DeepSeek ($200), Hy4 flash ($200), MiMo-Flash ($120) and GLM-5.3 ($400, still 40× vs the ticket). Excellent if you live on GLM-5.3, M4 or the $15 rations; for DeepSeek drivers, <b>Go + a $30 Zen overflow</b> is more flexible for the same $40. Teams is <b>$20 per member per month with a 2-member minimum ($40/month)</b> — the second seat covers the next member who joins at no extra charge; after that, mid-period joiners pay $20. Every member gets their own (shared-across-models) allowance, every model cap gets +$5/mo per member, and Extra Usage starts on.</p>
     </div>
   </div>
 </section>
@@ -1026,7 +1106,7 @@ p.prose .chip{white-space:normal}
 <!-- ==================== PLANS ==================== -->
 <section id="plans" class="tabpanel" aria-label="Plans">
   <h2>Best-value coding plans, ranked</h2>
-<p class="prose small">Ranked on verified cost per request at the same token profile, then adjusted for model quality (AA v5.0.2), quota transparency, OpenCode compatibility, privacy and <b>India availability</b> — a plan that cannot be bought from India has no rank. Every advertised unit (dollars, credits, requests, “3× usage”) is normalised to requests. <span class="chip chip-partial">heavy-mix basis</span> Cross-plan req/mo figures normalise every vendor on the frozen heavy mix so the comparison is apples-to-apples — Go's measured-basis figures are in the <a href="#value" data-tab-link="value">money table</a>. Vendor plan prices verified Oct 25, 2026; Go figures are Nov 27.</p>
+<p class="prose small">Ranked on verified cost per request at the same token profile, then adjusted for model quality (AA v5.0.2), quota transparency, OpenCode compatibility, privacy and <b>India availability</b> — a plan that cannot be bought from India has no rank. Every advertised unit (dollars, credits, requests, “3× usage”) is normalised to requests. <span class="chip chip-partial">heavy-mix basis</span> Cross-plan req/mo figures normalise every vendor on the frozen heavy mix so the comparison is apples-to-apples — Go's measured-basis figures are in the <a href="#value" data-tab-link="value">money table</a>. Vendor plan prices verified Oct 25, 2026; Go figures are Dec 6.</p>
 
   <div class="tblwrap">
     <table class="tbl" id="tbl-plans">
@@ -1041,7 +1121,7 @@ p.prose .chip{white-space:normal}
       </tr></thead>
       <tbody>
         <tr><td class="num"><span class="rank">1</span></td><td class="name">OpenCode Go</td><td><b>Best overall. Buy first.</b> 31 models, one key, free floor, highest ceiling.</td><td>$10/mo<br><span class="small">Plus $40 · Teams $20/member (2-seat min)</span></td><td>Argon 51 · K3.1 Pro 47 · Qwen4 Max 43 · M3.1 Flash 29 · DeepSeek 32</td><td class="num"><span class="chip chip-partial">heavy mix</span><br>728 Argon · 269 K3.1<br>4,975 M3.1 · 32,258 DeepSeek</td><td><span class="chip chip-zdr">UPI</span></td></tr>
-        <tr><td class="num"><span class="rank">2</span></td><td class="name">StepFun Step Plan Pro</td><td><b>Raw-value outlier.</b> Quality is 29, not 51 — test the $6.99 Mini first.</td><td>$29/mo<br><span class="small">Mini $6.99 · Plus $9.99 · Max $99</span></td><td>Step 5 Preview 29</td><td class="num">~45,000 <span class="small">(if credit math holds)</span></td><td><span class="chip chip-zdr">Stripe</span></td></tr>
+        <tr><td class="num"><span class="rank">2</span></td><td class="name">StepFun Step Plan Pro</td><td><b>Raw-value outlier.</b> Step 5 is now AA 40 (was 29) — test the $6.99 Mini first and verify credits.</td><td>$29/mo<br><span class="small">Mini $6.99 · Plus $9.99 · Max $99</span></td><td>Step 5 40</td><td class="num">~45,000 <span class="small">(if credit math holds)</span></td><td><span class="chip chip-zdr">Stripe</span></td></tr>
         <tr><td class="num"><span class="rank">3</span></td><td class="name">Z.ai GLM Coding Plan Lite</td><td><b>GLM-only lane.</b> Lite covers 1,319 peak / 2,639 off-peak; Go's $200 GLM-5.3 pool now covers ~3,720 heavy-mix req/mo — Go wins for mixed work, Lite only for a GLM-only workflow.</td><td>$18/mo<br><span class="small">Pro $80 · Max $168</span></td><td>GLM-5.3 32 · GLM-5.3-Flash 28</td><td class="num">1,319 peak · 2,639 off-peak</td><td><span class="chip chip-zdr">Card/PayPal</span></td></tr>
         <tr><td class="num"><span class="rank">4</span></td><td class="name">Xiaomi MiMo Token Plan Lite</td><td><b>Cheap MiMo entry.</b> Wins below the crossovers; Go wins above. No invoice.</td><td>$6/mo<br><span class="small">Standard $16 · Pro $50 · Max $100</span></td><td>MiMo-V2.6-Pro 30 · Flash 27</td><td class="num">1,218 Pro · 3,173 Flash</td><td><span class="chip chip-zdr">Waffo USD</span></td></tr>
         <tr><td class="num"><span class="rank">5</span></td><td class="name">Kimi Code Plus</td><td><b>The K3.1 Pro subscription.</b> Official OpenCode guide; quota unverifiable.</td><td>$19/mo<br><span class="small">$15 annual · Pro $39 · Max $99 · Ultra $199</span></td><td>K3.1 Pro 47</td><td class="num">Opaque</td><td><span class="chip chip-r30">Card</span></td></tr>
@@ -1131,7 +1211,7 @@ p.prose .chip{white-space:normal}
         <tr><td class="num"><span class="rank">6</span></td><td class="name">Google AI Pro</td><td>₹1,950/mo (~$20.5)</td><td>Gemini 4 Argon 51</td><td class="num">Rate-limited (~1,500 req/day CLI)</td><td><span class="chip chip-zdr">UPI</span></td><td><span class="chip chip-r30">manual key</span></td><td><b>Best Google bundle.</b> Antigravity IDE + 5 TB + YouTube.</td></tr>
         <tr><td class="num"><span class="rank">7</span></td><td class="name">GitHub Copilot Pro</td><td>$10/mo</td><td>Opus 5.5 59 · Astra 57 (6.2 Astra 62 is the current OpenAI ref)</td><td class="num">~182 Opus · ~364 Sonnet (heavy mix)</td><td><span class="chip chip-r30">card/PayPal</span></td><td><span class="chip chip-zdr">native</span></td><td><b>Best frontier-model subscription.</b> 25+ models.</td></tr>
         <tr><td class="num"><span class="rank">8</span></td><td class="name">Cursor Start (India legacy)</td><td>₹649/mo (~$6.8)</td><td>Grok/Composer (locked)</td><td class="num">Rate-limited</td><td><span class="chip chip-zdr">UPI</span></td><td><span class="chip chip-danger">IDE-only</span></td><td><b>Cheapest India-native agent.</b> Locked to specific models.</td></tr>
-        <tr><td class="num"><span class="rank">9</span></td><td class="name">StepFun Step Plan Pro</td><td>$29/mo</td><td>Step 5 Preview 29</td><td class="num">~45,000 (unverified)</td><td><span class="chip chip-zdr">Stripe</span></td><td><span class="chip chip-zdr">compatible</span></td><td><b>Value outlier.</b> Test the $6.99 Mini first.</td></tr>
+        <tr><td class="num"><span class="rank">9</span></td><td class="name">StepFun Step Plan Pro</td><td>$29/mo</td><td>Step 5 40</td><td class="num">~45,000 (unverified)</td><td><span class="chip chip-zdr">Stripe</span></td><td><span class="chip chip-zdr">compatible</span></td><td><b>Value outlier.</b> Test the $6.99 Mini first.</td></tr>
         <tr><td class="num"><span class="rank">10</span></td><td class="name">Claude Pro</td><td>$20/mo</td><td>Opus 5.5 59 · Sonnet 5.5 55</td><td class="num">~243 Opus (API-equiv)</td><td><span class="chip chip-r30">card only</span></td><td><span class="chip chip-danger">sub creds blocked</span></td><td><b>Best Claude-only.</b> Use an API key in OpenCode.</td></tr>
       </tbody>
     </table>
@@ -1150,9 +1230,9 @@ p.prose .chip{white-space:normal}
       <tbody>
         <tr><td class="name">DeepSeek V4.1 Flash Free</td><td>not measured (1017 ckpt = 32)</td><td>Unlimited-ish, limited time</td><td><span class="chip chip-zdr">No (ZDR)</span></td><td>🟢</td></tr>
         <tr><td class="name">Hy4 Flash Free</td><td>unmeasured twin</td><td>Unlimited-ish, limited time</td><td><span class="chip chip-zdr">No (ZDR)</span></td><td>🟢</td></tr>
-        <tr><td class="name">HungerG Free</td><td>unmeasured</td><td>Unlimited-ish, limited time</td><td><span class="chip chip-zdr">No (no-training)</span></td><td>🟢</td></tr>
+        <tr><td class="name">SubQ Savant 1.4 Free <span class="chip chip-new">NEW Dec 6</span></td><td>unmeasured (4M ctx)</td><td>Daily request limit</td><td><span class="chip chip-r30">No training, but retained</span></td><td>🟢</td></tr>
         <tr><td class="name">MiniMax M3.1 Flash Free <span class="chip chip-legacy">deprecated Nov 17</span></td><td>AA 29 twin</td><td>Ended Nov 17</td><td><span class="chip chip-zdr">No (ZDR)</span></td><td>🔴</td></tr>
-        <tr><td class="name">Beam Free (on Go)</td><td>AA 18</td><td>Limited time/regions</td><td><span class="chip chip-r30">No (30-day)</span></td><td>🟢 (not excluded)</td></tr>
+        <tr><td class="name">Beam Contributor (on Go)</td><td>AA 18</td><td>Limited time/regions</td><td><span class="chip chip-danger">Yes (trains)</span></td><td>🟢 (not excluded)</td></tr>
         <tr><td class="name">Z.ai GLM-4.x-Flash family</td><td>unverified</td><td>Free tier</td><td>Not verified</td><td>🟢</td></tr>
         <tr><td class="name">Groq free tier</td><td>gpt-oss models</td><td>1,000 req/day</td><td>Standard</td><td>🟢</td></tr>
         <tr><td class="name">Google AI Studio free</td><td>Gemini flash tier</td><td>Rate-limited</td><td><span class="chip chip-train">Yes</span></td><td>🟢</td></tr>
@@ -1160,7 +1240,7 @@ p.prose .chip{white-space:normal}
       </tbody>
     </table>
   </div>
-  <p class="small">GLM-5.3-Flash Free was page-silently removed (paid GLM-5.3-Flash remains). The two Go/Zen free twins (DeepSeek, Hy4 Flash) are the exception to the free-model rule — zero-retention, no training, and strong enough for real non-critical work while the windows last. HungerG Free is a further no-training free lane.</p>
+  <p class="small">GLM-5.3-Flash Free and HungerG Free were page-silently removed (paid GLM-5.3-Flash remains). The two Go/Zen free twins (DeepSeek, Hy4 Flash) are the exception to the free-model rule — zero-retention, no training, and strong enough for real non-critical work while the windows last. SubQ Savant 1.4 Free is no-training but retained/reviewed; Beam Contributor and Iceman train.</p>
 
   <h3>OpenCode compatibility</h3>
   <div class="grid2">
@@ -1206,7 +1286,7 @@ p.prose .chip{white-space:normal}
         <th scope="col">Verdict</th>
       </tr></thead>
       <tbody>
-        <tr><td class="name">OpenCode Go $10 · Plus $40</td><td><span class="chip chip-zdr">Email/GitHub</span> no country gate documented</td><td><span class="chip chip-zdr">None</span></td><td><span class="chip chip-zdr">Card, Link, Alipay, UPI, WeChat Pay</span> (Stripe); top-ups +4.6% + $0.31</td><td>31 Go models + Zen + free. DeepSeek needs <b>Regions = Global</b>; Muse needs the training opt-in; Beam excludes many regions but <b>not India</b></td><td><b>#1 — buy this first</b></td></tr>
+        <tr><td class="name">OpenCode Go $10 · Plus $40</td><td><span class="chip chip-zdr">Email/GitHub</span> no country gate documented</td><td><span class="chip chip-zdr">None</span></td><td><span class="chip chip-zdr">Card, Link, Alipay, UPI, WeChat Pay</span> (Stripe); top-ups +4.6% + $0.31</td><td>32 Go models + Zen + free. DeepSeek needs <b>Regions = Global</b>; Muse needs the training opt-in; Beam excludes many regions but <b>not India</b></td><td><b>#1 — buy this first</b></td></tr>
         <tr><td class="name">Z.ai GLM Coding Plan<br><span class="small">Lite $18 · Pro $80 · Max $168</span></td><td><span class="chip chip-zdr">Email</span> global</td><td><span class="chip chip-zdr">None documented</span></td><td><span class="chip chip-zdr">Bank card / PayPal</span>; UPI not documented</td><td>GLM-5.3 / Flash; OpenCode listed as supported; off-peak 50%</td><td><b>#3 — best GLM-only value</b></td></tr>
         <tr><td class="name">StepFun Step Plan<br><span class="small">Mini $6.99 · Plus $9.99 · Pro $29 · Max $99</span></td><td><span class="chip chip-zdr">Email</span> global platform</td><td><span class="chip chip-zdr">None documented</span></td><td><span class="chip chip-zdr">Stripe or balance</span></td><td>Step 5 / Step 3.7 Flash / 3.5 Flash; OpenCode-compatible; monthly credits</td><td><b>#2 — value wildcard; verify credits</b></td></tr>
         <tr><td class="name">Xiaomi MiMo Token Plan<br><span class="small">Lite $6 · Standard $16 · Pro $50 · Max $100</span></td><td><span class="chip chip-zdr">Overseas email, Google or Facebook</span>; no Chinese phone</td><td><span class="chip chip-zdr">Email is the identifier</span></td><td><span class="chip chip-zdr">Waffo USD</span> — Apple/Google Pay, cards</td><td>MiMo-V2.6 Pro/Flash; OpenCode supported; overseas base URL/key separate from China</td><td><b>#4 — cheap MiMo entry; no invoice</b></td></tr>
@@ -1262,14 +1342,14 @@ p.prose .chip{white-space:normal}
 
 <!-- ==================== OMO ==================== -->
 <section id="omo" class="tabpanel" aria-label="OmO">
-  <h2>OmO (oh-my-openagent) 5.1.84 — the Go model map</h2>
-  <p class="prose small">OmO 5.1.84 ships in three shapes — <b>Ultimate</b> (OpenCode plugin), <b>Light</b> (Codex) and <b>Native</b> (standalone) — and installs from GitHub releases, <code>omo-ai</code> or unpkg, because npm still serves a stale 4.x Ultimate channel. Sign in with <code>omo login</code> to switch remote sessions on for the device, or run <code>omo remote disable</code> to turn them off.</p>
+  <h2>OmO (oh-my-openagent) 5.1.99 — the Go model map</h2>
+  <p class="prose small">OmO 5.1.99 ships in three shapes — <b>Ultimate</b> (OpenCode plugin), <b>Light</b> (Codex) and <b>Native</b> (standalone) — and installs from GitHub releases, <code>omo-ai</code> or unpkg, because npm still serves a stale 4.x Ultimate channel. Sign in with <code>omo login</code> to switch remote sessions on for the device, or run <code>omo remote disable</code> to turn them off.</p>
 
   <div class="card new">
-    <h3 class="card-title">What is new since 5.1.48 (through Nov 27)</h3>
+    <h3 class="card-title">What is new since 5.1.48 (through Dec 6)</h3>
     <ul class="clean tight">
 <li><b>Remote sessions &amp; thread gateway:</b> every signed-in device can reach this one; <code>omo remote enable/disable/attach</code>, plus <code>thread_send</code> that wakes a session that is not running.</li> <li><b>Memory sync across devices</b>, plus sync/sign-in reliability fixes (5.1.73–5.1.75).</li>
-<li><b>Computer-use v3</b> scaffolding keeps landing (safety crate, audit trail) — nothing user-visible yet.</li> <li><b>OpenCode v2 dual-host is still not shipped — track PAUSED.</b> Slice 3 closed unmerged; <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/9391" target="_blank" rel="noopener">code-yeongyu/oh-my-openagent#9391</a> / #9415 open-stale; this machine runs v2.4.1, so Ultimate stays on v1.19.6 or you use Native.</li>
+<li><b>Computer-use v3</b> scaffolding keeps landing (safety crate, audit trail) — nothing user-visible yet.</li> <li><b>OpenCode v2 dual-host is still not shipped — track PAUSED.</b> Slice 3 closed unmerged; <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/9391" target="_blank" rel="noopener">code-yeongyu/oh-my-openagent#9391</a> / #9415 open-stale; this machine runs v2.4.5, so Ultimate stays on v1.19.6 or you use Native.</li>
     </ul>
   </div>
 
@@ -1345,13 +1425,13 @@ p.prose .chip{white-space:normal}
 
   <h3>Guardrails</h3>
   <ul class="clean">
-<li><b>Do not use a weak orchestrator.</b> The free GLM lane is not validated as a Sisyphus primary — delegation loops, ignored plan mechanics and read-only agents attempting writes are the failure mode. Switch to K3.1 Pro for that task.</li> <li><b>Cap concurrency</b> on the $15 rations (K3.1 Pro 2, Grok 2, Qwen Max 2). A maxed afternoon can dent a 5-hour window.</li>
+<li><b>Do not use a weak orchestrator.</b> The free GLM lane is not validated as a Sisyphus primary — delegation loops, ignored plan mechanics and read-only agents attempting writes are the failure mode. Switch to K3.1 Pro for that task.</li> <li><b>Cap concurrency</b> on the $15 rations (Argon, MiniMax M4, GLM-5.4, Step 5, Qwen Max) and K3.1 Pro. A maxed afternoon can dent a 5-hour window.</li>
 <li><b>Never switch model or effort mid-session</b> on Kimi — it kills the cache and the quality. Keep full reasoning history.</li> <li><b>Never put a training SKU in an orchestrator or client project.</b> <span class="chip chip-danger">trains — non-client only</span></li>
   </ul>
 
   <div class="card warn">
     <h3 class="card-title">Archived — OpenCode v1 vs v2</h3>
-<p class="small flush">Archived Nov 2026: the fleet runs on OpenCode v2.4.1 (v2.4.2 latest) and the comparison section was removed from this site. Status: v1.19.6 is bridge-maintained; OmO Ultimate still needs v1.19.x (dual-host track paused — slice 3 closed unmerged, <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/9391" target="_blank" rel="noopener">code-yeongyu/oh-my-openagent#9391</a> open-stale); OmO Native is the v2 path; all v1 plugins break on v2. Full write-up: <a href="analysis/09-opencode-v1-vs-v2.md">analysis/09-opencode-v1-vs-v2.md</a>.</p>
+<p class="small flush">Archived Nov 2026: the fleet runs on OpenCode v2.4.5 (v2.4.5 latest) and the comparison section was removed from this site. Status: v1.19.6 is bridge-maintained; OmO Ultimate still needs v1.19.x (dual-host track paused — slice 3 closed unmerged, <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/9391" target="_blank" rel="noopener">code-yeongyu/oh-my-openagent#9391</a> open-stale); OmO Native is the v2 path; all v1 plugins break on v2. Full write-up: <a href="analysis/09-opencode-v1-vs-v2.md">analysis/09-opencode-v1-vs-v2.md</a>.</p>
   </div>
 </section>
 
@@ -1452,7 +1532,7 @@ p.prose .chip{white-space:normal}
         <tr><td class="name">Grok 4.7</td><td><span class="chip chip-zdr">No</span></td><td><b>30 days</b></td><td>Retention, not training. ZDR disables stateful Responses API, Files/Collections, Batch API.</td></tr>
         <tr><td class="name">GPT 6 Luna · GPT 5.6 Luna</td><td><span class="chip chip-zdr">No</span></td><td><b>30 days</b></td><td>The CV contract bans OpenAI models on that project.</td></tr>
         <tr><td class="name">Claude Haiku 5.5 <span class="chip chip-partial">×5 tier</span></td><td><span class="chip chip-zdr">No</span></td><td><b>30 days</b></td><td>Anthropic standard retention.</td></tr>
-        <tr><td class="name">Beam Free</td><td><span class="chip chip-zdr">No</span></td><td><b>30 days</b></td><td>Regional exclusions do not include India.</td></tr>
+        <tr><td class="name">Beam Contributor</td><td><span class="chip chip-danger">Yes — trains</span></td><td><b>30 days</b></td><td>Regional exclusions do not include India.</td></tr>
         <tr class="warnrow"><td class="name">Muse Spark 1.3 / 1.2 Contributor</td><td><span class="chip chip-danger">YES — trains</span></td><td>Not ZDR</td><td>Meta may train on prompts, files, tool results and completions. Limited regions (Meta Geographic Use Policy).</td></tr>
         <tr class="warnrow"><td class="name">Iceman Contributor Free</td><td><span class="chip chip-danger">YES — trains</span></td><td>Not ZDR</td><td>Free in exchange for permission to use prompts and completions to improve the model. Non-sensitive exploration only.</td></tr>
       </tbody>
@@ -1460,7 +1540,7 @@ p.prose .chip{white-space:normal}
   </div>
 <p class="small">Workspace privacy settings: paid training endpoints are <b>blocked by default</b>; allowed regions are Europe &amp; US by default (China-hosted models — DeepSeek, LongCat-2.5 paid — need explicit Global opt-in).</p>
 
-  <h3>Free models on Go/Zen (Nov 27)</h3>
+  <h3>Free models on Go/Zen (Dec 6)</h3>
   <div class="tblwrap tall">
     <table class="tbl" id="tbl-freemodels">
       <thead><tr>
@@ -1470,26 +1550,22 @@ p.prose .chip{white-space:normal}
         <th scope="col">Notes</th>
       </tr></thead>
       <tbody>
-        <tr><td class="name">DeepSeek V4.1 Flash Free</td><td><span class="chip chip-zdr">Yes</span></td><td><span class="chip chip-zdr">No</span></td><td>Free twin of the daily driver (not measured — 1017 ckpt = 32; 1M ctx, vision). Best zero-retention free workhorse.</td></tr>
-        <tr><td class="name">HungerG Free</td><td><span class="chip chip-zdr">Yes</span></td><td><span class="chip chip-zdr">No</span></td><td>No-training per docs bullet + API training:false. Limited time.</td></tr>
-        <tr><td class="name">MiniMax M3.1 Flash Free</td><td><span class="chip chip-zdr">Yes</span></td><td><span class="chip chip-zdr">No</span></td><td>Free twin of the paid value anchor (AA 29) — deprecated Nov 17; no longer a live lane.</td></tr>
-        <tr><td class="name">LongCat-2.5 (paid)</td><td><span class="chip chip-zdr">Yes</span></td><td><span class="chip chip-zdr">No</span></td><td>Replaced the 2.5 Free lane — now paid ($0.30/$1.20/$0.006), China-hosted 0-day (Go needs <b>Regions = Global</b>).</td></tr>
-        <tr><td class="name">Hy4 Flash Free</td><td><span class="chip chip-zdr">Yes</span></td><td><span class="chip chip-zdr">No</span></td><td>The free Hy4 lane; unmeasured. Limited time.</td></tr>
-        <tr><td class="name">Beam Free</td><td><span class="chip chip-r30">30-day</span></td><td><span class="chip chip-zdr">No</span></td><td>501B/23B MoE, AA 18, Apache-2.0, text-only. Limited time/regions.</td></tr>
+        <tr><td class="name">DeepSeek V4.1 Flash Free</td><td><span class="chip chip-zdr">Yes</span></td><td><span class="chip chip-zdr">No</span></td><td>Free twin of the daily driver (1017 ckpt = AA 32; 1M ctx, vision). Best zero-retention free workhorse.</td></tr>
+        <tr><td class="name">Hy4 Flash Free</td><td><span class="chip chip-zdr">Yes</span></td><td><span class="chip chip-zdr">No</span></td><td>Still free on Zen even though the Go <b>hy4-flash</b> SKU moved to paid Nov 30. Unmeasured; limited time.</td></tr>
+        <tr><td class="name">SubQ Savant 1.4 Free</td><td><span class="chip chip-r30">Retained</span></td><td><span class="chip chip-zdr">No</span></td><td><b>NEW Dec 6 (beta).</b> 4M-token context, text/image/PDF; free with its own daily request limit. No training, but requests are retained and may be reviewed — not ZDR.</td></tr>
+        <tr><td class="name">Beam Contributor</td><td><span class="chip chip-r30">30-day</span></td><td><span class="chip chip-danger">trains</span></td><td><b>Changed Dec 1:</b> replaced Beam Free; free in exchange for training on prompts/completions. 501B/23B MoE, AA 18, Apache-2.0, limited regions. Never for client/PHI.</td></tr>
+        <tr><td class="name">Iceman Contributor Free</td><td><span class="chip chip-danger">No</span></td><td><span class="chip chip-danger">YES — improves model</span></td><td>Stealth model; data retained and used to improve the model. Never for client/PHI.</td></tr>
         <tr><td class="name">Flint 40B Free</td><td><span class="chip chip-r30">30-day</span></td><td><span class="chip chip-train">May train</span></td><td>40B-class; non-sensitive exploration only.</td></tr>
-        <tr><td class="name">Tidepool Alpha Free</td><td><span class="chip chip-danger">No</span></td><td><span class="chip chip-danger">trains</span></td><td>Training-flagged free lane — never for client work. PAYG-stealth family.</td></tr>
-        <tr><td class="name">Seaglass Alpha Free</td><td><span class="chip chip-danger">No</span></td><td><span class="chip chip-danger">trains</span></td><td>Training-flagged free lane — never for client work. PAYG-stealth family.</td></tr>
-        <tr><td class="name">Iceman Free</td><td><span class="chip chip-danger">No</span></td><td><span class="chip chip-danger">trains</span></td><td>PAYG stealth — trains; distinct from Go iceman-contributor-free.</td></tr>
-        <tr><td class="name">MiMo-V2.6-Flash Free</td><td>unverified</td><td><span class="chip chip-train">May train</span></td><td>Open-source work only.</td></tr>
-        <tr><td class="name">Nemotron 3.5 Super VL / 3 Ultra / 3.5 Lightning Free</td><td><span class="chip chip-r30">Logged</span></td><td><span class="chip chip-train">Trial terms</span></td><td>Vision/agent trial endpoints; no personal or confidential data.</td></tr>
-        <tr><td class="name">Iceman Contributor Free</td><td><span class="chip chip-danger">No</span></td><td><span class="chip chip-danger">YES — improves model</span></td><td>Stealth model; data retained and used to improve the model.</td></tr>
-        <tr><td class="name">Inkling 2 Small Free</td><td><span class="chip chip-danger">No</span></td><td><span class="chip chip-train">May train</span></td><td>Free-research tier; blocked in EU/EEA and sanctioned countries.</td></tr>
+        <tr><td class="name">Tinsel Alpha Free</td><td><span class="chip chip-r30">30-day</span></td><td><span class="chip chip-zdr">No</span></td><td>Stealth lane; not used for training, retained 30 days. Certain regions only.</td></tr>
+        <tr><td class="name">Tidepool Alpha Free / Seaglass Alpha Free</td><td><span class="chip chip-danger">No</span></td><td><span class="chip chip-danger">trains</span></td><td>Training-flagged free lanes — never for client work. PAYG-stealth family.</td></tr>
+        <tr><td class="name">MiMo-V2.6-Flash Free</td><td>unverified</td><td><span class="chip chip-train">May train</span></td><td>Feedback period; open-source/non-sensitive work only.</td></tr>
+        <tr><td class="name">Nemotron 3.5 Super VL / 3.5 Lightning Free</td><td><span class="chip chip-r30">Logged</span></td><td><span class="chip chip-train">Trial terms</span></td><td>Vision/agent trial endpoints; no personal or confidential data.</td></tr>
         <tr><td class="name">Big Pickle</td><td><span class="chip chip-danger">No</span></td><td><span class="chip chip-train">Improves model</span></td><td>Identity unknown; high-variance reliability.</td></tr>
         <tr><td class="name">Jev 1.13 Free</td><td>—</td><td>—</td><td>Structured-decision model, not a chat model.</td></tr>
       </tbody>
     </table>
   </div>
-<p class="small"><b>Changed this cycle (Nov 27):</b> + HungerG Free (no-training), + training-flagged rows Tidepool Alpha Free, Seaglass Alpha Free and Iceman Free (PAYG stealth — trains; distinct from Go iceman-contributor-free); GLM-5.3-Flash Free page-silently removed (paid GLM-5.3-Flash remains); LongCat 2.5 Free → paid LongCat-2.5 (0-day, China-hosted). Earlier: + Hy4 Flash Free, + Iceman Contributor Free, + Inkling 2 Small Free; MiniMax M3.1 Flash Free, Crouton Alpha Free and Pulse Alpha Free deprecated (M3.1 Flash Free Nov 17). <b>The rule:</b> free + “improve the model” = never for client work, PHI, credentials or proprietary code. The two zero-retention twins (DeepSeek, Hy4 Flash) are the exception.</p>
+<p class="small"><b>Changed this cycle (Dec 6):</b> + SubQ Savant 1.4 Free (no training, but retained/reviewed); Beam Free → <b>Beam Contributor</b> (now <b>trains</b>); Hy4 flash moved to paid on Go while <b>Hy4 Flash Free</b> remains on Zen; Kimi K2.7 Code deprecated Dec 1; HungerG Free page-silent removed. Earlier: GLM-5.3-Flash Free page-silent removed; LongCat 2.5 Free → paid; MiniMax M3.1 Flash Free deprecated Nov 17. <b>The rule:</b> free + “improve the model” = never for client work, PHI, credentials or proprietary code. The zero-retention floor is <b>DeepSeek Free + Hy4 Flash Free</b>; SubQ is no-training but not ZDR.</p>
 
   <div class="card danger">
     <h3 class="card-title">Muse Spark Contributor is a contractual data trade</h3>
@@ -1501,7 +1577,7 @@ p.prose .chip{white-space:normal}
 <!-- ==================== CONFIG ==================== -->
 <section id="config" class="tabpanel" aria-label="Configuration">
   <h2>Recommended configuration</h2>
-<p class="prose small">OpenCode v2.4.1; the same model IDs work on the v1.19.x bridge. Put this in <code>~/.config/opencode/opencode.jsonc</code> (v2) or <code>opencode.json</code> (v1). The goal: cheap volume on the main agent, premium only for planning/exploration where a handful of requests change the trajectory, free twins as the floor.</p>
+<p class="prose small">OpenCode v2.4.5; the same model IDs work on the v1.19.x bridge. Put this in <code>~/.config/opencode/opencode.jsonc</code> (v2) or <code>opencode.json</code> (v1). The goal: cheap volume on the main agent, premium only for planning/exploration where a handful of requests change the trajectory, free twins as the floor.</p>
 
   <h3>Global — personal machine, non-client</h3>
 <pre><code>{
@@ -1577,9 +1653,9 @@ p.prose .chip{white-space:normal}
 
   <h3>Primary data</h3>
   <ul class="clean">
-<li><a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">AA model leaderboard</a> · <a href="https://artificialanalysis.ai/changelog" target="_blank" rel="noopener">AA changelog</a> · <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener">AA methodology</a> · <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5" target="_blank" rel="noopener">Intelligence Index v5 article</a> — scores, speed, TTFT/TFAAT, cost per task. <span class="src">artificialanalysis.ai · first-hand, Nov 24 2026</span></li> <li><a href="https://opencode.ai/docs/go/" target="_blank" rel="noopener">OpenCode Go docs</a> — roster, prices, caps, privacy table, restricted-model settings. <span class="src">verified live Nov 27, 2026</span> <span class="src">(tables moved to Console: console/go#pricing, console/go#limits — docs defer to Console as of Nov 17; request estimates now Console-published)</span></li>
+<li><a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">AA model leaderboard</a> · <a href="https://artificialanalysis.ai/changelog" target="_blank" rel="noopener">AA changelog</a> · <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener">AA methodology</a> · <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5" target="_blank" rel="noopener">Intelligence Index v5 article</a> — scores, speed, TTFT/TFAAT, cost per task. <span class="src">artificialanalysis.ai · first-hand, Nov 24 2026</span></li> <li><a href="https://opencode.ai/docs/go/" target="_blank" rel="noopener">OpenCode Go docs</a> — roster, prices, caps, privacy table, restricted-model settings. <span class="src">verified live Dec 6, 2026</span> <span class="src">(tables moved to Console: console/go#pricing, console/go#limits — docs defer to Console as of Nov 17; request estimates now Console-published)</span></li>
 <li><a href="https://opencode.ai/docs/console/models/" target="_blank" rel="noopener">OpenCode console models docs</a> — free models, PAYG prices (docs/zen/ now redirects to docs/console/models/). <span class="src">opencode.ai</span></li> <li>Console API (undocumented, verified working with a Go API key): <code>/console/api/go/status</code> · <code>/console/api/usage/models?range=30d</code> · <code>/console/api/activity/go?range=mtd</code> · <code>/console/api/billing/status</code> · <code>/zen/go/v1/usage</code> — the measured-usage basis for this report.</li>
-<li><a href="https://vals.ai/" target="_blank" rel="noopener">Vals AI v2.2</a> — independent agentic coding ranking (Nov 21 board): Fable 5.2 70.06% · Sonnet 5.5 69.45% · Neon 69.23% · Opus 68.70% · Hydrogen 67.07% · Argon 67.37% #6 · Astra 66.27% #8 · Qwen4 Max 61.66% · K3.1 Pro 60.88% · DS 59.66% · GLM-5.3 58.40% · Hy4 57.87% · Haiku 57.04% · Grok 56.53% · MiMo-Pro 55.32% · Step 5 53.06% · MiMo Flash 52.09% · M3.1 Flash 51.75% · GPT-6 Luna 50.33% · GLM-5.3-Flash 49.48% · Beam 41.60%. <span class="src">vals.ai</span></li> <li><a href="https://opencode.ai/data" target="_blank" rel="noopener">OpenCode telemetry</a> — weekly token share by model. <span class="src">opencode.ai</span></li>
+<li><a href="https://vals.ai/" target="_blank" rel="noopener">Vals AI v2.2</a> — independent agentic coding ranking (Dec 3 board): Fable 5.2 70.06% · Sonnet 5.5 69.45% · Neon 69.23% · Opus 68.70% · Hydrogen 67.07% · Argon 67.37% #6 · Astra 66.27% #8 · Qwen4 Max 61.66% · K3.1 Pro 60.88% · DS 59.66% · GLM-5.3 58.40% · Hy4 57.87% · Haiku 57.04% · Grok 56.53% · MiMo-Pro 55.32% · Step 5 53.06% · MiMo Flash 52.09% · M3.1 Flash 51.75% · GPT-6 Luna 50.33% · GLM-5.3-Flash 49.48% · Beam 41.60%. <span class="src">vals.ai</span></li> <li><a href="https://opencode.ai/data" target="_blank" rel="noopener">OpenCode telemetry</a> — weekly token share by model. <span class="src">opencode.ai</span></li>
   </ul>
 
   <h3>Plan &amp; pricing sources</h3>
@@ -1588,13 +1664,13 @@ p.prose .chip{white-space:normal}
 <li><a href="https://www.kimi.ai/membership/pricing" target="_blank" rel="noopener">Kimi Code pricing</a> · <a href="https://www.kimi.com/code/docs/en/kimi-code/opencode.html" target="_blank" rel="noopener">OpenCode guide</a>. <span class="src">kimi.ai / kimi.com</span></li> <li><a href="https://www.minimax.io/m-plan" target="_blank" rel="noopener">MiniMax M Plan</a> · <a href="https://platform.minimax.io/docs/m-plan/intro" target="_blank" rel="noopener">docs</a>. <span class="src">minimax.io</span></li>
 <li><a href="https://platform.stepfun.ai/docs/en/step-plan/overview" target="_blank" rel="noopener">StepFun Step Plan</a> · <a href="https://platform.stepfun.ai/docs/en/guides/pricing/details" target="_blank" rel="noopener">pricing</a>. <span class="src">platform.stepfun.ai</span></li> <li><a href="https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview" target="_blank" rel="noopener">Alibaba Token Plan</a> — Singapore-only. <span class="src">alibabacloud.com · Oct 21</span></li>
 <li><a href="https://dev.meta.ai/products/muse-code" target="_blank" rel="noopener">Meta Muse Code</a> · <a href="https://dev.meta.ai/help/policies-and-privacy/contributor-tier" target="_blank" rel="noopener">Contributor policy</a>. <span class="src">dev.meta.ai</span></li> <li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek pricing</a> — peak/off-peak windows and cache rates. <span class="src">api-docs.deepseek.com</span></li>
-<li><a href="https://ai.google.dev/gemini-api/docs/available-regions" target="_blank" rel="noopener">Gemini API available regions</a> (India listed) · <a href="https://docs.x.ai/docs/advanced-api-usage/regions" target="_blank" rel="noopener">xAI regions</a>. <span class="src">ai.google.dev · docs.x.ai</span></li> </ul>  <h3>Tooling</h3> <ul class="clean"> <li><a href="https://opencode.ai/changelog" target="_blank" rel="noopener">OpenCode changelog</a> — v2.4.2 (Nov 26: browser pane, Automations, generate_video, Go-through-OpenCode auth) · v2.4.0 (Nov 24) · v1.19.6 still v1-latest. Machine on v2.4.1 — one patch behind. <span class="src">opencode.ai</span></li>
-<li><a href="https://github.com/code-yeongyu/oh-my-openagent/releases" target="_blank" rel="noopener">OmO releases</a> — 5.1.84 · dual-host track paused (slice 3 closed unmerged; <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/9391" target="_blank" rel="noopener">code-yeongyu/oh-my-openagent#9391</a> / #9415 open-stale). <span class="src">github.com</span></li> <li><a href="https://opencode.ai/docs/ecosystem/" target="_blank" rel="noopener">OpenCode ecosystem</a> — plugins and MCPs. <span class="src">opencode.ai</span></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions" target="_blank" rel="noopener">Gemini API available regions</a> (India listed) · <a href="https://docs.x.ai/docs/advanced-api-usage/regions" target="_blank" rel="noopener">xAI regions</a>. <span class="src">ai.google.dev · docs.x.ai</span></li> </ul>  <h3>Tooling</h3> <ul class="clean"> <li><a href="https://opencode.ai/changelog" target="_blank" rel="noopener">OpenCode changelog</a> — v2.4.2 (Nov 26: browser pane, Automations, generate_video, Go-through-OpenCode auth) · v2.4.0 (Nov 24) · v1.19.6 still v1-latest. Machine on v2.4.5 — one patch behind. <span class="src">opencode.ai</span></li>
+<li><a href="https://github.com/code-yeongyu/oh-my-openagent/releases" target="_blank" rel="noopener">OmO releases</a> — 5.1.99 · dual-host track paused (slice 3 closed unmerged; <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/9391" target="_blank" rel="noopener">code-yeongyu/oh-my-openagent#9391</a> / #9415 open-stale). <span class="src">github.com</span></li> <li><a href="https://opencode.ai/docs/ecosystem/" target="_blank" rel="noopener">OpenCode ecosystem</a> — plugins and MCPs. <span class="src">opencode.ai</span></li>
   </ul>
 
   <h3>Method and caveats</h3>
   <ul class="clean">
-<li><b>AA figures are v5.0.2 only</b> (re-scored Nov 24 from v5.0.1 after the Oct 25 research pass). The one history chart is labeled; cross-version comparison is forbidden — AA itself redirects those questions to its Progress Index.</li> <li><b>Value/capacity basis:</b> 30-day provider-side measured profile (38,901 requests, Oct 28–Nov 27) as primary; the frozen heavy mix is a labelled conservative secondary. Local calibration uses aggregate OpenCode stats only — no session content, no client data, no PHI.</li>
+<li><b>AA figures are v5.0.2 only</b> (re-scored Nov 24 from v5.0.1 after the Oct 25 research pass). The one history chart is labeled; cross-version comparison is forbidden — AA itself redirects those questions to its Progress Index.</li> <li><b>Value/capacity basis:</b> 30-day provider-side measured profile (38,541 requests, Nov 6–Dec 6) as primary; the frozen heavy mix is a labelled conservative secondary. Local calibration uses aggregate OpenCode stats only — no session content, no client data, no PHI.</li>
 <li><b>Confidence marking:</b> <span class="chip chip-indep">indep.</span> multi-source independent · <span class="chip chip-partial">partial</span> vendor + partial independent · <span class="chip chip-vendor">vendor-only</span>. Third-party benchmark figures named in the Tasks and Benchmarks tabs come from the earlier research pass and are marked as such.</li> <li><b>Snapshot, not law:</b> rosters and caps changed weekly in Sep–Nov 2026 (DeepSeek's Go cap moved twice — documented once, in the Capacity &amp; meter callout). Re-verify before sending client data or committing a monthly budget.</li>
   </ul>
 
@@ -1602,7 +1678,7 @@ p.prose .chip{white-space:normal}
   <ul class="clean">
 <li><b>Console meter $60 vs docs $100</b> DeepSeek cap — see the Capacity &amp; meter callout (the single shared meter is what the rewritten docs predict; the $60 value is the open question). Meter bug #43032 closed not-planned (Oct 11) — discrepancy closed unresolved.</li> <li><b>Checkpoint &amp; effort lotteries</b> (Qwen3.8 Max 0803/0902, Kimi K3 low-only): see Models footnote ³ and the <span class="chip chip-danger">ckpt lottery</span> chips. DeepSeek's catalog SKU is “DeepSeek V4.1 Flash 1017” — the 1017 checkpoint is the served product (AA 32 = what you get); earlier checkpoint ambiguity is resolved. The retired-scale 44 must never be compared.</li>
 <li><b>Qwen3.8 Flash ↔ AA “Qwen3.8-Flash-Next”</b> mapping is inferred (release date + price), not confirmed.</li> <li><b>Effort setting Go serves per model</b> is undocumented — AA effort rows are separate, so treat the served effort as an open question.</li>
-<li><b>Second account (frisky.business.now):</b> access ended Oct 31 (cancelAtPeriodEnd, payment_failed) — aged out of the Nov 27 window; single active account now, its activity/billing endpoints return 403.</li> <li><b>AA name quirks:</b> Grok 4.7 creator listed as “SpaceXAI”; Beam is “Beam 1.0”; Anthropic variants carry “(Default Fallback)” labels; Muse Spark's AA price basis is Meta's endpoint, not the Go Contributor SKU.</li>
+<li><b>Second account (frisky.business.now):</b> access ended Oct 31 (cancelAtPeriodEnd, payment_failed) — aged out of the Dec 6 window; single active account now, its activity/billing endpoints return 403.</li> <li><b>AA name quirks:</b> Grok 4.7 creator listed as “SpaceXAI”; Beam is “Beam 1.0”; Anthropic variants carry “(Default Fallback)” labels; Muse Spark's AA price basis is Meta's endpoint, not the Go Contributor SKU.</li>
 <li><b>Stale boards:</b> METR time-horizon (May 2026, no Go model), Aider Polyglot (frozen), LiveCodeBench (broken), Terminal-Bench 4.0 table (empty). Use Vals AI / AA / SWE-bench / Design Arena as healthy sources.</li> <li><b>Unverified plan numbers:</b> StepFun credit math needs a first-month console test; MiniMax publishes only relative quotas; Kimi's payment methods are not spelled out in English; Meta India availability is third-party evidence.</li>
   </ul>
 
@@ -1614,7 +1690,7 @@ p.prose .chip{white-space:normal}
 
 <footer>
   <div class="footer-inner">
-    <div><b>AI Tools Benchmark for OpenCode</b> · snapshot <b>November 27, 2026</b> (AA re-score Nov 24; usage/tooling Nov 27) · AA Intelligence Index v5.0.2 · 31 Go models · generated from <code>analysis/</code> + CANON data · running OpenCode v2.4.1 (v2.4.2 latest — upgrade pending) / OmO 5.1.84</div>
+    <div><b>AI Tools Benchmark for OpenCode</b> · snapshot <b>December 6, 2026</b> (AA re-score Nov 24; usage/tooling Dec 6) · AA Intelligence Index v5.0.2 · 32 Go models · generated from <code>analysis/</code> + CANON data · running OpenCode v2.4.5 (latest) / OmO 5.1.99</div>
     <div class="footlinks">
       <a href="analysis/01-go-roster-and-limits.md">Roster &amp; limits</a>
       <a href="analysis/02-benchmarks.md">Benchmarks</a>
@@ -1627,7 +1703,7 @@ p.prose .chip{white-space:normal}
       <a href="analysis/14-india-availability.md">India</a>
       <a href="https://github.com/alikhan37544/AI-Tools-Benchmark-for-Opencode" target="_blank" rel="noopener">Repository</a>
     </div>
-    <div>No client names, no PHI, no session content — only aggregate token and cost statistics. Privacy labels reflect the Go docs as of Nov 27, 2026; re-verify before routing sensitive work. Every figure traces to the Sources tab.</div>
+    <div>No client names, no PHI, no session content — only aggregate token and cost statistics. Privacy labels reflect the Go docs as of Dec 6, 2026; re-verify before routing sensitive work. Every figure traces to the Sources tab.</div>
   </div>
 </footer>
 
@@ -1645,206 +1721,1328 @@ p.prose .chip{white-space:normal}
    ===================================================================== */
 
 const MODELS = [
-  /* --- scored, in AA v5.0.2 order (top) --- */
-  {id:'gemini-4-argon',name:'Gemini 4 Argon',prov:'Google',aa:51,aad:'51 (high)',ex:50.41,sp:66.3,ttft:43.9,tfaat:43.9,task:4.97,
-   price:{i:'2.00',o:'10.00',cr:'0.10',cw:null},cap:{go:30,plus:120,teams:35},
-   val:{per:'0.03524',rm:851,rh:728,pts:1447,be:284,mult:'3.0×'},priv:'r55',
-   note:'Retained up to 55 days for abuse monitoring (Google Gemini API terms) — the worst retention on the Go roster. 50%-off through Nov 30, 2026 (list 4/20/0.20; Dec 1 snap-back halves coverage — use-or-lose). AA has High/Medium only — no max effort. Vals v2.2 67.37%, #1 among Go models.',
-   verdict:'Ceiling + best top-end value'},
-  {id:'kimi-k3.1-pro',name:'Kimi K3.1 Pro',prov:'Moonshot',aa:47,aad:'47 (max)',ex:46.45,sp:31.0,ttft:3.92,tfaat:151.0,task:3.68,
-   price:{i:'2.00',o:'10.00',cr:'0.20',cw:'2.00'},cap:{go:15,plus:60,teams:20},
-   val:{per:'0.07998',rm:188,rh:269,pts:588,be:125,mult:'1.5×'},priv:'zdr',
-   note:'1M context; single AA variant at max effort. Vals v2.2 60.88% (Nov 21 board). Measured cache-write frozen at 12,004/req (no current-window rows). Cap held at $15 — console page is billing authority; API metadata shows $60, unresolved. ⁶',
-   verdict:'Hardest 5% — 1M ctx, max effort'},
-  {id:'qwen4-max',name:'Qwen4 Max',prov:'Alibaba',aa:43,aad:'43',ex:42.89,sp:54.4,ttft:5.28,tfaat:147.6,task:3.27,
-   price:{i:'1.50',o:'4.50',cr:'0.075',cw:'1.875'},cap:{go:15,plus:60,teams:20},
-   val:{per:'0.03340',rm:449,rh:543,pts:1287,be:299,mult:'1.5×'},priv:'zdr',
-   note:'984k context; released Nov 16 — first fresh model to land already scored (43 holds on v5.0.2). Vals v2.2 61.66% (Nov 21 board).',
-   verdict:'New #3 — watch it'},
-  {id:'muse-spark-1.3',name:'Muse Spark 1.3 Contributor',prov:'Meta',aa:37,aad:'37 (max)',ex:36.62,sp:109.3,ttft:31.6,tfaat:31.6,task:2.39,
-   price:{i:'0.10',o:'0.20',cr:'0.002',cw:null},cap:{go:60,plus:120,teams:65},
-   val:{per:'0.00090',rm:66688,rh:46440,pts:41124,be:11115,mult:'6.0×'},priv:'train',
-   note:'⚠ Trains on prompts, files and tool output — non-client only. AA prices Meta\u2019s Standard endpoint ($1.25/$4.25), not the Go Contributor SKU. Limited regions (Meta Geographic Use Policy).',
-   verdict:'Value math winner — but trains'},
-  {id:'muse-spark-1.2',name:'Muse Spark 1.2 Contributor',prov:'Meta',aa:null,aad:null,ex:null,sp:null,ttft:null,tfaat:null,task:null,
-   price:{i:'0.10',o:'0.20',cr:'0.002',cw:null},cap:{go:60,plus:120,teams:65},
-   val:{per:'0.00090',rm:66688,rh:46440,pts:null,be:11115,mult:'6.0×'},priv:'train',tags:['legacy'],
-   note:'Previous-generation Contributor SKU — same price, cap and training terms. Not measured (v5.0.2).',
-   verdict:'Superseded — and trains'},
-  {id:'haiku-5.5-gt100k',name:'Claude Haiku 5.5 (>100K)',prov:'Anthropic',aa:37,aad:'37 (max)',ex:36.48,sp:257.0,ttft:182.3,tfaat:182.3,task:0.41,
-   price:{i:'0.50',o:'2.50',cr:'0.05',cw:'0.625'},cap:{go:15,plus:60,teams:20},
-   val:{per:'0.01712',rm:876,rh:1075,pts:2161,be:584,mult:'1.5×'},priv:'r30',
-   note:'Primary tier — the measured 170k-token mix always bills >100K. Effort spread 37 max on v5.0.2 (was 36/35/30/25/19 max→low on v5.0.1). ¹',
-   verdict:'The tier the real mix bills'},
-  {id:'haiku-5.5-lte100k',name:'Claude Haiku 5.5 (≤100K)',prov:'Anthropic',aa:37,aad:'37 (max)',ex:36.48,sp:257.0,ttft:182.3,tfaat:182.3,task:0.41,
-   price:{i:'0.10',o:'0.50',cr:'0.01',cw:'0.125'},cap:{go:15,plus:60,teams:20},
-   val:{per:'0.00342',rm:4381,rh:5376,pts:10807,be:2921,mult:'1.5×'},priv:'r30',
-   note:'Subagent-context option — prompts ≤100K only. ¹',
-   verdict:'Best subagent model ≤100K'},
-  {id:'hy4-ga',name:'Hy4 (GA)',prov:'Tencent',aa:35,aad:'35',ex:34.56,sp:95.6,ttft:2.89,tfaat:112.8,task:1.03,
-   price:{i:'0.834',o:'2.501',cr:'0.042',cw:null},cap:{go:60,plus:240,teams:65},
-   val:{per:'0.01342',rm:4471,rh:3899,pts:2608,be:745,mult:'6.0×'},priv:'zdr',
-   note:'AA name “Tencent Hy4” (rel Nov 3, results Nov 4). AA has no separate Hy4-preview entry. Vals v2.2 57.87% (Nov 21 board).',
-   verdict:'6× multiplier at AA 35'},
-  {id:'hy4-preview',name:'Hy4 preview',prov:'Tencent',aa:null,aad:null,ex:null,sp:null,ttft:null,tfaat:null,task:null,
-   price:{i:'0.834',o:'2.501',cr:'0.042',cw:null},cap:{go:30,plus:120,teams:35},
-   val:{per:'0.01342',rm:'derived',rh:null,pts:null,be:'derived',mult:'derived',derived:true},priv:'zdr',tags:['derived'],
-   note:'⚠ Separate SKU from Hy4 GA — half the caps ($30/$120/$35). Not measured (v5.0.2); capacity derived from GA-parity pricing. Vals v2.2 53.21% (earlier pass).',
-   verdict:'Half the GA allowance'},
-  {id:'grok-4.7-lte200k',name:'Grok 4.7 (≤200K)',prov:'xAI',aa:35,aad:'35 (xhigh)',ex:35.49,sp:70.7,ttft:49.2,tfaat:49.2,task:7.77,
-   price:{i:'2.00',o:'6.00',cr:'0.50',cw:null},cap:{go:15,plus:60,teams:20},
-   val:{per:'0.11498',rm:130,rh:158,pts:304,be:87,mult:'1.5×'},priv:'r30',
-   note:'Effort spread xhigh 35.49 / high 35.21 / low 31.13. Vals v2.2 56.53% (Nov 21 board). ZDR disables stateful Responses API, Files/Collections, Batch API. AA lists creator as “SpaceXAI”.',
-   verdict:'Consult ration — expensive per call'},
-  {id:'grok-4.7-gt200k',name:'Grok 4.7 (>200K)',prov:'xAI',aa:35,aad:'35 (xhigh)',ex:35.49,sp:70.7,ttft:49.2,tfaat:49.2,task:7.77,
-   price:{i:'4.00',o:'12.00',cr:'1.00',cw:null},cap:{go:15,plus:60,teams:20},
-   val:null,priv:'r30',tags:['derived'],
-   note:'Above-200K tier — input/output/cache prices double vs the ≤200K row. ⁴',
-   verdict:'Double price above 200K'},
-  {id:'qwen3.8-max',name:'Qwen3.8 Max',prov:'Alibaba',aa:34,aad:'34 (0902)',ex:33.65,sp:60.6,ttft:3.69,tfaat:102.7,task:10.02,
-   price:{i:'2.00',o:'6.00',cr:'0.25',cw:'2.50'},cap:{go:15,plus:60,teams:20},
-   val:{per:'0.07564',rm:198,rh:256,pts:450,be:132,mult:'1.5×'},priv:'zdr',
-   note:'⚠ Go serves the 0803 snapshot = not measured (v5.0.2); the 34 belongs to the 0902 snapshot — checkpoint lottery. ³ OSWorld-Verified 86.1 (earlier pass). Vals v2.2 Qwen3.8 Max 57.47% #21 (Nov 21 board).',
-   verdict:'Visual ration — checkpoint lottery'},
-  {id:'deepseek-v4.1-flash',name:'DeepSeek V4.1 Flash',prov:'DeepSeek',aa:32,aad:'32 (max, 1017 ckpt)',ex:32.59,sp:177.3,ttft:1.26,tfaat:40.0,task:0.60,
-   price:{i:'0.15',o:'0.60',cr:'0.003',cw:null},cap:{go:100,plus:200,teams:105},
-   val:{per:'0.00214',rm:46642,rh:32258,pts:14925,be:4664,mult:'10.0×'},priv:'zdr',
-   note:'The catalog SKU is “DeepSeek V4.1 Flash 1017” — Go serves the 1017 checkpoint as the product (AA 32 = what you get); the base (Sep-10) checkpoint is not measured (v5.0.2). ³ Prices off-peak; peak ×2; $/req pinned at the measured $0.002144/req (33.2% peak blend, Nov 27) — do not recompute from triple. ²',
-   verdict:'Volume king — 10× multiplier (docs cap $100)'},
-  {id:'glm-5.3',name:'GLM-5.3',prov:'Z.ai',aa:32,aad:'32 (max)',ex:31.65,sp:89.4,ttft:2.53,tfaat:59.5,task:5.01,
-   price:{i:'1.40',o:'4.40',cr:'0.26',cw:null},cap:{go:200,plus:400,teams:205},
-   val:{per:'0.06198',rm:3227,rh:3720,pts:516,be:161,mult:'20×'},priv:'zdr',
-   note:'Caps raised ~13× Nov 18 ($200/$400/$205) — now a bulk-capable AA-32 lane (Plus 6,454/mo, Teams 3,308/mo). (Low) effort variant scores 23. Vals v2.2 58.40% (Nov 21 board). Claude-like terminal behaviour (earlier pass).',
-   verdict:'Bulk-capable AA-32 lane'},
-  {id:'mimo-v2.6-pro',name:'MiMo-V2.6-Pro',prov:'Xiaomi',aa:30,aad:'30',ex:29.89,sp:54.4,ttft:4.06,tfaat:25.8,task:0.26,
-   price:{i:'0.435',o:'0.87',cr:'0.003625',cw:null},cap:{go:15,plus:60,teams:20},
-   val:{per:'0.00286',rm:5242,rh:3074,pts:10484,be:3495,mult:'1.5×'},priv:'zdr',
-   note:'Best premium value on the measured profile. Vals v2.2 55.32% (Nov 21 board).',
-   verdict:'Premium value lane'},
-  {id:'step-5-preview',name:'Step 5 Preview',prov:'StepFun',aa:29,aad:'29',ex:28.53,sp:133.2,ttft:0.87,tfaat:22.1,task:2.35,
-   price:{i:'1.00',o:'2.70',cr:'0.10',cw:null},cap:{go:15,plus:60,teams:20},
-   val:{per:'0.02615',rm:574,rh:591,pts:1109,be:382,mult:'1.5×'},priv:'zdr',
-   note:'Preview SKU; open weights (BF16 + FP8). Vals v2.2 53.06% (Nov 21 board).',
-   verdict:'Open-weights optionality'},
-  {id:'minimax-m3.1-flash',name:'MiniMax M3.1 Flash',prov:'MiniMax',aa:29,aad:'29',ex:29.06,sp:141.3,ttft:1.25,tfaat:46.3,task:0.49,
-   price:{i:'0.15',o:'0.60',cr:'0.015',cw:null},cap:{go:20,plus:80,teams:25},
-   val:{per:'0.00408',rm:4905,rh:4975,pts:7112,be:2452,mult:'2.0×'},priv:'zdr',
-   note:'The paid quality anchor in the compressed cheap tier. Vals v2.2 51.75% (Nov 21 board).',
-   verdict:'Paid quality anchor'},
-  {id:'qwen3.8-flash',name:'Qwen3.8 Flash',prov:'Alibaba',aa:28,aad:'28',ex:28.58,sp:84.0,ttft:2.43,tfaat:59.9,task:0.57,
-   price:{i:'0.15',o:'0.47',cr:'0.016',cw:'0.20'},cap:{go:30,plus:90,teams:35},
-   val:{per:'0.00518',rm:5790,rh:7457,pts:5404,be:1930,mult:'3.0×'},priv:'zdr',
-   note:'AA lists it as “Qwen3.8-Flash-Next”; mapping inferred from release date + price, not confirmed.',
-   verdict:'Bulk vision lane'},
-  {id:'glm-5.3-flash',name:'GLM-5.3-Flash',prov:'Z.ai',aa:28,aad:'28',ex:27.8,sp:57.1,ttft:3.09,tfaat:78.6,task:0.58,
-   price:{i:'0.15',o:'0.50',cr:'0.03',cw:null},cap:{go:60,plus:180,teams:65},
-   val:{per:'0.00711',rm:8441,rh:9836,pts:3939,be:1407,mult:'6.0×'},priv:'zdr',
-   note:'Paid bulk lane (the Free twin was page-silently removed).',
-   verdict:'Bulk / frontend at 6×'},
-  {id:'gpt-6-luna-lte272k',name:'GPT 6 Luna (≤272K)',prov:'OpenAI',aa:28,aad:'28 (max)',ex:27.86,sp:102.6,ttft:68.3,tfaat:68.3,task:0.15,
-   price:{i:'0.10',o:'0.50',cr:'0.01',cw:'0.125'},cap:{go:15,plus:60,teams:20},
-   val:{per:'0.00320',rm:4681,rh:5376,pts:8738,be:3121,mult:'1.5×'},priv:'r30',
-   note:'Effort spread 28/23/21/18/10/9 (max→low→non-reasoning). Cache-write basis frozen at 3,248/req (Nov 27 window: 59-req thin sample, excluded). 30-day retention; the CV client contract bans OpenAI models for that project. Vals v2.2 GPT-6 Luna 50.33% (new, Nov 21 board).',
-   verdict:'Cheapest frontier-lab task cost'},
-  {id:'gpt-6-luna-gt272k',name:'GPT 6 Luna (>272K)',prov:'OpenAI',aa:28,aad:'28 (max)',ex:27.86,sp:102.6,ttft:68.3,tfaat:68.3,task:0.15,
-   price:{i:'0.20',o:'0.75',cr:'0.02',cw:'0.25'},cap:{go:15,plus:60,teams:20},
-   val:null,priv:'r30',tags:['derived'],
-   note:'Above-272K tier — prices roughly double vs the ≤272K row. ⁴',
-   verdict:'Double price above 272K'},
-  {id:'mimo-v2.6-flash',name:'MiMo-V2.6-Flash',prov:'Xiaomi',aa:27,aad:'27',ex:26.73,sp:42.9,ttft:5.20,tfaat:26.0,task:0.13,
-   price:{i:'0.14',o:'0.28',cr:'0.0028',cw:null},cap:{go:60,plus:120,teams:65},
-   val:{per:'0.00126',rm:47634,rh:33171,pts:21435,be:7939,mult:'6.0×'},priv:'zdr',
-   note:'Cheapest AA task cost on the entire board ($0.13). Vals v2.2 52.09% (new, Nov 21 board).',
-   verdict:'Small-model default'},
-  {id:'gpt-5.6-luna-lte272k',name:'GPT 5.6 Luna (≤272K)',prov:'OpenAI',aa:24,aad:'24 (max)',ex:23.79,sp:105.0,ttft:49.5,tfaat:49.5,task:0.33,
-   price:{i:'0.20',o:'1.20',cr:'0.02',cw:'0.25'},cap:{go:15,plus:60,teams:20},
-   val:{per:'0.00701',rm:2141,rh:2586,pts:3425,be:1427,mult:'1.5×'},priv:'r30',
-   note:'Other effort variants unscored on v5.0.2. 30-day retention.',
-   verdict:'Retained for compatibility'},
-  {id:'gpt-5.6-luna-gt272k',name:'GPT 5.6 Luna (>272K)',prov:'OpenAI',aa:24,aad:'24 (max)',ex:23.79,sp:105.0,ttft:49.5,tfaat:49.5,task:0.33,
-   price:{i:'0.40',o:'1.80',cr:'0.04',cw:'0.50'},cap:{go:15,plus:60,teams:20},
-   val:null,priv:'r30',tags:['derived'],
-   note:'Above-272K tier — prices roughly double vs the ≤272K row. ⁴',
-   verdict:'Double price above 272K'},
-  {id:'deepseek-v4-pro',name:'DeepSeek V4 Pro (0813)',prov:'DeepSeek',aa:23,aad:'23 (max)',ex:23.06,sp:94.9,ttft:2.69,tfaat:49.8,task:1.77,
-   price:{i:'0.66',o:'1.98',cr:'0.022',cw:null},cap:{go:15,plus:60,teams:20},
-   val:{per:'0.00829',rm:1809,rh:1423,pts:2774,be:1206,mult:'1.5×'},priv:'zdr',tags:['legacy','offpeak'],
-   note:'(high) 21 · (non-reasoning) 13. Prices off-peak, unblended — blended at the measured 33.2% peak share ≈$0.01104/req → 1,359 req/mo · 2,083 pts/$ · be 906. ⁵ Retired from DeepSeek\u2019s own API but still listed on Go — verify what is served. Vals v2.2 DS V4 Pro 50.81% (Nov 21 board).',
-   verdict:'Legacy — retired upstream'},
-  {id:'minimax-m3-lte512k',name:'MiniMax M3 (≤512K)',prov:'MiniMax',aa:19,aad:'19',ex:18.88,sp:112.5,ttft:1.48,tfaat:65.2,task:1.29,
-   price:{i:'0.30',o:'1.20',cr:'0.06',cw:null},cap:{go:60,plus:180,teams:65},
-   val:{per:'0.01438',rm:4174,rh:4831,pts:1322,be:696,mult:'6.0×'},priv:'zdr',tags:['legacy'],
-   note:'Previous generation — M3.1 Flash is cheaper and 10 AA points higher.',
-   verdict:'Superseded by M3.1 Flash'},
-  {id:'minimax-m3-gt512k',name:'MiniMax M3 (>512K)',prov:'MiniMax',aa:19,aad:'19',ex:18.88,sp:112.5,ttft:1.48,tfaat:65.2,task:1.29,
-   price:{i:'0.60',o:'2.40',cr:'0.12',cw:null},cap:{go:60,plus:180,teams:65},
-   val:null,priv:'zdr',tags:['derived','legacy'],
-   note:'⚠ Tiered pricing — prices double above 512K context (new finding, Nov 17). ⁴',
-   verdict:'Double price above 512K'},
-  {id:'beam-free',name:'Beam Free',prov:'Reflection AI',aa:18,aad:'18',ex:17.73,sp:281.2,ttft:0.74,tfaat:7.7,task:0.28,
-   price:null,cap:{go:'∞',plus:'∞',teams:'∞'},
-   val:{per:'0',rm:'∞',rh:'∞',pts:'∞',be:'—',mult:'free'},priv:'r30',tags:['free'],
-   note:'AA name “Beam 1.0”; AA prices the public API ($0.40/$1.20) — the Go SKU is free. 501B/23B MoE, Apache-2.0, text-only. Limited time/regions; the exclusion list does not include India.',
-   verdict:'Free floor — 30-day retention'},
-  {id:'kimi-k3',name:'Kimi K3',prov:'Moonshot',aa:17,aad:'17 (low only)',ex:17.42,sp:46.6,ttft:5.22,tfaat:54.8,task:2.37,
-   price:{i:'3.00',o:'15.00',cr:'0.30',cw:'3.00'},cap:{go:15,plus:60,teams:20},
-   val:{per:'0.09896',rm:152,rh:179,pts:172,be:101,mult:'1.5×'},priv:'zdr',
-   note:'⚠ AA has only a (Low) score; (Max) is not measured (v5.0.2). Measurement-artifact risk — do not over-read. The retired-scale 44 must not be compared. Vals v2.2 Kimi K3 50.95% (Nov 21 board).',
-   verdict:'Low-only score — do not over-read'},
-
-  /* --- not measured on v5.0.2 — pricing-derived values only --- */
-  {id:'longcat-2.5',name:'LongCat-2.5',prov:'Meituan',aa:null,aad:null,ex:null,sp:null,ttft:null,tfaat:null,task:null,
-   price:{i:'0.30',o:'1.20',cr:'0.006',cw:null},cap:{go:60,plus:240,teams:65},
-   val:{per:'0.00318',rm:18873,rh:13228,pts:null,be:'derived',mult:'6.0×'},priv:'zdr',
-   note:'Paid SKU (replaced the 2.5 Free lane). Not measured (v5.0.2). China-hosted 0-day — needs Regions = Global. Console est 11,400/5h.',
-   verdict:'Cheap bulk — unmeasured'},
-  {id:'hy3',name:'Hy3',prov:'Tencent',aa:null,aad:null,ex:null,sp:null,ttft:null,tfaat:null,task:null,
-   price:{i:'0.14',o:'0.58',cr:'0.035',cw:null},cap:{go:60,plus:240,teams:65},
-   val:{per:'0.00818',rm:7338,rh:null,pts:null,be:'derived',mult:'6.0×'},priv:'zdr',
-   note:'Not measured (v5.0.2). Earlier-pass score corrected downward — treat quality as unverified.',
-   verdict:'Unmeasured volume lane'},
-  {id:'qwen3.7-plus-lte256k',name:'Qwen3.7 Plus (≤256K)',prov:'Alibaba',aa:null,aad:null,ex:null,sp:null,ttft:null,tfaat:null,task:null,
-   price:{i:'0.40',o:'1.60',cr:'0.04',cw:'0.50'},cap:{go:60,plus:180,teams:65},
-   val:{per:'0.01337',rm:4486,rh:null,pts:null,be:'derived',mult:'6.0×'},priv:'zdr',tags:['legacy'],
-   note:'Not measured (v5.0.2). Legacy tier — Qwen3.8 Flash is better on quality and price.',
-   verdict:'Superseded by Qwen3.8 Flash'},
-  {id:'qwen3.7-plus-gt256k',name:'Qwen3.7 Plus (>256K)',prov:'Alibaba',aa:null,aad:null,ex:null,sp:null,ttft:null,tfaat:null,task:null,
-   price:{i:'1.20',o:'4.80',cr:'0.12',cw:'1.50'},cap:{go:60,plus:180,teams:65},
-   val:null,priv:'zdr',tags:['derived','legacy'],
-   note:'Above-256K tier — input/output/cache prices triple vs the ≤256K row. ⁴',
-   verdict:'Triple price above 256K'},
-  {id:'kimi-k2.7-code',name:'Kimi K2.7 Code',prov:'Moonshot',aa:null,aad:null,ex:null,sp:null,ttft:null,tfaat:null,task:null,
-   price:{i:'0.95',o:'4.00',cr:'0.19',cw:null},cap:{go:60,plus:180,teams:65},
-   val:{per:'0.04569',rm:1313,rh:null,pts:null,be:'derived',mult:'6.0×'},priv:'zdr',tags:['legacy'],
-   note:'Not measured (v5.0.2). All headline benchmarks were first-party (earlier pass).',
-   verdict:'Vendor-only claims'},
-
-  /* --- free SKUs --- */
-  {id:'iceman-contributor-free',name:'Iceman Contributor Free',prov:'Stealth',aa:null,aad:null,ex:null,sp:null,ttft:null,tfaat:null,task:null,
-   price:null,cap:{go:'∞',plus:'∞',teams:'∞'},
-   val:{per:'0',rm:'∞',rh:'∞',pts:'∞',be:'—',mult:'free'},priv:'train',tags:['free'],
-   note:'⚠ TRAINS on prompts and completions “to improve the model”. Never for client, PHI or proprietary work — same rule as Muse Contributor. Not on AA at all.',
-   verdict:'Trains on data — danger'},
-  {id:'hungerg-free',name:'HungerG Free',prov:'HungerG',aa:null,aad:null,ex:null,sp:null,ttft:null,tfaat:null,task:null,
-   price:null,cap:{go:'∞',plus:'∞',teams:'∞'},
-   val:{per:'0',rm:'∞',rh:'∞',pts:'∞',be:'—',mult:'free'},priv:'zdr',tags:['free'],
-   note:'Not on AA at all. No-training per docs bullet + API training:false. Limited time.',
-   verdict:'Free — no-training'},
-  {id:'hy4-flash-free',name:'Hy4 Flash Free',prov:'Tencent',aa:null,aad:null,ex:null,sp:null,ttft:null,tfaat:null,task:null,
-   price:null,cap:{go:'∞',plus:'∞',teams:'∞'},
-   val:{per:'0',rm:'∞',rh:'∞',pts:'∞',be:'—',mult:'free'},priv:'zdr',tags:['free'],
-   note:'Not on AA at all. The free Hy4 lane; unmeasured. Limited time.',
-   verdict:'Free — unmeasured'}
+  {
+    "id": "gemini-4-argon",
+    "name": "Gemini 4 Argon",
+    "prov": "Google",
+    "aa": 51,
+    "aad": "51 (high)",
+    "ex": 50.41,
+    "sp": 66.3,
+    "ttft": 43.9,
+    "tfaat": 43.9,
+    "task": 4.97,
+    "price": {
+      "i": "4.00",
+      "o": "20.00",
+      "cr": "0.20",
+      "cw": null
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.07188",
+      "rm": 209,
+      "rh": 182,
+      "pts": 709,
+      "be": 139,
+      "mult": "1.5×"
+    },
+    "priv": "r55",
+    "note": "The AA v5.0.2 ceiling (51) — 1M ctx, vision, high effort only. The 50%-off promo ended Nov 30: list $4/$20/$0.20 at a $15 cap → ~209 measured req/mo (was 851 at the $30 50%-off cap). 55-day retention (worst on the roster) — Vals v2.2 67.37% (#6 overall, #1 Go), 45 min/test. Still the quality ceiling, but now a low-capacity luxury lane; MiniMax M4 (AA 47, ~951 req/mo) is the value pick.",
+    "verdict": "Ceiling — but 209 req/mo at 55-day retention"
+  },
+  {
+    "id": "kimi-k3.1-pro",
+    "name": "Kimi K3.1 Pro",
+    "prov": "Moonshot",
+    "aa": 47,
+    "aad": "47 (max)",
+    "ex": 46.45,
+    "sp": 31,
+    "ttft": 3.92,
+    "tfaat": 151,
+    "task": 3.68,
+    "price": {
+      "i": "2.00",
+      "o": "10.00",
+      "cr": "0.20",
+      "cw": "2.00"
+    },
+    "cap": {
+      "go": 60,
+      "plus": 120,
+      "teams": 65
+    },
+    "val": {
+      "per": "0.08119",
+      "rm": 739,
+      "rh": 752,
+      "pts": 579,
+      "be": 123,
+      "mult": "6.0×"
+    },
+    "priv": "zdr",
+    "note": "Cap re-verified at $60 on both the console (billing authority) and the API — the old $15/$60 contradiction is resolved. 1M ctx, vision, max effort. Vals v2.2 60.88% (Dec 3 board). At the measured profile $0.08119/req (frozen 12,004 cache-write) → ~739 req/mo; 579 pts/$; break-even 123. AA 47 ties MiniMax M4, which is far cheaper per direct request but carries a $15 cap.",
+    "verdict": "Hardest 5% — AA 47, 1M ctx, 739/mo"
+  },
+  {
+    "id": "minimax-m4",
+    "name": "MiniMax M4",
+    "prov": "MiniMax",
+    "aa": 47,
+    "aad": "47 (max)",
+    "ex": 47,
+    "sp": 150,
+    "ttft": 63.32,
+    "tfaat": 63.32,
+    "task": 1.74,
+    "price": {
+      "i": "0.80",
+      "o": "3.10",
+      "cr": "0.05",
+      "cw": null
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.01577",
+      "rm": 951,
+      "rh": 885,
+      "pts": 2981,
+      "be": 634,
+      "mult": "1.5×"
+    },
+    "priv": "zdr",
+    "note": "New Dec 3 — 2.7T/66B active, proprietary, 1M ctx, text+image. AA 47 ties K3.1 Pro; $1.74/AA task, 150 tok/s, 63.3s TFAAT. Vals v2.2 61.65% (#6 overall, #2 Go behind Qwen4 Max 61.66). $15 cap → ~951 measured req/mo — the best premium capacity/value on Go.",
+    "verdict": "Best premium value — AA 47 at 951 req/mo"
+  },
+  {
+    "id": "qwen4-max",
+    "name": "Qwen4 Max",
+    "prov": "Alibaba",
+    "aa": 43,
+    "aad": "43",
+    "ex": 42.89,
+    "sp": 54.4,
+    "ttft": 5.28,
+    "tfaat": 147.6,
+    "task": 3.27,
+    "price": {
+      "i": "1.50",
+      "o": "4.50",
+      "cr": "0.075",
+      "cw": "1.875"
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.03388",
+      "rm": 443,
+      "rh": 406,
+      "pts": 1269,
+      "be": 295,
+      "mult": "1.5×"
+    },
+    "priv": "zdr",
+    "note": "984k context; released Nov 16 — first fresh model to land already scored (43 holds on v5.0.2). Vals v2.2 61.66% (Dec 3 board) — the top Go score after Argon. Cache write $1.875 makes its measured $/req $0.03388 → ~443 req/mo, still far better capacity than Argon/GLM-5.4 at AA 43.",
+    "verdict": "New #3 — watch it"
+  },
+  {
+    "id": "glm-5.4",
+    "name": "GLM-5.4",
+    "prov": "Z.ai",
+    "aa": 42,
+    "aad": "42 (max)",
+    "ex": 42,
+    "sp": 101,
+    "ttft": 30.2,
+    "tfaat": 30.2,
+    "task": 5.08,
+    "price": {
+      "i": "1.40",
+      "o": "4.40",
+      "cr": "0.26",
+      "cw": null
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.06339",
+      "rm": 237,
+      "rh": 279,
+      "pts": 663,
+      "be": 158,
+      "mult": "1.5×"
+    },
+    "priv": "zdr",
+    "note": "New Dec 3 — proprietary 1M-ctx multimodal (text/image/video) GLM flagship. AA 42, 101 tok/s, 30.2s TFAAT, $5.08/AA task; Vals has not evaluated it yet. $15 cap → ~237 measured req/mo. Dominated on capacity/value by Qwen4 Max (AA 43, ~443/mo) unless you specifically need the GLM/Spider lineage.",
+    "verdict": "GLM flagship — capacity-poor vs Qwen4 Max"
+  },
+  {
+    "id": "step-5-preview",
+    "name": "Step 5",
+    "prov": "StepFun",
+    "aa": 40,
+    "aad": "40",
+    "ex": 40,
+    "sp": 117,
+    "ttft": 27.86,
+    "tfaat": 27.86,
+    "task": 1.48,
+    "price": {
+      "i": "1.00",
+      "o": "2.70",
+      "cr": "0.10",
+      "cw": null
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.02671",
+      "rm": 562,
+      "rh": 591,
+      "pts": 1497,
+      "be": 374,
+      "mult": "1.5×"
+    },
+    "priv": "zdr",
+    "note": "Re-released Nov 30 with vision and a 1M-token context; AA re-scored it 40 on v5.0.2 — a +11 jump from the 29-era preview. 117 tok/s, 27.9s TFAAT, $1.48/AA task; Vals v2.2 53.06%. $15 cap → ~562 measured req/mo. The API now marks the SKU proprietary; the old open-weights claim needs re-verification before relying on it.",
+    "verdict": "Re-released at AA 40 — 562 req/mo"
+  },
+  {
+    "id": "haiku-5.5-gt100k",
+    "name": "Claude Haiku 5.5 (>100K)",
+    "prov": "Anthropic",
+    "aa": 37,
+    "aad": "37 (max)",
+    "ex": 36.48,
+    "sp": 257,
+    "ttft": 182.3,
+    "tfaat": 182.3,
+    "task": 0.41,
+    "price": {
+      "i": "0.50",
+      "o": "2.50",
+      "cr": "0.05",
+      "cw": "0.625"
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.01742",
+      "rm": 861,
+      "rh": 878,
+      "pts": 2124,
+      "be": 574,
+      "mult": "1.5×"
+    },
+    "priv": "r30",
+    "note": "Primary tier — the measured 170k-token mix always bills >100K. Effort spread 37 max on v5.0.2 (was 36/35/30/25/19 max→low on v5.0.1). ¹",
+    "verdict": "The tier the real mix bills"
+  },
+  {
+    "id": "haiku-5.5-lte100k",
+    "name": "Claude Haiku 5.5 (≤100K)",
+    "prov": "Anthropic",
+    "aa": 37,
+    "aad": "37 (max)",
+    "ex": 36.48,
+    "sp": 257,
+    "ttft": 182.3,
+    "tfaat": 182.3,
+    "task": 0.41,
+    "price": {
+      "i": "0.10",
+      "o": "0.50",
+      "cr": "0.01",
+      "cw": "0.125"
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.00348",
+      "rm": 4305,
+      "rh": 4392,
+      "pts": 10620,
+      "be": 2870,
+      "mult": "1.5×"
+    },
+    "priv": "r30",
+    "note": "Subagent-context option — prompts ≤100K only. ¹",
+    "verdict": "Best subagent model ≤100K"
+  },
+  {
+    "id": "muse-spark-1.3",
+    "name": "Muse Spark 1.3 Contributor",
+    "prov": "Meta",
+    "aa": 37,
+    "aad": "37 (max)",
+    "ex": 36.62,
+    "sp": 109.3,
+    "ttft": 31.6,
+    "tfaat": 31.6,
+    "task": 2.39,
+    "price": {
+      "i": "0.10",
+      "o": "0.20",
+      "cr": "0.002",
+      "cw": null
+    },
+    "cap": {
+      "go": 60,
+      "plus": 120,
+      "teams": 65
+    },
+    "val": {
+      "per": "0.00092",
+      "rm": 65562,
+      "rh": 46440,
+      "pts": 40430,
+      "be": 10927,
+      "mult": "6.0×"
+    },
+    "priv": "train",
+    "note": "⚠ Trains on prompts, files and tool output — non-client only. AA prices Meta’s Standard endpoint ($1.25/$4.25), not the Go Contributor SKU. Limited regions (Meta Geographic Use Policy).",
+    "verdict": "Value math winner — but trains"
+  },
+  {
+    "id": "grok-4.7-gt200k",
+    "name": "Grok 4.7 (>200K)",
+    "prov": "xAI",
+    "aa": 35,
+    "aad": "35 (xhigh)",
+    "ex": 35.49,
+    "sp": 70.7,
+    "ttft": 49.2,
+    "tfaat": 49.2,
+    "task": 7.77,
+    "price": {
+      "i": "4.00",
+      "o": "12.00",
+      "cr": "1.00",
+      "cw": null
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": null,
+    "priv": "r30",
+    "tags": [
+      "derived"
+    ],
+    "note": "Above-200K tier — input/output/cache prices double vs the ≤200K row. ⁴",
+    "verdict": "Double price above 200K"
+  },
+  {
+    "id": "grok-4.7-lte200k",
+    "name": "Grok 4.7 (≤200K)",
+    "prov": "xAI",
+    "aa": 35,
+    "aad": "35 (xhigh)",
+    "ex": 35.49,
+    "sp": 70.7,
+    "ttft": 49.2,
+    "tfaat": 49.2,
+    "task": 7.77,
+    "price": {
+      "i": "2.00",
+      "o": "6.00",
+      "cr": "0.50",
+      "cw": null
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.11763",
+      "rm": 128,
+      "rh": 158,
+      "pts": 298,
+      "be": 85,
+      "mult": "1.5×"
+    },
+    "priv": "r30",
+    "note": "Effort spread xhigh 35.49 / high 35.21 / low 31.13. Vals v2.2 56.53% (Dec 3 board). ZDR disables stateful Responses API, Files/Collections, Batch API. AA lists creator as “SpaceXAI”.",
+    "verdict": "Consult ration — expensive per call"
+  },
+  {
+    "id": "hy4-ga",
+    "name": "Hy4 (GA)",
+    "prov": "Tencent",
+    "aa": 35,
+    "aad": "35",
+    "ex": 34.56,
+    "sp": 95.6,
+    "ttft": 2.89,
+    "tfaat": 112.8,
+    "task": 1.03,
+    "price": {
+      "i": "0.834",
+      "o": "2.501",
+      "cr": "0.042",
+      "cw": null
+    },
+    "cap": {
+      "go": 60,
+      "plus": 240,
+      "teams": 65
+    },
+    "val": {
+      "per": "0.01369",
+      "rm": 4383,
+      "rh": 3899,
+      "pts": 2557,
+      "be": 730,
+      "mult": "6.0×"
+    },
+    "priv": "zdr",
+    "note": "AA name “Tencent Hy4” (rel Nov 3, results Nov 4). AA has no separate Hy4-preview entry. Vals v2.2 57.87% (Dec 3 board).",
+    "verdict": "6× multiplier at AA 35"
+  },
+  {
+    "id": "qwen3.8-max",
+    "name": "Qwen3.8 Max",
+    "prov": "Alibaba",
+    "aa": 34,
+    "aad": "34 (0902)",
+    "ex": 33.65,
+    "sp": 60.6,
+    "ttft": 3.69,
+    "tfaat": 102.7,
+    "task": 10.02,
+    "price": {
+      "i": "2.00",
+      "o": "6.00",
+      "cr": "0.25",
+      "cw": "2.50"
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.06453",
+      "rm": 232,
+      "rh": 256,
+      "pts": 527,
+      "be": 155,
+      "mult": "1.5×"
+    },
+    "priv": "zdr",
+    "note": "⚠ Go serves the 0803 snapshot = not measured (v5.0.2); the 34 belongs to the 0902 snapshot — checkpoint lottery. ³ OSWorld-Verified 86.1 (earlier pass). Vals v2.2 Qwen3.8 Max 57.47% #21 (Dec 3 board).",
+    "verdict": "Visual ration — checkpoint lottery"
+  },
+  {
+    "id": "deepseek-v4.1-flash",
+    "name": "DeepSeek V4.1 Flash",
+    "prov": "DeepSeek",
+    "aa": 32,
+    "aad": "32 (max, 1017 ckpt)",
+    "ex": 32.59,
+    "sp": 177.3,
+    "ttft": 1.26,
+    "tfaat": 40,
+    "task": 0.6,
+    "price": {
+      "i": "0.15",
+      "o": "0.60",
+      "cr": "0.003",
+      "cw": null
+    },
+    "cap": {
+      "go": 100,
+      "plus": 200,
+      "teams": 105
+    },
+    "val": {
+      "per": "0.00220",
+      "rm": 45382,
+      "rh": 32607,
+      "pts": 14522,
+      "be": 4538,
+      "mult": "10.0×"
+    },
+    "priv": "zdr",
+    "note": "The catalog SKU is “DeepSeek V4.1 Flash 1017” — Go serves the 1017 checkpoint as the product (AA 32 = what you get). Prices off-peak; peak ×2; $/req pinned at the measured $0.002204/req (35.2% peak blend, Dec 6 pull) — do not recompute from the triple. ² $100 cap → ~45,382 req/mo measured.",
+    "verdict": "Volume king — 10× multiplier (docs cap $100)"
+  },
+  {
+    "id": "glm-5.3",
+    "name": "GLM-5.3",
+    "prov": "Z.ai",
+    "aa": 32,
+    "aad": "32 (max)",
+    "ex": 31.65,
+    "sp": 89.4,
+    "ttft": 2.53,
+    "tfaat": 59.5,
+    "task": 5.01,
+    "price": {
+      "i": "1.40",
+      "o": "4.40",
+      "cr": "0.26",
+      "cw": null
+    },
+    "cap": {
+      "go": 200,
+      "plus": 400,
+      "teams": 205
+    },
+    "val": {
+      "per": "0.06339",
+      "rm": 3155,
+      "rh": 3723,
+      "pts": 505,
+      "be": 158,
+      "mult": "20.0×"
+    },
+    "priv": "zdr",
+    "note": "Caps raised ~13× Nov 18 ($200/$400/$205) — now a bulk-capable AA-32 lane (Plus 6,454/mo, Teams 3,308/mo). (Low) effort variant scores 23. Vals v2.2 58.40% (Dec 3 board). Claude-like terminal behaviour (earlier pass).",
+    "verdict": "Bulk-capable AA-32 lane"
+  },
+  {
+    "id": "mimo-v2.6-pro",
+    "name": "MiMo-V2.6-Pro",
+    "prov": "Xiaomi",
+    "aa": 30,
+    "aad": "30",
+    "ex": 29.89,
+    "sp": 54.4,
+    "ttft": 4.06,
+    "tfaat": 25.8,
+    "task": 0.26,
+    "price": {
+      "i": "0.435",
+      "o": "0.87",
+      "cr": "0.003625",
+      "cw": null
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.00290",
+      "rm": 5167,
+      "rh": 3074,
+      "pts": 10334,
+      "be": 3445,
+      "mult": "1.5×"
+    },
+    "priv": "zdr",
+    "note": "Best premium value on the measured profile. Vals v2.2 55.32% (Dec 3 board).",
+    "verdict": "Premium value lane"
+  },
+  {
+    "id": "minimax-m3.1-flash",
+    "name": "MiniMax M3.1 Flash",
+    "prov": "MiniMax",
+    "aa": 29,
+    "aad": "29",
+    "ex": 29.06,
+    "sp": 141.3,
+    "ttft": 1.25,
+    "tfaat": 46.3,
+    "task": 0.49,
+    "price": {
+      "i": "0.15",
+      "o": "0.60",
+      "cr": "0.015",
+      "cw": null
+    },
+    "cap": {
+      "go": 20,
+      "plus": 80,
+      "teams": 25
+    },
+    "val": {
+      "per": "0.00417",
+      "rm": 4801,
+      "rh": 4975,
+      "pts": 6961,
+      "be": 2400,
+      "mult": "2.0×"
+    },
+    "priv": "zdr",
+    "note": "The paid quality anchor in the compressed cheap tier. Vals v2.2 51.75% (Dec 3 board).",
+    "verdict": "Paid quality anchor"
+  },
+  {
+    "id": "glm-5.3-flash",
+    "name": "GLM-5.3-Flash",
+    "prov": "Z.ai",
+    "aa": 28,
+    "aad": "28",
+    "ex": 27.8,
+    "sp": 57.1,
+    "ttft": 3.09,
+    "tfaat": 78.6,
+    "task": 0.58,
+    "price": {
+      "i": "0.15",
+      "o": "0.50",
+      "cr": "0.03",
+      "cw": null
+    },
+    "cap": {
+      "go": 60,
+      "plus": 180,
+      "teams": 65
+    },
+    "val": {
+      "per": "0.00727",
+      "rm": 8253,
+      "rh": 9836,
+      "pts": 3851,
+      "be": 1375,
+      "mult": "6.0×"
+    },
+    "priv": "zdr",
+    "note": "Paid bulk lane (the Free twin was page-silently removed).",
+    "verdict": "Bulk / frontend at 6×"
+  },
+  {
+    "id": "gpt-6-luna-gt272k",
+    "name": "GPT 6 Luna (>272K)",
+    "prov": "OpenAI",
+    "aa": 28,
+    "aad": "28 (max)",
+    "ex": 27.86,
+    "sp": 102.6,
+    "ttft": 68.3,
+    "tfaat": 68.3,
+    "task": 0.15,
+    "price": {
+      "i": "0.20",
+      "o": "0.75",
+      "cr": "0.02",
+      "cw": "0.25"
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": null,
+    "priv": "r30",
+    "tags": [
+      "derived"
+    ],
+    "note": "Above-272K tier — prices roughly double vs the ≤272K row. ⁴",
+    "verdict": "Double price above 272K"
+  },
+  {
+    "id": "gpt-6-luna-lte272k",
+    "name": "GPT 6 Luna (≤272K)",
+    "prov": "OpenAI",
+    "aa": 28,
+    "aad": "28 (max)",
+    "ex": 27.86,
+    "sp": 102.6,
+    "ttft": 68.3,
+    "tfaat": 68.3,
+    "task": 0.15,
+    "price": {
+      "i": "0.10",
+      "o": "0.50",
+      "cr": "0.01",
+      "cw": "0.125"
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.00327",
+      "rm": 4594,
+      "rh": 4693,
+      "pts": 8576,
+      "be": 3063,
+      "mult": "1.5×"
+    },
+    "priv": "r30",
+    "note": "Effort spread 28/23/21/18/10/9 (max→low→non-reasoning). Cache-write basis frozen at 3,248/req (Nov 27 window: 59-req thin sample, excluded). 30-day retention; the CV client contract bans OpenAI models for that project. Vals v2.2 GPT-6 Luna 50.33% (new, Dec 3 board).",
+    "verdict": "Cheapest frontier-lab task cost"
+  },
+  {
+    "id": "qwen3.8-flash",
+    "name": "Qwen3.8 Flash",
+    "prov": "Alibaba",
+    "aa": 28,
+    "aad": "28",
+    "ex": 28.58,
+    "sp": 84,
+    "ttft": 2.43,
+    "tfaat": 59.9,
+    "task": 0.57,
+    "price": {
+      "i": "0.15",
+      "o": "0.47",
+      "cr": "0.016",
+      "cw": "0.20"
+    },
+    "cap": {
+      "go": 30,
+      "plus": 90,
+      "teams": 35
+    },
+    "val": {
+      "per": "0.00527",
+      "rm": 5690,
+      "rh": 5973,
+      "pts": 5311,
+      "be": 1897,
+      "mult": "1.5×"
+    },
+    "priv": "zdr",
+    "note": "AA lists it as “Qwen3.8-Flash-Next”; mapping inferred from release date + price, not confirmed.",
+    "verdict": "Bulk vision lane"
+  },
+  {
+    "id": "mimo-v2.6-flash",
+    "name": "MiMo-V2.6-Flash",
+    "prov": "Xiaomi",
+    "aa": 27,
+    "aad": "27",
+    "ex": 26.73,
+    "sp": 42.9,
+    "ttft": 5.2,
+    "tfaat": 26,
+    "task": 0.13,
+    "price": {
+      "i": "0.14",
+      "o": "0.28",
+      "cr": "0.0028",
+      "cw": null
+    },
+    "cap": {
+      "go": 60,
+      "plus": 120,
+      "teams": 65
+    },
+    "val": {
+      "per": "0.00128",
+      "rm": 46830,
+      "rh": 33171,
+      "pts": 21074,
+      "be": 7805,
+      "mult": "6.0×"
+    },
+    "priv": "zdr",
+    "note": "Cheapest AA task cost on the entire board ($0.13). Vals v2.2 52.09% (new, Dec 3 board).",
+    "verdict": "Small-model default"
+  },
+  {
+    "id": "gpt-5.6-luna-gt272k",
+    "name": "GPT 5.6 Luna (>272K)",
+    "prov": "OpenAI",
+    "aa": 24,
+    "aad": "24 (max)",
+    "ex": 23.79,
+    "sp": 105,
+    "ttft": 49.5,
+    "tfaat": 49.5,
+    "task": 0.33,
+    "price": {
+      "i": "0.40",
+      "o": "1.80",
+      "cr": "0.04",
+      "cw": "0.50"
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": null,
+    "priv": "r30",
+    "tags": [
+      "derived"
+    ],
+    "note": "Above-272K tier — prices roughly double vs the ≤272K row. ⁴",
+    "verdict": "Double price above 272K"
+  },
+  {
+    "id": "gpt-5.6-luna-lte272k",
+    "name": "GPT 5.6 Luna (≤272K)",
+    "prov": "OpenAI",
+    "aa": 24,
+    "aad": "24 (max)",
+    "ex": 23.79,
+    "sp": 105,
+    "ttft": 49.5,
+    "tfaat": 49.5,
+    "task": 0.33,
+    "price": {
+      "i": "0.20",
+      "o": "1.20",
+      "cr": "0.02",
+      "cw": "0.25"
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.00713",
+      "rm": 2103,
+      "rh": 2128,
+      "pts": 3365,
+      "be": 1402,
+      "mult": "1.5×"
+    },
+    "priv": "r30",
+    "note": "Other effort variants unscored on v5.0.2. 30-day retention.",
+    "verdict": "Retained for compatibility"
+  },
+  {
+    "id": "hy4-flash",
+    "name": "Hy4 flash",
+    "prov": "Tencent",
+    "aa": 24,
+    "aad": "24",
+    "ex": 24,
+    "sp": null,
+    "ttft": 26.01,
+    "tfaat": 26.01,
+    "task": 0.0562,
+    "price": {
+      "i": "0.07",
+      "o": "0.281",
+      "cr": "0.003",
+      "cw": null
+    },
+    "cap": {
+      "go": 100,
+      "plus": 200,
+      "teams": 105
+    },
+    "val": {
+      "per": "0.00110",
+      "rm": 91285,
+      "rh": 77334,
+      "pts": 21908,
+      "be": 9128,
+      "mult": "10.0×"
+    },
+    "priv": "zdr",
+    "note": "Moved from free to paid Nov 30 ($0.07/$0.281/$0.003, $100 cap). AA 24, 26.0s TFAAT, $0.0562/AA task — the cheapest AA task on Go. Console est 60,700/5h. Usage fell 74% after the paid move (19T/wk); the Zen `hy4-flash-free` lane remains free/ZDR.",
+    "verdict": "Cheapest paid volume — 91k req/mo"
+  },
+  {
+    "id": "deepseek-v4-pro",
+    "name": "DeepSeek V4 Pro (0813)",
+    "prov": "DeepSeek",
+    "aa": 23,
+    "aad": "23 (max)",
+    "ex": 23.06,
+    "sp": 94.9,
+    "ttft": 2.69,
+    "tfaat": 49.8,
+    "task": 1.77,
+    "price": {
+      "i": "0.66",
+      "o": "1.98",
+      "cr": "0.022",
+      "cw": null
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.00845",
+      "rm": 1776,
+      "rh": 1423,
+      "pts": 2723,
+      "be": 1184,
+      "mult": "1.5×"
+    },
+    "priv": "zdr",
+    "tags": [
+      "legacy",
+      "offpeak"
+    ],
+    "note": "(high) 21 · (non-reasoning) 13. Prices off-peak, unblended — blended at the measured 35.2% peak share ≈$0.01142/req → 1,313 req/mo · 2,014 pts/$ · be 876. ⁵ Retired from DeepSeek’s own API but still listed on Go — verify what is served. Vals v2.2 DS V4 Pro 50.81% (Dec 3 board).",
+    "verdict": "Legacy — retired upstream"
+  },
+  {
+    "id": "minimax-m3-gt512k",
+    "name": "MiniMax M3 (>512K)",
+    "prov": "MiniMax",
+    "aa": 19,
+    "aad": "19",
+    "ex": 18.88,
+    "sp": 112.5,
+    "ttft": 1.48,
+    "tfaat": 65.2,
+    "task": 1.29,
+    "price": {
+      "i": "0.60",
+      "o": "2.40",
+      "cr": "0.12",
+      "cw": null
+    },
+    "cap": {
+      "go": 60,
+      "plus": 180,
+      "teams": 65
+    },
+    "val": null,
+    "priv": "zdr",
+    "tags": [
+      "derived",
+      "legacy"
+    ],
+    "note": "⚠ Tiered pricing — prices double above 512K context (new finding, Nov 17). ⁴",
+    "verdict": "Double price above 512K"
+  },
+  {
+    "id": "minimax-m3-lte512k",
+    "name": "MiniMax M3 (≤512K)",
+    "prov": "MiniMax",
+    "aa": 19,
+    "aad": "19",
+    "ex": 18.88,
+    "sp": 112.5,
+    "ttft": 1.48,
+    "tfaat": 65.2,
+    "task": 1.29,
+    "price": {
+      "i": "0.30",
+      "o": "1.20",
+      "cr": "0.06",
+      "cw": null
+    },
+    "cap": {
+      "go": 60,
+      "plus": 180,
+      "teams": 65
+    },
+    "val": {
+      "per": "0.01470",
+      "rm": 4081,
+      "rh": 4831,
+      "pts": 1292,
+      "be": 680,
+      "mult": "6.0×"
+    },
+    "priv": "zdr",
+    "tags": [
+      "legacy"
+    ],
+    "note": "Previous generation — M3.1 Flash is cheaper and 10 AA points higher.",
+    "verdict": "Superseded by M3.1 Flash"
+  },
+  {
+    "id": "beam-contributor",
+    "name": "Beam Contributor",
+    "prov": "Reflection AI",
+    "aa": 18,
+    "aad": "18",
+    "ex": 17.73,
+    "sp": 281.2,
+    "ttft": 0.74,
+    "tfaat": 7.7,
+    "task": 0.28,
+    "price": null,
+    "cap": {
+      "go": "∞",
+      "plus": "∞",
+      "teams": "∞"
+    },
+    "val": {
+      "per": "0",
+      "rm": "∞",
+      "rh": "∞",
+      "pts": "∞",
+      "be": "—",
+      "mult": "free"
+    },
+    "priv": "train",
+    "tags": [
+      "free"
+    ],
+    "note": "Free for a limited time in exchange for permission to train on prompts/completions; 30-day retention, limited regions. This replaced “Beam Free” on Dec 1 — the old no-training claim is withdrawn. AA 18, 281 tok/s, Apache-2.0 weights; Vals 41.60%. Never use on client, PHI or proprietary work.",
+    "verdict": "Free — but now trains"
+  },
+  {
+    "id": "kimi-k3",
+    "name": "Kimi K3",
+    "prov": "Moonshot",
+    "aa": 17,
+    "aad": "17 (low only)",
+    "ex": 17.42,
+    "sp": 46.6,
+    "ttft": 5.22,
+    "tfaat": 54.8,
+    "task": 2.37,
+    "price": {
+      "i": "3.00",
+      "o": "15.00",
+      "cr": "0.30",
+      "cw": "3.00"
+    },
+    "cap": {
+      "go": 15,
+      "plus": 60,
+      "teams": 20
+    },
+    "val": {
+      "per": "0.10077",
+      "rm": 149,
+      "rh": 152,
+      "pts": 169,
+      "be": 99,
+      "mult": "1.5×"
+    },
+    "priv": "zdr",
+    "note": "⚠ AA has only a (Low) score; (Max) is not measured (v5.0.2). Measurement-artifact risk — do not over-read. The retired-scale 44 must not be compared. Vals v2.2 Kimi K3 50.95% (Dec 3 board).",
+    "verdict": "Low-only score — do not over-read"
+  },
+  {
+    "id": "hy3",
+    "name": "Hy3",
+    "prov": "Tencent",
+    "aa": null,
+    "aad": null,
+    "ex": null,
+    "sp": null,
+    "ttft": null,
+    "tfaat": null,
+    "task": null,
+    "price": {
+      "i": "0.14",
+      "o": "0.58",
+      "cr": "0.035",
+      "cw": null
+    },
+    "cap": {
+      "go": 60,
+      "plus": 240,
+      "teams": 65
+    },
+    "val": {
+      "per": "0.00836",
+      "rm": 7173,
+      "rh": 8772,
+      "pts": null,
+      "be": 1196,
+      "mult": "6.0×"
+    },
+    "priv": "zdr",
+    "note": "Not measured (v5.0.2). Earlier-pass score corrected downward — treat quality as unverified.",
+    "verdict": "Unmeasured volume lane"
+  },
+  {
+    "id": "hy4-preview",
+    "name": "Hy4 preview",
+    "prov": "Tencent",
+    "aa": null,
+    "aad": null,
+    "ex": null,
+    "sp": null,
+    "ttft": null,
+    "tfaat": null,
+    "task": null,
+    "price": {
+      "i": "0.834",
+      "o": "2.501",
+      "cr": "0.042",
+      "cw": null
+    },
+    "cap": {
+      "go": 30,
+      "plus": 120,
+      "teams": 35
+    },
+    "val": {
+      "per": "0.01369",
+      "rm": 2191,
+      "rh": 1950,
+      "pts": null,
+      "be": 730,
+      "mult": "1.5×"
+    },
+    "priv": "zdr",
+    "tags": [
+      "derived"
+    ],
+    "note": "⚠ Separate SKU from Hy4 GA — half the caps ($30/$120/$35). Not measured (v5.0.2); capacity derived from GA-parity pricing. Vals v2.2 53.21% (earlier pass).",
+    "verdict": "Half the GA allowance"
+  },
+  {
+    "id": "longcat-2.5",
+    "name": "LongCat-2.5",
+    "prov": "Meituan",
+    "aa": null,
+    "aad": null,
+    "ex": null,
+    "sp": null,
+    "ttft": null,
+    "tfaat": null,
+    "task": null,
+    "price": {
+      "i": "0.30",
+      "o": "1.20",
+      "cr": "0.006",
+      "cw": null
+    },
+    "cap": {
+      "go": 60,
+      "plus": 240,
+      "teams": 65
+    },
+    "val": {
+      "per": "0.00324",
+      "rm": 18547,
+      "rh": 13228,
+      "pts": null,
+      "be": 3091,
+      "mult": "6.0×"
+    },
+    "priv": "zdr",
+    "note": "Paid SKU (replaced the 2.5 Free lane). Not measured (v5.0.2). China-hosted 0-day — needs Regions = Global. Console est 11,400/5h.",
+    "verdict": "Cheap bulk — unmeasured"
+  },
+  {
+    "id": "muse-spark-1.2",
+    "name": "Muse Spark 1.2 Contributor",
+    "prov": "Meta",
+    "aa": null,
+    "aad": null,
+    "ex": null,
+    "sp": null,
+    "ttft": null,
+    "tfaat": null,
+    "task": null,
+    "price": {
+      "i": "0.10",
+      "o": "0.20",
+      "cr": "0.002",
+      "cw": null
+    },
+    "cap": {
+      "go": 60,
+      "plus": 120,
+      "teams": 65
+    },
+    "val": {
+      "per": "0.00092",
+      "rm": 65562,
+      "rh": 46440,
+      "pts": null,
+      "be": 10927,
+      "mult": "6.0×"
+    },
+    "priv": "train",
+    "tags": [
+      "legacy"
+    ],
+    "note": "Previous-generation Contributor SKU — same price, cap and training terms. Not measured (v5.0.2).",
+    "verdict": "Superseded — and trains"
+  },
+  {
+    "id": "qwen3.7-plus-gt256k",
+    "name": "Qwen3.7 Plus (>256K)",
+    "prov": "Alibaba",
+    "aa": null,
+    "aad": null,
+    "ex": null,
+    "sp": null,
+    "ttft": null,
+    "tfaat": null,
+    "task": null,
+    "price": {
+      "i": "1.20",
+      "o": "4.80",
+      "cr": "0.12",
+      "cw": "1.50"
+    },
+    "cap": {
+      "go": 60,
+      "plus": 180,
+      "teams": 65
+    },
+    "val": null,
+    "priv": "zdr",
+    "tags": [
+      "derived",
+      "legacy"
+    ],
+    "note": "Above-256K tier — input/output/cache prices triple vs the ≤256K row. ⁴",
+    "verdict": "Triple price above 256K"
+  },
+  {
+    "id": "qwen3.7-plus-lte256k",
+    "name": "Qwen3.7 Plus (≤256K)",
+    "prov": "Alibaba",
+    "aa": null,
+    "aad": null,
+    "ex": null,
+    "sp": null,
+    "ttft": null,
+    "tfaat": null,
+    "task": null,
+    "price": {
+      "i": "0.40",
+      "o": "1.60",
+      "cr": "0.04",
+      "cw": "0.50"
+    },
+    "cap": {
+      "go": 60,
+      "plus": 180,
+      "teams": 65
+    },
+    "val": {
+      "per": "0.01361",
+      "rm": 4409,
+      "rh": 4539,
+      "pts": null,
+      "be": 735,
+      "mult": "6.0×"
+    },
+    "priv": "zdr",
+    "tags": [
+      "legacy"
+    ],
+    "note": "Not measured (v5.0.2). Legacy tier — Qwen3.8 Flash is better on quality and price.",
+    "verdict": "Superseded by Qwen3.8 Flash"
+  },
+  {
+    "id": "hy4-flash-free",
+    "name": "Hy4 Flash Free",
+    "prov": "Tencent",
+    "aa": null,
+    "aad": null,
+    "ex": null,
+    "sp": null,
+    "ttft": null,
+    "tfaat": null,
+    "task": null,
+    "price": null,
+    "cap": {
+      "go": "∞",
+      "plus": "∞",
+      "teams": "∞"
+    },
+    "val": {
+      "per": "0",
+      "rm": "∞",
+      "rh": "∞",
+      "pts": "∞",
+      "be": "—",
+      "mult": "free"
+    },
+    "priv": "zdr",
+    "tags": [
+      "free"
+    ],
+    "note": "Zen free twin still available (zero-retention, no training) even though the Go `hy4-flash` SKU moved to paid on Nov 30. Free for a limited time; not on AA.",
+    "verdict": "Free — unmeasured"
+  },
+  {
+    "id": "iceman-contributor-free",
+    "name": "Iceman Contributor Free",
+    "prov": "Stealth",
+    "aa": null,
+    "aad": null,
+    "ex": null,
+    "sp": null,
+    "ttft": null,
+    "tfaat": null,
+    "task": null,
+    "price": null,
+    "cap": {
+      "go": "∞",
+      "plus": "∞",
+      "teams": "∞"
+    },
+    "val": {
+      "per": "0",
+      "rm": "∞",
+      "rh": "∞",
+      "pts": "∞",
+      "be": "—",
+      "mult": "free"
+    },
+    "priv": "train",
+    "tags": [
+      "free"
+    ],
+    "note": "⚠ TRAINS on prompts and completions “to improve the model”. Never for client, PHI or proprietary work — same rule as Muse Contributor. Not on AA at all.",
+    "verdict": "Trains on data — danger"
+  },
+  {
+    "id": "subq-savant-1.4-free",
+    "name": "SubQ Savant 1.4 Free",
+    "prov": "Subquadratic",
+    "aa": null,
+    "aad": null,
+    "ex": null,
+    "sp": null,
+    "ttft": null,
+    "tfaat": null,
+    "task": null,
+    "price": null,
+    "cap": {
+      "go": "∞",
+      "plus": "∞",
+      "teams": "∞"
+    },
+    "val": {
+      "per": "0",
+      "rm": "∞",
+      "rh": "∞",
+      "pts": "∞",
+      "be": "—",
+      "mult": "free"
+    },
+    "priv": "r30",
+    "note": "New Dec 6 (beta) — Subquadratic Savant 1.4, 4M-token context (up to 4M in one request), text/image/PDF, free for a limited time with its own daily request limit. No training, but requests are retained and may be reviewed to detect misuse — not ZDR. Already 1.4T tokens/week (#10). Not on AA.",
+    "verdict": "Free 4M-ctx lane — not ZDR"
+  }
 ];
-
 const FRONTIER = [
-  {name:'Claude Fable 5.2 (max)',aa:65,task:26.54,speed:111.8,exact:64.56,note:'Board leader. Vals v2.2 70.06% #1 (Nov 21 board). $26.54/AA task. Nov 9 release — newer than most of the Go roster.'},
+  {name:'Claude Fable 5.2 (max)',aa:65,task:26.54,speed:111.8,exact:64.56,note:'Board leader. Vals v2.2 70.06% #1 (Dec 3 board). $26.54/AA task. Nov 9 release — newer than most of the Go roster.'},
   {name:'Gemini 4 Neon (xhigh)',aa:62,task:null,speed:null,exact:null,note:'New frontier entry, tied #2. Effort spread xhigh 62 / High 60 / Med 55 / Low 44. Vals v2.2 69.23% #3. No published API price or speed — omitted from both charts.'},
-  {name:'GPT-6.2 Astra (max)',aa:62,task:null,speed:null,exact:null,note:'Tied #2 / OpenAI frontier ref. Vals v2.2 66.27% #8 (Nov 21 board). No published API price or speed — omitted from both charts.'},
+  {name:'GPT-6.2 Astra (max)',aa:62,task:null,speed:null,exact:null,note:'Tied #2 / OpenAI frontier ref. Vals v2.2 66.27% #8 (Dec 3 board). No published API price or speed — omitted from both charts.'},
   {name:'Gemini 4 Carbon (high)',aa:60,task:5.48,speed:65.8,exact:60.03,note:'Not on Go.'},
   {name:'Claude Opus 5.5 (max)',aa:59,task:10.04,speed:117.3,exact:59.11,note:'Not on Go. The “must-not-fail” option. Vals v2.2 68.70% #5.'},
   {name:'GPT-6 Astra (max)',aa:57,task:6.24,speed:42.4,exact:56.85,note:'Not on Go. Superseded as the OpenAI frontier ref by GPT-6.2 Astra (62).'},
-  {name:'Claude Sonnet 5.5 (max)',aa:55,task:10.02,speed:146.7,exact:54.54,note:'Not on Go. Vals v2.2 69.45% #2 (Nov 21 board).'},
+  {name:'Claude Sonnet 5.5 (max)',aa:55,task:10.02,speed:146.7,exact:54.54,note:'Not on Go. Vals v2.2 69.45% #2 (Dec 3 board).'},
   {name:'GPT-6.1 Sol (max)',aa:55,task:1.27,speed:null,exact:null,note:'Speed not available — omitted from the speed chart.'},
   {name:'Gemini 4 Hydrogen (xhigh)',aa:54,task:3.16,speed:null,exact:null,note:'Speed not available — omitted from the speed chart. Vals v2.2 67.07% #7.'},
   {name:'GPT-6.1 Terra (max)',aa:51,task:0.96,speed:null,exact:null,note:'Speed not available — omitted from the speed chart.'},
@@ -1854,49 +3052,241 @@ const FRONTIER = [
 ];
 
 const USAGE_DAILY = [
-  ['10-24',0,0],['10-25',373,3.81],['10-26',11,0.03],['10-27',0,0],['10-28',1015,2.21],
-  ['10-29',301,0.31],['10-30',576,0.40],['10-31',0,0],['11-01',195,0.16],['11-02',615,0.64],
-  ['11-03',1494,1.75],['11-04',0,0],['11-05',592,1.66],['11-06',558,1.28],['11-07',0,0],
-  ['11-08',0,0],['11-09',6819,10.33],['11-10',650,1.41],['11-11',4413,8.48],['11-12',512,1.11],
-  ['11-13',0,0],['11-14',0,0],['11-15',755,1.13],['11-16',853,1.81],['11-17',9320,18.70],
-  ['11-18',2700,10.73,'partial']
+  ['11-24',0,0],['11-25',565,1.42],['11-26',482,1.97],['11-27',1380,2.72],['11-28',119,0.31],
+  ['11-29',0,0],['11-30',0,0],['12-01',1255,3.68],['12-02',273,0.56],['12-03',451,1.00],
+  ['12-04',495,1.03],['12-05',0,0],['12-06',21,0.03,'partial']
 ];
 
 const DELTAS = [ /* v4.3.2 (retired) → v5.0.1, CANON §2 */
   ['Kimi K3.1 Pro',55.1,46],['Gemini 4 Argon',53,50],['Muse Spark 1.3',48,37],['MiMo-V2.6-Pro',46,30],
   ['Grok 4.7',46,35],['GLM-5.3',45,32],['Qwen3.8 Max (0902)',45,34],['DeepSeek V4.1 Flash (1017 ckpt)',45,33],
-  ['Kimi K3',44,17],['Step 5 Preview',44,29],['MiniMax M3.1 Flash',43,29],['Claude Haiku 5.5',43,36]
+  ['Kimi K3',44,17],['Step 5 (re-released)',40,40],['MiniMax M3.1 Flash',43,29],['Claude Haiku 5.5',43,36]
 ];
 
 const BENCH = [
-  {id:'gemini-4-argon',vals:'67.37% #6',ev:'AA 51 · Vals 67.37% #6 — #1 on Go · lowest AA-Omniscience hallucination (earlier pass)',evFull:'AA 51 (v5.0.2) + Vals #1 among Go models; lowest hallucination rate on AA-Omniscience (earlier pass)',cav:'DeepSWE 77.9 SOTA is a vendor claim (Oct 13)',cavFull:'DeepSWE 77.9 SOTA claim (Oct 13, vendor)',conf:'indep'},
-  {id:'kimi-k3.1-pro',vals:'60.88% #15',ev:'AA 47 · 1M ctx · one max-effort variant · TTFT 3.92s / TFAAT 151s',evFull:'AA 47; 1M ctx; single max-effort variant; 3.92s TTFT / 151s TFAAT',cav:'Not independently replicated; no Design Arena/OSWorld entry',cavFull:'Agentic claims not independently replicated; no Design Arena/OSWorld entry',conf:'partial'},
-  {id:'qwen4-max',vals:'61.66% #14',ev:'AA 43 — first fresh model scored · 984k ctx · Vals 61.66% #14 (Nov 21 board)',evFull:'AA 43; 984k ctx; Vals 61.66% #14 (Nov 21 board)',cav:'Rel Nov 16; little independent evidence yet',cavFull:'Rel Nov 16; little independent evidence yet',conf:'partial'},
-  {id:'muse-spark-1.3',vals:'—',ev:'Design Arena website #1 (earlier pass) · AA 37 (max)',evFull:'Design Arena website #1 (earlier pass); AA 37 (max)',cav:'Trains · AA prices Meta\u2019s endpoint, not the Go SKU',cavFull:'⚠ Trains on data. AA prices Meta\u2019s endpoint, not the Go SKU',conf:'partial'},
-  {id:'haiku-5.5-lte100k',vals:'57.04% #22',ev:'AA 37 max (was 36/35/30/25/19) · 257 tok/s — fastest smart small model · Vals 57.04% #22, up (Nov 21 board)',evFull:'AA 37 at max effort (v5.0.2; spread was 36/35/30/25/19); 257 tok/s — fastest smart small model; Vals 57.04% #22, up (Nov 21 board)',cav:'Default effort is not max; 30-day retention',cavFull:'Default effort is not max; 30-day retention',conf:'indep'},
-  {id:'grok-4.7-lte200k',vals:'56.53%',ev:'AA 35 xhigh (35.21/31.13) · CursorBench 4.0 46.3 (earlier pass) · Vals 56.53% (Nov 21 board)',evFull:'AA 35 at xhigh (high 35.21 / low 31.13); CursorBench 4.0 46.3 (earlier pass); Vals 56.53% (Nov 21 board)',cav:'Very slow TTFT at xhigh; verbose outputs',cavFull:'Very slow TTFT at xhigh; verbose outputs',conf:'indep'},
-  {id:'qwen3.8-max',vals:'57.47% #21',ev:'OSWorld-Verified 86.1 #1 (earlier pass) · SWE-bench Pro 67.7 · Vals 57.47% #21 (Nov 21 board)',evFull:'OSWorld-Verified 86.1 #1 worldwide (earlier pass); SWE-bench Pro 67.7; Vals 57.47% #21 (Nov 21 board)',cav:'Go serves the unscored 0803 snapshot; the 34 is 0902',cavFull:'⚠ Go serves the 0803 snapshot = unscored; the 34 is 0902',conf:'partial'},
-  {id:'deepseek-v4.1-flash',vals:'59.66% #16',ev:'AA 32 (1017 ckpt) · 177 tok/s · TTFT 1.26s · $0.60/AA task · Vals 59.66% #16',evFull:'AA 32 (1017 ckpt); 177 tok/s, TTFT 1.26s, $0.60/AA task; Vals 59.66% #16',cav:'Catalog SKU is “DeepSeek V4.1 Flash 1017” — the served product',cavFull:'The catalog SKU is “DeepSeek V4.1 Flash 1017” — the 1017 checkpoint is the served product (AA 32 = what you get); earlier checkpoint ambiguity resolved',conf:'partial'},
-  {id:'glm-5.3',vals:'58.40% #18',ev:'AA 32 (max) · TB4.0 best-on-Go (earlier pass) · Vals 58.40% #18 (Nov 21 board)',evFull:'AA 32 (max); standardized TB4.0 best-on-Go in the earlier pass; Vals 58.40% #18 (Nov 21 board)',cav:'(Low) effort = 23; text-only',cavFull:'(Low) effort = 23; text-only',conf:'indep'},
-  {id:'step-5-preview',vals:'53.06%',ev:'AA 29 · 133 tok/s · open weights (BF16 + FP8) · Vals 53.06% (Nov 21 board)',evFull:'AA 29; 133 tok/s; open weights (BF16 + FP8); Vals 53.06% (Nov 21 board)',cav:'Preview SKU; agentic evidence thin',cavFull:'Preview SKU; agentic evidence thin',conf:'partial'},
-  {id:'minimax-m3.1-flash',vals:'51.75%',ev:'AA 29 · 141 tok/s · TTFT 1.25s · $0.49/AA task — cheap-agent anchor · Vals 51.75%',evFull:'AA 29; 141 tok/s, 1.25s TTFT, $0.49/AA task — the cheap-agent anchor; Vals 51.75%',cav:'Long-horizon data still thin',cavFull:'Long-horizon data still thin',conf:'indep'},
-  {id:'glm-5.3-flash',vals:'49.48%',ev:'AA 28 · bulk/frontend lane · Vals 49.48% (new)',evFull:'AA 28; cheap bulk/frontend paid lane; Vals 49.48% (new, Nov 21 board)',cav:'Vendor/harness gaps large (earlier pass)',cavFull:'Vendor/ harness gaps large in the earlier pass',conf:'partial'},
-  {id:'gpt-6-luna-lte272k',vals:'50.33%',ev:'AA 28 (max) · $0.15/AA task — cheapest frontier-lab task cost · Vals 50.33% (new)',evFull:'AA 28 (max); $0.15/AA task — cheapest frontier-lab task cost (MiMo-V2.6-Flash is $0.13 overall); Vals 50.33% (new)',cav:'Very slow reasoning TTFT (68.3s); 30-day retention',cavFull:'Very slow reasoning TTFT (68.3s); 30-day retention',conf:'partial'},
-  {id:'mimo-v2.6-pro',vals:'55.32%',ev:'AA 30 · $0.26/AA task · native text+image+video+speech · Vals 55.32% (Nov 21 board)',evFull:'AA 30; $0.26/AA task; native text+image+video+speech; Vals 55.32% (Nov 21 board)',cav:'All supporting tables vendor-supplied (earlier pass)',cavFull:'All supporting tables vendor-supplied (earlier pass)',conf:'partial'},
-  {id:'mimo-v2.6-flash',vals:'52.09%',ev:'AA 27 · cheapest AA task cost · Vals 52.09% (new)',evFull:'AA 27; cheapest AA task cost on the board; Vals 52.09% (new, Nov 21 board)',cav:'Small-model evidence thin',cavFull:'Small-model evidence thin',conf:'partial'},
-  {id:'deepseek-v4-pro',vals:'50.81%',ev:'AA 23 (max) · Vals 50.81% · retired upstream',evFull:'AA 23 (max); Vals 50.81% (Nov 21 board); retired from DeepSeek\u2019s own API but still listed on Go',cav:'Verify what is served; off-peak basis in Value',cavFull:'Verify what is served; off-peak unblended basis in the money table',conf:'partial'},
-  {id:'kimi-k3',vals:'50.95%',ev:'AA 17 low-only · Vals 50.95% — do not over-read',evFull:'AA 17 (low-effort-only); Vals 50.95% (Nov 21 board) — measurement-artifact risk, do not over-read',cav:'AA has only a (Low) score',cavFull:'AA has only a (Low) score; max effort not measured',conf:'partial'},
-  {id:'beam-free',vals:'41.60%',ev:'AA 18 · 281 tok/s — fastest on the board · Apache-2.0 · Vals 41.60% (Nov 21 board)',evFull:'AA 18; 281 tok/s — fastest on the board; Apache-2.0 open weights; Vals 41.60% (Nov 21 board)',cav:'Text-only; SWE-bench claims vendor-only',cavFull:'Text-only; SWE-bench claims vendor-only',conf:'partial'},
-  {id:'hy4-ga',vals:'57.87% #20',ev:'AA 35 · Vals 57.87% #20 · 6× multiplier',evFull:'AA 35; Vals 57.87% #20 (Nov 21 board); $60/$240/$65 caps',cav:'AA has no separate Hy4-preview entry',cavFull:'AA has no separate Hy4-preview entry; preview SKU is Go-only',conf:'partial'},
-  {id:'hy4-preview',vals:'53.21%',ev:'Vals 53.21% · Toolathlon-Verified 74.1 (earlier pass)',evFull:'Vals 53.21%; Toolathlon-Verified 74.1 (earlier pass)',cav:'Not measured on v5.0.2 · half the GA caps',cavFull:'⚠ Not measured on v5.0.2; half the GA caps',conf:'partial'}
+  {
+    "id": "gemini-4-argon",
+    "vals": "67.37% #6",
+    "ev": "AA 51 · Vals 67.37% (#6 of 45) — #1 on Go · 45 min/test",
+    "evFull": "AA 51 (v5.0.2) + Vals 67.37% (#6 of 45, Dec 3 board); #1 among Go models; 45 min/test",
+    "cav": "DeepSWE 77.9 SOTA is a vendor claim (Oct 13)",
+    "cavFull": "DeepSWE 77.9 SOTA claim (Oct 13, vendor)",
+    "conf": "indep"
+  },
+  {
+    "id": "kimi-k3.1-pro",
+    "vals": "60.88%",
+    "ev": "AA 47 · 1M ctx · Vals 60.88% (Dec 3 board) · top open-weight model",
+    "evFull": "AA 47; 1M ctx; max effort; Vals 60.88% (Dec 3 board) — top open-weight model",
+    "cav": "Not independently replicated; no Design Arena/OSWorld entry",
+    "cavFull": "Agentic claims not independently replicated; no Design Arena/OSWorld entry",
+    "conf": "partial"
+  },
+  {
+    "id": "minimax-m4",
+    "vals": "61.65%",
+    "ev": "AA 47 — ties K3.1 Pro · $1.74/AA task · 150 tok/s · 1M ctx · Vals 61.65%",
+    "evFull": "AA 47 on v5.0.2; $1.74/AA task; 150 tok/s, 63.3s TFAAT; 1M ctx, text+image; Vals 61.65% (Dec 3 board)",
+    "cav": "Proprietary; Vals just below Qwen4 Max",
+    "cavFull": "Proprietary model; Vals 61.65% is a hair below Qwen4 Max (61.66%)",
+    "conf": "indep"
+  },
+  {
+    "id": "qwen4-max",
+    "vals": "61.66%",
+    "ev": "AA 43 · 984k ctx · Vals 61.66% (Dec 3 board) — top Go score after Argon",
+    "evFull": "AA 43; 984k ctx; Vals 61.66% (Dec 3 board) — top Go score after Argon",
+    "cav": "Rel Nov 16; little independent evidence yet",
+    "cavFull": "Rel Nov 16; little independent evidence yet",
+    "conf": "partial"
+  },
+  {
+    "id": "glm-5.4",
+    "vals": "—",
+    "ev": "AA 42 · 1M ctx · text/image/video · $5.08/AA task — not yet on Vals",
+    "evFull": "AA 42 on v5.0.2; 1M ctx; text/image/video input; 101 tok/s, 30.2s TFAAT; $5.08/AA task; not yet evaluated on Vals",
+    "cav": "No independent agentic run yet",
+    "cavFull": "No independent agentic run yet; $0.26 cache read makes it capacity-poor",
+    "conf": "partial"
+  },
+  {
+    "id": "step-5-preview",
+    "vals": "53.06%",
+    "ev": "AA 40 — re-released Nov 30 · 117 tok/s · 1M ctx + vision · Vals 53.06%",
+    "evFull": "AA 40 on v5.0.2 (re-released Nov 30; +11 vs the preview); 117 tok/s, 27.9s TFAAT, $1.48/AA task; 1M ctx + vision; Vals 53.06%",
+    "cav": "API now marks the SKU proprietary — the old open-weights claim needs re-verification",
+    "cavFull": "API now marks the SKU proprietary; the Oct open-weights claim needs re-verification before relying on it",
+    "conf": "partial"
+  },
+  {
+    "id": "haiku-5.5-lte100k",
+    "vals": "57.04% #22",
+    "ev": "AA 37 max (was 36/35/30/25/19) · 257 tok/s — fastest smart small model · Vals 57.04% #22, up (Dec 3 board)",
+    "evFull": "AA 37 at max effort (v5.0.2; spread was 36/35/30/25/19); 257 tok/s — fastest smart small model; Vals 57.04% #22, up (Dec 3 board)",
+    "cav": "Default effort is not max; 30-day retention",
+    "cavFull": "Default effort is not max; 30-day retention",
+    "conf": "indep"
+  },
+  {
+    "id": "muse-spark-1.3",
+    "vals": "—",
+    "ev": "Design Arena website #1 (earlier pass) · AA 37 (max)",
+    "evFull": "Design Arena website #1 (earlier pass); AA 37 (max)",
+    "cav": "Trains · AA prices Meta’s endpoint, not the Go SKU",
+    "cavFull": "⚠ Trains on data. AA prices Meta’s endpoint, not the Go SKU",
+    "conf": "partial"
+  },
+  {
+    "id": "grok-4.7-lte200k",
+    "vals": "56.53%",
+    "ev": "AA 35 xhigh (35.21/31.13) · CursorBench 4.0 46.3 (earlier pass) · Vals 56.53% (Dec 3 board)",
+    "evFull": "AA 35 at xhigh (high 35.21 / low 31.13); CursorBench 4.0 46.3 (earlier pass); Vals 56.53% (Dec 3 board)",
+    "cav": "Very slow TTFT at xhigh; verbose outputs",
+    "cavFull": "Very slow TTFT at xhigh; verbose outputs",
+    "conf": "indep"
+  },
+  {
+    "id": "hy4-ga",
+    "vals": "57.87% #20",
+    "ev": "AA 35 · Vals 57.87% #20 · 6× multiplier",
+    "evFull": "AA 35; Vals 57.87% #20 (Dec 3 board); $60/$240/$65 caps",
+    "cav": "AA has no separate Hy4-preview entry",
+    "cavFull": "AA has no separate Hy4-preview entry; preview SKU is Go-only",
+    "conf": "partial"
+  },
+  {
+    "id": "qwen3.8-max",
+    "vals": "57.47% #21",
+    "ev": "OSWorld-Verified 86.1 #1 (earlier pass) · SWE-bench Pro 67.7 · Vals 57.47% #21 (Dec 3 board)",
+    "evFull": "OSWorld-Verified 86.1 #1 worldwide (earlier pass); SWE-bench Pro 67.7; Vals 57.47% #21 (Dec 3 board)",
+    "cav": "Go serves the unscored 0803 snapshot; the 34 is 0902",
+    "cavFull": "⚠ Go serves the 0803 snapshot = unscored; the 34 is 0902",
+    "conf": "partial"
+  },
+  {
+    "id": "deepseek-v4.1-flash",
+    "vals": "59.66%",
+    "ev": "AA 32 (1017 ckpt) · 177 tok/s · TTFT 1.26s · $0.60/AA task · Vals 59.66%",
+    "evFull": "AA 32 (1017 ckpt); 177 tok/s, TTFT 1.26s, $0.60/AA task; Vals 59.66% (Dec 3 board)",
+    "cav": "Catalog SKU is “DeepSeek V4.1 Flash 1017” — the served product",
+    "cavFull": "The catalog SKU is “DeepSeek V4.1 Flash 1017” — the 1017 checkpoint is the served product (AA 32 = what you get); earlier checkpoint ambiguity resolved",
+    "conf": "partial"
+  },
+  {
+    "id": "glm-5.3",
+    "vals": "58.40%",
+    "ev": "AA 32 (max) · Vals 58.40% · bulk 20× lane",
+    "evFull": "AA 32 (max); Vals 58.40% (Dec 3 board); $200 cap = 20× bulk lane",
+    "cav": "(Low) effort = 23; text-only",
+    "cavFull": "(Low) effort = 23; text-only",
+    "conf": "indep"
+  },
+  {
+    "id": "mimo-v2.6-pro",
+    "vals": "55.32%",
+    "ev": "AA 30 · $0.26/AA task · native text+image+video+speech · Vals 55.32% (Dec 3 board)",
+    "evFull": "AA 30; $0.26/AA task; native text+image+video+speech; Vals 55.32% (Dec 3 board)",
+    "cav": "All supporting tables vendor-supplied (earlier pass)",
+    "cavFull": "All supporting tables vendor-supplied (earlier pass)",
+    "conf": "partial"
+  },
+  {
+    "id": "minimax-m3.1-flash",
+    "vals": "51.75%",
+    "ev": "AA 29 · 141 tok/s · TTFT 1.25s · $0.49/AA task — cheap-agent anchor · Vals 51.75%",
+    "evFull": "AA 29; 141 tok/s, 1.25s TTFT, $0.49/AA task — the cheap-agent anchor; Vals 51.75%",
+    "cav": "Long-horizon data still thin",
+    "cavFull": "Long-horizon data still thin",
+    "conf": "indep"
+  },
+  {
+    "id": "glm-5.3-flash",
+    "vals": "49.48%",
+    "ev": "AA 28 · bulk/frontend lane · Vals 49.48% (new)",
+    "evFull": "AA 28; cheap bulk/frontend paid lane; Vals 49.48% (new, Dec 3 board)",
+    "cav": "Vendor/harness gaps large (earlier pass)",
+    "cavFull": "Vendor/ harness gaps large in the earlier pass",
+    "conf": "partial"
+  },
+  {
+    "id": "gpt-6-luna-lte272k",
+    "vals": "50.33%",
+    "ev": "AA 28 (max) · $0.15/AA task — cheapest frontier-lab task cost · Vals 50.33% (new)",
+    "evFull": "AA 28 (max); $0.15/AA task — cheapest frontier-lab task cost (MiMo-V2.6-Flash is $0.13 overall); Vals 50.33% (new)",
+    "cav": "Very slow reasoning TTFT (68.3s); 30-day retention",
+    "cavFull": "Very slow reasoning TTFT (68.3s); 30-day retention",
+    "conf": "partial"
+  },
+  {
+    "id": "mimo-v2.6-flash",
+    "vals": "52.09%",
+    "ev": "AA 27 · cheapest AA task cost · Vals 52.09% (new)",
+    "evFull": "AA 27; cheapest AA task cost on the board; Vals 52.09% (new, Dec 3 board)",
+    "cav": "Small-model evidence thin",
+    "cavFull": "Small-model evidence thin",
+    "conf": "partial"
+  },
+  {
+    "id": "hy4-flash",
+    "vals": "—",
+    "ev": "AA 24 · $0.0562/AA task — cheapest AA task on Go · 26.0s TFAAT",
+    "evFull": "AA 24; 26.0s TFAAT; $0.0562/AA task — the cheapest AA task on Go; moved from free to paid Nov 30 ($100 cap)",
+    "cav": "Speed not published on AA; usage fell 74% after the paid move",
+    "cavFull": "AA has no output-speed figure for this SKU; telemetry fell 74% after the paid move",
+    "conf": "partial"
+  },
+  {
+    "id": "deepseek-v4-pro",
+    "vals": "50.81%",
+    "ev": "AA 23 (max) · Vals 50.81% · retired upstream",
+    "evFull": "AA 23 (max); Vals 50.81% (Dec 3 board); retired from DeepSeek’s own API but still listed on Go",
+    "cav": "Verify what is served; off-peak basis in Value",
+    "cavFull": "Verify what is served; off-peak unblended basis in the money table",
+    "conf": "partial"
+  },
+  {
+    "id": "beam-contributor",
+    "vals": "41.60%",
+    "ev": "AA 18 · 281 tok/s · Apache-2.0 · Vals 41.60% — now trains on data",
+    "evFull": "AA 18; 281 tok/s — fastest on the board; Apache-2.0 weights; Vals 41.60%; free in exchange for training on prompts/completions (30-day retention)",
+    "cav": "Text-only; SWE-bench claims vendor-only",
+    "cavFull": "Text-only; SWE-bench claims vendor-only",
+    "conf": "partial"
+  },
+  {
+    "id": "kimi-k3",
+    "vals": "50.95%",
+    "ev": "AA 17 low-only · Vals 50.95% — do not over-read",
+    "evFull": "AA 17 (low-effort-only); Vals 50.95% (Dec 3 board) — measurement-artifact risk, do not over-read",
+    "cav": "AA has only a (Low) score",
+    "cavFull": "AA has only a (Low) score; max effort not measured",
+    "conf": "partial"
+  },
+  {
+    "id": "hy4-preview",
+    "vals": "53.21%",
+    "ev": "Vals 53.21% · Toolathlon-Verified 74.1 (earlier pass)",
+    "evFull": "Vals 53.21%; Toolathlon-Verified 74.1 (earlier pass)",
+    "cav": "Not measured on v5.0.2 · half the GA caps",
+    "cavFull": "⚠ Not measured on v5.0.2; half the GA caps",
+    "conf": "partial"
+  },
+  {
+    "id": "subq-savant-1.4-free",
+    "vals": "—",
+    "ev": "4M-token context · free (limited time) · no training, but retained/reviewed",
+    "evFull": "SubQ Savant 1.4 Free: 4M-token context (up to 4M in one request), text/image/PDF; free with its own daily request limit; no training, but requests are retained and may be reviewed to detect misuse",
+    "cav": "Not on AA; beta; not ZDR",
+    "cavFull": "Not on AA; beta; not ZDR (retained/reviewed)",
+    "conf": "partial"
+  }
 ];
-
 const DIRECT_NOTES = {
-  'kimi-k3.1-pro':{direct:'~same as Go',best:'Kimi Code Plus $19 (opaque quota)',verdict:'Go is the cheapest verified route; Kimi Plus may win at volume.'},
+  'kimi-k3.1-pro':{direct:'~same as Go',best:'Kimi Code Plus $19 (opaque quota)',verdict:'$60 cap now agrees on console + API → ~739 req/mo; Go is the cheapest verified route; Kimi Plus may win at volume.'},
   'kimi-k3':{direct:'~same as Go',best:'Kimi Code Plus/Pro',verdict:'Superseded by K3.1 Pro on Go.'},
-  'gemini-4-argon':{direct:'50%-off ($2/$10) through Nov 30; $4/$20 after (Dec 1 snap-back halves coverage)',best:'Gemini API (India listed)',verdict:'Best hard-task capacity on Go; direct is the no-cap fallback.'},
+  'gemini-4-argon':{direct:'List $4/$20/$0.20; the 50%-off promo ended Nov 30 and the cap reset to $15',best:'Gemini API (India listed)',verdict:'Quality ceiling but only ~209 req/mo on Go; direct is the no-cap fallback.'},
   'step-5-preview':{direct:'~same as Go',best:'StepFun Pro $29 (~45k if credits hold)',verdict:'Go is safe; StepFun is the value outlier to verify.'},
-  'glm-5.3':{direct:'~same as Go',best:'Z.ai Lite $18 (~1,319 peak)',verdict:'Go wins for GLM now — the $200 cap covers ~3,227 req/mo vs Lite\u2019s 1,319 peak / 2,639 off-peak.'},
+  'glm-5.3':{direct:'~same as Go',best:'Z.ai Lite $18 (~1,319 peak)',verdict:'Go wins for GLM now — the $200 cap covers ~3,155 req/mo vs Lite\u2019s 1,319 peak / 2,639 off-peak.'},
   'qwen3.8-max':{direct:'~same as Go',best:'Alibaba blocked; OpenRouter',verdict:'Go is the practical India route.'},
   'grok-4.7-lte200k':{direct:'~same as Go',best:'xAI direct (global, card)',verdict:'Go wins up to the break-even; direct above that or for features.'},
   'deepseek-v4.1-flash':{direct:'same off-peak prices; peak ×2',best:'DeepSeek direct (card)',verdict:'Go is the best DeepSeek deal anywhere.'},
@@ -1911,7 +3301,10 @@ const DIRECT_NOTES = {
   'qwen3.8-flash':{direct:'~same as Go',best:'Alibaba blocked; OpenRouter',verdict:'Go is the India route.'},
   'hy4-ga':{direct:'~same as Go',best:'Tencent direct (China-centric)',verdict:'Go is the practical route.'},
   'minimax-m3-lte512k':{direct:'~same as Go (≤512K tier)',best:'MiniMax direct',verdict:'Go; but M3.1 Flash is better value.'},
-  'kimi-k2.7-code':{direct:'~same as Go',best:'Kimi direct',verdict:'Go; legacy model.'},
+  'minimax-m4':{direct:'~same as Go',best:'MiniMax M Plan $22 (opaque)',verdict:'Best premium value on Go — AA 47 at ~951 req/mo; direct break-even 634.'},
+  'glm-5.4':{direct:'~same as Go',best:'Z.ai GLM Coding Plan',verdict:'Qwen4 Max dominates it on both AA and capacity; Go only if you need the GLM lineage.'},
+  'hy4-flash':{direct:'~same as Go',best:'Tencent direct (China-centric)',verdict:'Cheapest paid AA task on Go ($0.0562), 10× cap; Zen free twin for $0.'},
+  'subq-savant-1.4-free':{direct:'free',best:'SubQ direct',verdict:'Free 4M-ctx lane; not ZDR (retained/reviewed).'},
   'muse-spark-1.3':{direct:'Contributor same · Standard ~$0.0363 (heavy mix) ≈ 28× the Contributor price per heavy request',best:'Meta Standard (no training)',verdict:'Go is the practical route — but it trains on data.'}
 };
 
@@ -1963,16 +3356,16 @@ function noteCell(m){
   const body=esc(m.note).replace(/([¹²³⁴⁵])/g,'<sup>$1</sup>');
   return '<span class="clamp2" title="'+esc(m.note).replace(/"/g,'&quot;')+'">'+flags+body+'</span>';
 }
-/* Full-precision $/req on the measured profile (3,250 in / 800 out / 207,357 cache-read
+/* Full-precision $/req on the measured profile (3,272 in / 816 out / 212,380 cache-read
    + cache-write where billed: Kimi K3.1 Pro frozen 12,004/req, GPT-6 Luna frozen
    3,248/req, else 5,000/req). DeepSeek V4.1 Flash uses the pinned measured $/req. */
 function perExact(m){
-  if(m.id==='deepseek-v4.1-flash') return 0.002144; /* pinned 33.2%-peak blend, Nov 27 — do not recompute */
+  if(m.id==='deepseek-v4.1-flash') return 0.002204; /* pinned 35.2%-peak blend, Dec 6 — do not recompute */
   if(!m.price) return null;
   let cwAmt=5000;
   if(m.id==='kimi-k3.1-pro') cwAmt=12004;
   else if(m.id==='gpt-6-luna-lte272k') cwAmt=3248;
-  let c=3250*parseFloat(m.price.i)+800*parseFloat(m.price.o)+207357*parseFloat(m.price.cr);
+  let c=3272*parseFloat(m.price.i)+816*parseFloat(m.price.o)+212380*parseFloat(m.price.cr);
   if(m.price.cw!=null) c+=cwAmt*parseFloat(m.price.cw);
   return c/1e6;
 }
@@ -2058,10 +3451,11 @@ function renderLadder(){
   const base=MODELS.find(x=>x.id==='deepseek-v4.1-flash');
   const bv=valOf(base);
   const TIER={ /* presentation only — values render from MODELS */
-    'deepseek-v4.1-flash':'T1','muse-spark-1.3':'T1','minimax-m3.1-flash':'T1',
-    'haiku-5.5-gt100k':'T1','haiku-5.5-lte100k':'T1','mimo-v2.6-flash':'T1','step-5-preview':'T1',
-    'mimo-v2.6-pro':'T2','gemini-4-argon':'T2',
-    'grok-4.7-lte200k':'T3','qwen3.8-max':'T3','kimi-k3.1-pro':'T3'
+    'deepseek-v4.1-flash':'T1','muse-spark-1.3':'T1','minimax-m3.1-flash':'T1','minimax-m4':'T1',
+    'hy4-flash':'T1','step-5-preview':'T1','qwen3.8-flash':'T1','glm-5.3-flash':'T1',
+    'haiku-5.5-gt100k':'T1','haiku-5.5-lte100k':'T1','mimo-v2.6-flash':'T1',
+    'mimo-v2.6-pro':'T2','gemini-4-argon':'T2','glm-5.4':'T2','qwen4-max':'T2','kimi-k3.1-pro':'T2',
+    'grok-4.7-lte200k':'T3','qwen3.8-max':'T3','kimi-k3':'T3'
   };
   const when={
     'deepseek-v4.1-flash':'The baseline — always on for non-critical work (free twin covers bulk).',
@@ -2071,17 +3465,24 @@ function renderLadder(){
     'haiku-5.5-lte100k':'Subagents and quick edits — ≤100K prompts only.',
     'mimo-v2.6-pro':'First-try success matters; still cheap per request.',
     'mimo-v2.6-flash':'Volume lanes that must not hit a cap.',
-    'step-5-preview':'Open-weights / self-host optionality.',
+    'step-5-preview':'Re-released AA 40 — 1M ctx + vision at 562 req/mo.',
+    'minimax-m4':'Best premium value — AA 47 at ~951 req/mo.',
+    'hy4-flash':'Cheapest paid AA task on Go — 91k req/mo.',
+    'qwen3.8-flash':'Bulk vision lane.',
+    'glm-5.3-flash':'Bulk / frontend at 6×.',
+    'glm-5.4':'GLM flagship — capacity-poor vs Qwen4 Max.',
+    'qwen4-max':'Top Go score after Argon; ~443 req/mo.',
     'grok-4.7-lte200k':'Edge-case debugging consults.',
     'qwen3.8-max':'Visual QA and screenshot verification.',
-    'kimi-k3.1-pro':'The hardest architecture and marathon work (1M ctx).',
-    'gemini-4-argon':'Hard, non-convergent tasks (55-day retained — not for client/PHI without a contract check); best top-end value.'
+    'kimi-k3.1-pro':'The hardest architecture and marathon work (1M ctx, ~739 req/mo).',
+    'gemini-4-argon':'Hard, non-convergent tasks (55-day retained — not for client/PHI without a contract check); quality ceiling but only ~209 req/mo.'
   };
   const rows=[
-    '<tr><td class="name"><span class="chip chip-free">T0</span></td><td class="name">Free floor — DeepSeek Free · Hy4 Flash Free (+ Beam, HungerG Free)</td><td class="note">Bulk and whenever a cap binds — the two zero-retention twins only.</td><td class="num">—</td><td class="num">$0</td><td class="num">∞</td></tr>'
+    '<tr><td class="name"><span class="chip chip-free">T0</span></td><td class="name">Free floor — DeepSeek Free · Hy4 Flash Free · SubQ (no training, retained)</td><td class="note">Bulk and whenever a cap binds — the two zero-retention twins first; Beam/Iceman train.</td><td class="num">—</td><td class="num">$0</td><td class="num">∞</td></tr>'
   ];
-  const order=['deepseek-v4.1-flash','muse-spark-1.3','minimax-m3.1-flash','haiku-5.5-gt100k','haiku-5.5-lte100k',
-    'mimo-v2.6-flash','step-5-preview','mimo-v2.6-pro','gemini-4-argon','grok-4.7-lte200k','qwen3.8-max','kimi-k3.1-pro'];
+  const order=['deepseek-v4.1-flash','minimax-m4','muse-spark-1.3','minimax-m3.1-flash','hy4-flash','step-5-preview',
+    'qwen3.8-flash','glm-5.3-flash','haiku-5.5-gt100k','haiku-5.5-lte100k','mimo-v2.6-flash','mimo-v2.6-pro',
+    'qwen4-max','gemini-4-argon','glm-5.4','grok-4.7-lte200k','qwen3.8-max','kimi-k3','kimi-k3.1-pro'];
   order.forEach(id=>{
     const m=MODELS.find(x=>x.id===id);
     const v=valOf(m);
@@ -2111,7 +3512,7 @@ function renderDocsMeasured(){
 
 function renderPlanMath(){
   /* A4/A6: the Go row renders from MODELS (heavy-mix verbose values) — no re-typed literals */
-  const ids=['gemini-4-argon','kimi-k3.1-pro','minimax-m3.1-flash','deepseek-v4.1-flash'];
+  const ids=['gemini-4-argon','kimi-k3.1-pro','minimax-m4','minimax-m3.1-flash','deepseek-v4.1-flash'];
   const parts=ids.map(id=>{
     const m=MODELS.find(x=>x.id===id);
     const rh=valOf(m).rh;
@@ -2956,5 +4357,19 @@ document.addEventListener('DOMContentLoaded',()=>{
   initNavShadow();
 });
 </script>
+
+<script>
+(function(){
+  var n=document.getElementById('refresh-notice');
+  if(!n) return;
+  try{ if(localStorage.getItem('goRefreshNotice')==='dismissed'){ n.remove(); return; } }catch(e){}
+  var b=n.querySelector('.notice-close');
+  if(b) b.addEventListener('click',function(){
+    try{ localStorage.setItem('goRefreshNotice','dismissed'); }catch(e){}
+    n.remove();
+  });
+})();
+</script>
+
 </body>
 </html>

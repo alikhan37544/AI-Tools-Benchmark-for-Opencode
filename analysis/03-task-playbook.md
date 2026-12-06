@@ -1,11 +1,13 @@
 # 03 — Task Playbook: Best Model for Each Kind of Work
 
-> **Snapshot: October 1, 2026; refreshed October 13, 16, 25, November 17, 18 and 27, 2026.** Picks are for the **Go** roster (**API-31 / docs-30 / console-32-stale** as of Nov 27 — the roster went 29 → 34 → 32: +Qwen4 Max, Hy4, Iceman Contributor Free, LongCat 2.5 Free, Hy4 flash Free since Oct 25; +Kimi K3.1 Pro, +MiniMax M3.1 Flash; −Space Bunny; MiMo-V2.5/-Pro dropped Nov 17). **Step 5 (Preview) is paid** ($15 cap). **Gemini 4 Argon is no longer a Contributor/training SKU** — Go documents it as **not used for training, 55-day retention** (retained up to 55 days for abuse monitoring — the worst retention on the roster; the old “trains on your data” warning is withdrawn, but do **not** treat Argon as zero-retention — for privacy-sensitive planning, escalate to **Kimi K3.1 Pro**, 0-day/not trained) (50%-off pricing ends Nov 30 — use-or-lose). Every AA score in this file is on the **v5.0.2** scale (Nov 27 re-baseline; v5.0.1 superseded Nov 24); **Qwen4 Max is scored — AA 43** — while the free SKUs (Hy4 Flash Free, HungerG Free, Iceman Contributor Free) remain unmeasured on v5.0.2. (LongCat 2.5 Free removed Nov 27 → paid.) Where the true best model is not on Go, that’s noted and the best Go alternative is given.
+> **Snapshot: October 1, 2026; refreshed through December 6, 2026.** Picks are for the **Go** roster (**API-32 / docs-32** as of Dec 6 — the roster went 29 → 34 → 32: +Qwen4 Max, Hy4, Iceman Contributor Free, LongCat 2.5 Free, Hy4 flash Free since Oct 25; +Kimi K3.1 Pro, +MiniMax M3.1 Flash; −Space Bunny; MiMo-V2.5/-Pro dropped Nov 17). **Step 5 (Preview) is paid** ($15 cap). **Gemini 4 Argon is no longer a Contributor/training SKU** — Go documents it as **not used for training, 55-day retention** (retained up to 55 days for abuse monitoring — the worst retention on the roster; the old “trains on your data” warning is withdrawn, but do **not** treat Argon as zero-retention — for privacy-sensitive planning, escalate to **Kimi K3.1 Pro**, 0-day/not trained) (50%-off pricing ends Nov 30 — use-or-lose). Every AA score in this file is on the **v5.0.2** scale (Nov 27 re-baseline; v5.0.1 superseded Nov 24); **Qwen4 Max is scored — AA 43** — while the free SKUs (Hy4 Flash Free, HungerG Free, Iceman Contributor Free) remain unmeasured on v5.0.2. (LongCat 2.5 Free removed Nov 27 → paid.) Where the true best model is not on Go, that’s noted and the best Go alternative is given.
 > Evidence symbols: 🟢 independent · 🟡 mixed/vendor+partial · 🔴 vendor-only.
 >
 > **Nov 17: AA v5.0.1 re-baseline applied.** Capacity figures are measured-profile first (heavy mix in parentheses). Legacy v4.3.2 numbers are labeled where kept.
 >
-> 🆕 **Nov 27 — the new stuff (current):** **AA v5.0.2** (Argon 51, K3.1 Pro 47, Haiku 37, DS 32, Q3.8 Flash 28; Neon 62 frontier). DeepSeek baseline re-pulled: **46,642 req/mo measured** ($0.002144/req pinned, 33.2% peak). Vals Nov-21 repriced (Fable 5.2 70.06% #1); TB v4.1: DS 38.5%, Hy4 37.9%, GLM-Flash 37.0%. Machine runs OpenCode **v2.4.1** (v2.4.2 latest). Free floor: DS + Hy4-flash + HungerG (GLM-5.3-Flash Free page-silent removed; LongCat free→paid).
+> 🆕 **Dec 6 — the new stuff (current):** AA v5.0.2: **Argon 51 · K3.1 Pro 47 · MiniMax M4 47 · Qwen4 Max 43 · GLM-5.4 42 · Step 5 40 · Haiku 37 · DS 32**. **Kimi K3.1 Pro is $60** (~739/mo); **Argon is $15 at list** (~209/mo, 55-day); **MiniMax M4** is the new premium value (**~951/mo, 2,981 pts/$**); **Step 5 re-released AA 40** (~562/mo); **GLM-5.4** AA 42 (~237/mo). DeepSeek baseline re-pulled: **45,382 req/mo** ($0.002204 pinned, 35.2% peak). Vals Dec 3: Fable 5.2 70.06% #1; Argon 67.37% #6 (#1 Go); Qwen4 Max 61.66%; M4 61.65%; K3.1 60.88%. Machine runs OpenCode **v2.4.5**; OmO 5.1.99; dual-host paused. Free floor: DS Free + Hy4 Flash Free (ZDR); SubQ no-training but retained; Beam Contributor and Iceman train.
+>
+> 🆕 **Nov 27 — history (superseded Dec 6):** AA v5.0.2 (Argon 51, K3.1 Pro 47, Haiku 37, DS 32, Q3.8 Flash 28). DeepSeek 45,382/mo at $0.002204 (35.2% peak). Vals Dec 3. Machine v2.4.5. Free floor DS + Hy4-flash + HungerG.
 >
 > 🆕 **Nov 18 — history (superseded Nov 27):** **GLM-5.3 caps went $15→$200 (20×)**. **Argon 55-day** (was 0-day). DeepSeek baseline was **47,619 req/mo** ($0.00210/req). Frontier ref: **GPT-6.2 Astra 62**.
 >
@@ -19,24 +21,24 @@
 
 | # | Task category | Best on Go | Runner-up | Best value pick | Best overall (not on Go) | Key evidence |
 |---|---|---|---|---|---|---|
-| 1 | **Backend/API, refactors, migrations** | **Gemini 4 Argon** (hard) / **DeepSeek V4.1 Flash** (daily) | Kimi K3.1 Pro / GLM-5.3 | **MiniMax M3.1 Flash** (AA 29, 4,905 req/mo measured) | Claude Opus 5.5 | Argon AA 51, Vals repriced Nov-21 🟢; K3.1 Pro AA 47; DS 1017 AA 32, DeepSWE 74.2 🟡 |
+| 1 | **Backend/API, refactors, migrations** | **Gemini 4 Argon** (hard) / **DeepSeek V4.1 Flash** (daily) | Kimi K3.1 Pro / GLM-5.3 | **MiniMax M3.1 Flash** (AA 29, 4,801 req/mo measured) | Claude Opus 5.5 | Argon AA 51, Vals repriced Dec 3 🟢; K3.1 Pro AA 47; DS 1017 AA 32, DeepSWE 74.2 🟡 |
 | 2 | **Frontend/UI (React, Tailwind, shadcn)** | **Muse Spark 1.3** | Kimi K3.1 Pro / Kimi K3 | **GLM-5.3-Flash** | GPT-6 Astra / Fable 5.1 | Design Arena website #1 (1365), K3 #3 (1345) 🟢; K3.1 Pro unmeasured on Design Arena 🟡 |
 | 3 | **Database / SQL** | **GLM-5.3** | DeepSeek V4.1 Flash | **MiniMax M3.1 Flash** | Gemini-3-Pro + agent harness | Spider 2.0-Lite #1 agent used GLM-5.2 lineage (76.2) 🟡 |
 | 4 | **Integration (3rd-party APIs, auth, webhooks, Kafka)** | **Kimi K3.1 Pro** | Hy4 preview | **DeepSeek V4.1 Flash** | Claude Opus 5 | MCP-Atlas: K3 84.2, Hy4 83.7, Opus 5 85.7 🟡; Toolathlon Hy4 74.1 🟡 |
-| 5 | **Agentic terminal / DevOps / git / deploy** | **Gemini 4 Argon** (Vals repriced Nov-21; AA 51; 55-day retention) / **Kimi K3.1 Pro** (AA 47) | Grok 4.7 / GLM-5.3 (TB4.1 41.9) | **MiniMax M3.1 Flash / DeepSeek V4.1 Flash** | GPT-6.2 Astra / Opus 5.5 | Vals repriced Nov-21 🟢; TB v4.1: DS 38.5%, Hy4 37.9%, GLM-Flash 37.0% 🟡 |
-| 6 | **Long-horizon autonomy (multi-hour, self-directed)** | **Kimi K3.1 Pro** | Step 5 Preview (paid, TB4.0 33.3) | **DeepSeek V4.1 Flash / M3.1 Flash** | Claude Opus 4.6+ (METR ~12h) | Legacy LHTB #1 was retired DS V4 Flash 0.602; K3 0.378; K3.1 Pro inherits K3 lineage but has no published marathon figure yet 🟡 |
+| 5 | **Agentic terminal / DevOps / git / deploy** | **Gemini 4 Argon** (Vals repriced Dec 3; AA 51; 55-day retention) / **Kimi K3.1 Pro** (AA 47) | Grok 4.7 / GLM-5.3 (TB4.1 41.9) | **MiniMax M3.1 Flash / DeepSeek V4.1 Flash** | GPT-6.2 Astra / Opus 5.5 | Vals repriced Dec 3 🟢; TB v4.1: DS 38.5%, Hy4 37.9%, GLM-Flash 37.0% 🟡 |
+| 6 | **Long-horizon autonomy (multi-hour, self-directed)** | **Kimi K3.1 Pro** | Step 5 (paid, TB4.0 33.3) | **DeepSeek V4.1 Flash / M3.1 Flash** | Claude Opus 4.6+ (METR ~12h) | Legacy LHTB #1 was retired DS V4 Flash 0.602; K3 0.378; K3.1 Pro inherits K3 lineage but has no published marathon figure yet 🟡 |
 | 7 | **Visual QA / browser + GUI agents (Playwright)** | **Qwen3.8 Max** | Kimi K3.1 Pro / Kimi K3 | Qwen3.8 Flash | GPT-6 Astra (grounding) | OSWorld-Verified: Qwen3.8 Max 86.1 (#1 overall), K3 84.8 🟢; K3.1 Pro not measured 🟡 |
 | 8 | **Image analysis / OCR / charts / screenshot→code** | **Qwen3.8 Max** | Kimi K3.1 Pro / MiMo-V2.6-Pro | Qwen3.8 Flash / DeepSeek V4.1 Flash | GPT-6 Astra / Gemini 3.x | MMMU-Pro 82.3 🟢; **LMArena Vision: Qwen3.8 #9** (not #2 — corrected Oct 25) 🟢; DS DocVQA 95.6 🟡 |
-| 9 | **Planning / architecture reasoning** | **Gemini 4 Argon (AA 51, Vals repriced Nov-21)** / **Kimi K3.1 Pro (AA 47)** | Grok 4.7 / Muse Spark 1.3 | **MiniMax M3.1 Flash / GLM-5.3-Flash** | GPT-6.2 Astra | AA v5.0.2: Argon 51, K3.1 Pro 47; Vals repriced Nov-21 — see [02](./02-benchmarks.md) §4 🟢; Argon is **55-day retained** now (privacy-safe default: K3.1 Pro) |
-| 10 | **Debugging / root-cause analysis** | **Kimi K3.1 Pro** (honesty lineage) / Grok 4.7 (edge cases) | DeepSeek V4.1 Flash | **MiniMax M3.1 Flash / Hy4 Flash Free** | Claude Opus 5.5 | honesty battery: K3 0/12 false “done”; K3.1 Pro inherits the family behavior 🟡; Hy4 Flash Free is $0 |
+| 9 | **Planning / architecture reasoning** | **Gemini 4 Argon (AA 51, Vals repriced Dec 3)** / **Kimi K3.1 Pro (AA 47)** | Grok 4.7 / Muse Spark 1.3 | **MiniMax M3.1 Flash / GLM-5.3-Flash** | GPT-6.2 Astra | AA v5.0.2: Argon 51, K3.1 Pro 47; Vals repriced Dec 3 — see [02](./02-benchmarks.md) §4 🟢; Argon is **55-day retained** now (privacy-safe default: K3.1 Pro) |
+| 10 | **Debugging / root-cause analysis** | **Kimi K3.1 Pro** (honesty lineage) / Grok 4.7 (edge cases) | MiniMax M4 / DeepSeek V4.1 Flash | **MiniMax M4 / Hy4 Flash Free** | Claude Opus 5.5 | honesty battery: K3 0/12 false “done”; K3.1 Pro inherits the family behavior 🟡; Hy4 Flash Free is $0 |
 | 11 | **Long context (huge repos, logs)** | **Kimi K3.1 Pro** (1M native) / DeepSeek V4.1 Flash (1M, cheapest cache) | Gemini 4 Argon (1M, 55-day) / Step 5 (AA-LCR 88.3) | **DeepSeek V4.1 Flash / M3.1 Flash** | GPT-6.2 Astra / Opus 4.6 | K3 AA-LCR 74.7 🟢; K3.1 Pro 1M ctx 🟢; retired DS V4 Pro MRCR-1M 83.5 🟢 |
-| 12 | **Fast/cheap bulk edits, boilerplate, tests** | **MiniMax M3.1 Flash** | MiMo-V2.6-Flash / DeepSeek V4.1 Flash / Claude Haiku 5.5 | **Hy4 Flash Free ($0)** | GPT-6 Luna ($0.15/AA task) | M3.1 Flash: AA 29, 141.3 tok/s, 1.25s TTFT, $0.49/AA task, 4,905 req/mo measured 🟢; MiMo-Flash 47,634 req/mo measured 🟢 |
-| 13 | **General intelligence / research / explanation** | **Gemini 4 Argon (51)** | Kimi K3.1 Pro (47) / Qwen4 Max (43) / Muse Spark 1.3 (37) / Grok 4.7 (35) | **MiniMax M3.1 Flash / Hy4 Flash Free** | Claude Opus 5.5 (59) / GPT-6.2 Astra (62) | AA v5.0.2 🟢; Argon AA-Omniscience lowest hallucination 🟢; Vals repriced Nov-21 — see [02](./02-benchmarks.md) §4 |
+| 12 | **Fast/cheap bulk edits, boilerplate, tests** | **MiniMax M3.1 Flash** | MiMo-V2.6-Flash / DeepSeek V4.1 Flash / Claude Haiku 5.5 | **Hy4 Flash Free ($0)** | GPT-6 Luna ($0.15/AA task) | M3.1 Flash: AA 29, 141.3 tok/s, 1.25s TTFT, $0.49/AA task, 4,801 req/mo measured 🟢; MiMo-Flash 46,830 req/mo measured 🟢 |
+| 13 | **General intelligence / research / explanation** | **Gemini 4 Argon (51)** | Kimi K3.1 Pro (47) / MiniMax M4 (47) / Qwen4 Max (43) / Muse Spark 1.3 (37) | **MiniMax M4 / Hy4 Flash Free** | Claude Opus 5.5 (59) / GPT-6.2 Astra (62) | AA v5.0.2 🟢; Argon AA-Omniscience lowest hallucination 🟢; Vals repriced Dec 3 — see [02](./02-benchmarks.md) §4 |
 | 14 | **Data / analysis / ML notebooks (pandas, XGBoost, SHAP)** | **Kimi K3.1 Pro** / MiniMax M3.1 Flash | Qwen3.8 Flash | DeepSeek V4.1 Flash | Gemini-3-Pro agents | MLE-bench Lite M2.7 66.6% medal 🟡 (retired); official board Gemini-led 🟢 |
 | 15 | **Systems/hardware (overclocking, ROMs, drivers, homelab)** | **Kimi K3.1 Pro** / Grok 4.7 | MiMo-V2.6-Pro | DeepSeek V4.1 Flash | GPT-6 Sol / Opus 5.5 | Grok EEBench 64.0 🟡; MiMo Pro 23/23 hidden checks vs Opus 5 in OpenCode 🟡 |
 | 16 | **Voicebot / realtime / telephony debugging** | DeepSeek V4.1 Flash | Kimi K3.1 Pro | MiMo-V2.6-Flash | — (audio models are separate) | no dedicated bench; integration + debugging proxies |
-| 17 | **Repo Q&A / explore subagent (cheap, high volume)** | **Claude Haiku 5.5 (AA 37) / MiMo-V2.6-Flash** | GLM-5.3-Flash | **DeepSeek V4.1 Flash Free / Hy4 Flash Free ($0)** | — | Haiku: fastest Claude, 1M ctx, best cheap lab model; MiMo-Flash 47,634 req/mo measured, $0.00126/req |
-| 18 | **Spec/plan writing before implementation** | **Gemini 4 Argon / Kimi K3.1 Pro** | Grok 4.7 / Muse Spark 1.3 | MiniMax M3.1 Flash | Opus 5.5 | planning = GPQA/ARC plus AA-Briefcase; Argon AA 51 is the ceiling (K3.1 Pro 47) |
+| 17 | **Repo Q&A / explore subagent (cheap, high volume)** | **Claude Haiku 5.5 (AA 37) / MiMo-V2.6-Flash** | GLM-5.3-Flash | **DeepSeek V4.1 Flash Free / Hy4 Flash Free ($0)** | — | Haiku: fastest Claude, 1M ctx, best cheap lab model; MiMo-Flash 46,830 req/mo measured, $0.00126/req |
+| 18 | **Spec/plan writing before implementation** | **Gemini 4 Argon / Kimi K3.1 Pro** | MiniMax M4 / Muse Spark 1.3 | MiniMax M4 | Opus 5.5 | Argon AA 51 is the ceiling; K3.1 Pro / M4 47 |
 
 ---
 
@@ -44,13 +46,13 @@
 
 ### Backend / API / refactors
 - **DeepSeek V4.1 Flash** is still the best daily driver: 177.3 tok/s, 1M ctx, native vision, 96% cache ratio, and a DeepSWE 74.2 vendor run. **The 1017 checkpoint scores AA 32 on v5.0.2** (was 33 on v5.0.1; 177.3 tok/s, TTFT 1.26s, $0.60/AA task; TB v4.1 board 38.5%) — the original base checkpoint is **unmeasured on v5.0.2** (it scored 39 on the retired v4.3.2 scale), same Go ID and price. Its honest weakness is hard long-horizon benchmarks on older harnesses. Short-to-medium agent loops: excellent. Multi-hour marathon: escalate. Short-to-medium agent loops: excellent. Multi-hour marathon: escalate.
-- **Kimi K3.1 Pro** is the hard-task escalation ration: AA 47 on v5.0.2 (it was the v4.3.2 leader at 55.1 — Argon’s 51 is now the ceiling), 1M ctx, vision, Vals repriced Nov-21. It still replaces Kimi K3 at the top of the Go ladder for refactors and multi-file work. Caveat: harness must preserve reasoning history; high verbosity (150M) and only ~188 req/mo measured (269 heavy).
-- **Gemini 4 Argon** is the independent agentic leader among Go models (Vals repriced Nov-21 — see [02](./02-benchmarks.md) §4) — **55-day retention**, so it is the default only for non-client planning. It also has 851 req/mo measured (728 heavy), ~4.5× K3.1 Pro’s capacity. On v5.0.2 Argon (51) is **both** the best workhorse and the AA ceiling; K3.1 Pro (47) is the escalation ration for its specific strengths (1M ctx, Max effort).
-- **MiniMax M3.1 Flash** is the value pick: AA 29, 141.3 tok/s, 1.25s TTFT, $0.49/AA task, 4,905 req/mo measured (4,975 heavy). Note the cheap tier is re-derived — M3.1 Flash / Step 5 = 29, Q3.8 Flash drops to the 28-tier (with GLM-5.3-Flash / GPT 6 Luna), MiMo-Flash 27 — so pick on capacity/price/speed; M3.1 Flash is still the best “good enough” backend model per dollar on Go.
+- **Kimi K3.1 Pro** is the hard-task escalation ration: AA 47 on v5.0.2 (it was the v4.3.2 leader at 55.1 — Argon’s 51 is now the ceiling), 1M ctx, vision, Vals repriced Dec 3. It still replaces Kimi K3 at the top of the Go ladder for refactors and multi-file work. Caveat: harness must preserve reasoning history; high verbosity (150M) and only ~739 req/mo measured (752 heavy).
+- **Gemini 4 Argon** is the independent agentic leader among Go models (Vals repriced Dec 3 — see [02](./02-benchmarks.md) §4) — **55-day retention**, so it is the default only for non-client planning. It now has only ~209 req/mo measured (182 heavy) after the promo ended — MiniMax M4 gives ~951/mo at AA 47. On v5.0.2 Argon (51) is **both** the best workhorse and the AA ceiling; K3.1 Pro (47) is the escalation ration for its specific strengths (1M ctx, Max effort).
+- **MiniMax M3.1 Flash** is the value pick: AA 29, 141.3 tok/s, 1.25s TTFT, $0.49/AA task, 4,801 req/mo measured (4,975 heavy). Note the cheap tier is re-derived — M3.1 Flash / Step 5 = 29, Q3.8 Flash drops to the 28-tier (with GLM-5.3-Flash / GPT 6 Luna), MiMo-Flash 27 — so pick on capacity/price/speed; M3.1 Flash is still the best “good enough” backend model per dollar on Go.
 
 ### Frontend / UI
 - **Muse Spark 1.3** still tops Design Arena’s website board (1365) and is #5 by lab on WebDev Arena; **Kimi K3** is #3 (1345), and **K3.1 Pro** is likely at least as strong but has no Design Arena entry yet 🟡. Treat the gap as small and the data as stale.
-- **GLM-5.3-Flash** ranks top-20 in WebDev frontend at $0.15/$0.50 with a $60 allowance — the “good enough frontend at 8.4k requests/month (measured)” pick. **M3.1 Flash** is the alternative at AA 29 and 4,905 req/mo measured.
+- **GLM-5.3-Flash** ranks top-20 in WebDev frontend at $0.15/$0.50 with a $60 allowance — the “good enough frontend at ~8.3k requests/month (measured)” pick. **M3.1 Flash** is the alternative at AA 29 and 4,801 req/mo measured.
 - GPT-6 Astra (1800 WebDev) is the true leader; Fable 5.1/Opus 5.5 (1758/1687) follow.
 
 ### Database / SQL
@@ -67,7 +69,7 @@
 
 ### Long-horizon autonomy
 - The cleanest public signal was **LHTB** (Long-Horizon Task Benchmark): retired DeepSeek V4 Flash #1 (0.602 mean reward), Grok 4.5 0.505, MiniMax M3 0.385, Kimi K3 0.378, Kimi K2.7 0.367. Caveat: custom harness, and the winner is retired upstream — treat as historical signal only.
-- **Kimi K3.1 Pro** inherits K3’s marathon lineage (SWE-Marathon 42.0, FrontierSWE 81.2 for K3) but **no independent 3.1 marathon figure exists yet** 🟡. It is the best *available* Go pick for multi-hour work; **Step 5 Preview** (TB4.0 33.3, AA-LCR 88.3) remains the cheap paid capacity pick at $15.
+- **Kimi K3.1 Pro** inherits K3’s marathon lineage (SWE-Marathon 42.0, FrontierSWE 81.2 for K3) but **no independent 3.1 marathon figure exists yet** 🟡. It is the best *available* Go pick for multi-hour work; **Step 5** (TB4.0 33.3, AA-LCR 88.3) remains the cheap paid capacity pick at $15.
 - METR’s time-horizon evals show the true frontier at ~12h p50 (Opus 4.6) and **no Go model has a published measurement**. If a task is truly “walk away for 8 hours,” budget for escalation to a frontier non-Go model.
 
 ### Visual QA / browser agents
@@ -80,7 +82,7 @@
 - For Arabic OCR/translation, no public benchmark separates models; test candidates on your own corpus (Qwen3.8 Max/Flash, MiMo, K3.1 Pro).
 
 ### Planning / architecture
-- **Gemini 4 Argon** is now **both** the AA ceiling (51 on v5.0.2) and the independent agentic leader (Vals repriced Nov-21), at 851 req/mo measured (728 heavy) — the default planning model for non-client work (55-day retention — contract-check for client/PHI). **Kimi K3.1 Pro** (AA 47, 188 req/mo measured) is the escalation for the hardest architecture (1M ctx, Max effort) and the privacy-safe pick.
+- **Gemini 4 Argon** is now **both** the AA ceiling (51 on v5.0.2) and the independent agentic leader (Vals repriced Dec 3), at 209 req/mo measured (728 heavy) — the default planning model for non-client work (55-day retention — contract-check for client/PHI). **Kimi K3.1 Pro** (AA 47, 739 req/mo measured) is the escalation for the hardest architecture (1M ctx, Max effort) and the privacy-safe pick.
 - **Grok 4.7** remains the privacy-safe reasoning alternative (it inherits the Grok 4.6 generation’s GPQA 95.0 / ARC-AGI-2 67.1 profile). Muse Spark 1.3 leads the privacy-flagged AA index at 37; MiMo-V2.6-Pro is the value pick.
 - Use the `plan` agent with a premium model, then hand the plan to a cheap model for execution (see config).
 
@@ -89,7 +91,7 @@
 - Practical: K3.1 Pro for root-cause honesty; Grok 4.7 for edge-case precision; DeepSeek V4.1 Flash or M3.1 Flash for the cheap iteration loop; the free GLM-5.3-Flash lane as the $0 second opinion.
 
 ### Long context
-- Current 1M-context picks: **Kimi K3.1 Pro** (native 1M, vision), **DeepSeek V4.1 Flash** (1M, cheapest cache-reads), **Gemini 4 Argon** (1M, 55-day retention — worst on roster, not for client/PHI), **Step 5 Preview** (AA-LCR 88.3 🟡, paid). Muse Spark 1.3 self-reports 98.1 on MRCR v2 8-needle 512K–1M (no independent track). (Historical: retired DeepSeek V4 Pro MRCR-1M 83.5.)
+- Current 1M-context picks: **Kimi K3.1 Pro** (native 1M, vision), **DeepSeek V4.1 Flash** (1M, cheapest cache-reads), **Gemini 4 Argon** (1M, 55-day retention — worst on roster, not for client/PHI), **Step 5** (AA-LCR 88.3 🟡, paid). Muse Spark 1.3 self-reports 98.1 on MRCR v2 8-needle 512K–1M (no independent track). (Historical: retired DeepSeek V4 Pro MRCR-1M 83.5.)
 - Beware: long contexts burn cache-reads; DeepSeek’s $0.003/M cache makes it the cheapest way to feed a huge repo — and the free twin makes it $0.
 
 ### Data / ML
@@ -110,12 +112,12 @@ Observed profile (last 60 days of local OpenCode history): TypeScript/Node + Pyt
 
 | Role | Model | Why |
 |---|---|---|
-| **Daily driver / build** | `deepseek-v4.1-flash` (max) | Proven at your volume; ~46,642 req/mo measured (32,258 heavy) on the $100 cap (docs basis); 96% cache hit; native vision; 1017 checkpoint scores AA 32 on v5.0.2 (base ckpt unmeasured) |
+| **Daily driver / build** | `deepseek-v4.1-flash` (max) | Proven at your volume; ~45,382 req/mo measured (32,258 heavy) on the $100 cap (docs basis); 96% cache hit; native vision; 1017 checkpoint scores AA 32 on v5.0.2 (base ckpt unmeasured) |
 | **Free workhorse (bulk)** | `deepseek-v4.1-flash-free` / `hy4-flash-free` (+`hungerg-free`) | Zero-retention free floor (+HungerG no-training); DeepSeek Free = base ckpt (not measured on v5.0.2 — 1017 ckpt = 32); keep working after Go limits |
-| **Explore / repo Q&A / subagents** | `claude-haiku-5-5` or `mimo-v2.6-flash` | Haiku (AA 37): fastest Claude, 1M ctx, Sonnet-class coding, best cheap lab model; MiMo-Flash: 47,634 req/mo measured, $0.00126/req |
+| **Explore / repo Q&A / subagents** | `claude-haiku-5-5` or `mimo-v2.6-flash` | Haiku (AA 37): fastest Claude, 1M ctx, Sonnet-class coding, best cheap lab model; MiMo-Flash: 46,830 req/mo measured, $0.00126/req |
 | **Free bulk coding** | `hy4-flash-free` or `beam-free` (AA 18) | Best free intelligence with zero-retention (Hy4) or no-training/30-day (Beam) |
-| **Bulk edits / boilerplate / tests** | `minimax-m3.1-flash` / `glm-5.3-flash` | M3.1 Flash: AA 29, 4,905 req/mo measured (4,975 heavy), $0.00408/req — cheap tier re-derived (Q3.8 Flash drops to 28-tier), so capacity/price decide; GLM-Flash: 8,441 req/mo measured |
-| **Plan / architecture** | `gemini-4-argon` (AA 51, 851 req/mo measured, 55-day retention) or `kimi-k3.1-pro` (AA 47, 188 req/mo measured) | Argon: Vals repriced Nov-21 **and** AA ceiling (non-client default); K3.1 Pro: escalation ration (1M ctx, Max effort) and privacy-safe pick |
+| **Bulk edits / boilerplate / tests** | `minimax-m3.1-flash` / `glm-5.3-flash` | M3.1 Flash: AA 29, 4,801 req/mo measured (4,975 heavy), $0.00408/req — cheap tier re-derived (Q3.8 Flash drops to 28-tier), so capacity/price decide; GLM-Flash: 8,253 req/mo measured |
+| **Plan / architecture** | `gemini-4-argon` (AA 51, 209 req/mo measured, 55-day retention) or `kimi-k3.1-pro` (AA 47, 739 req/mo measured) | Argon: Vals repriced Dec 3 **and** AA ceiling (non-client default); K3.1 Pro: escalation ration (1M ctx, Max effort) and privacy-safe pick |
 | **Hard debugging** | `kimi-k3.1-pro` | Honesty lineage + 1M context + AA 47 |
 | **Frontend / design review** | `muse-spark-1.3-contributor` (non-client) or `kimi-k3.1-pro` | Design Arena #1 / K3 #3; K3.1 Pro likely at least K3-class |
 | **Visual QA from screenshots** | `qwen3.8-max` (verification) + `qwen3.8-flash` (loop) | OSWorld #1 overall / cheap sibling |
@@ -131,7 +133,7 @@ Observed profile (last 60 days of local OpenCode history): TypeScript/Node + Pyt
 3. **Never start servers autonomously** (per your own GEMINI.md rule) — encode this in agent permissions, not in the prompt.
 4. **Azure DevOps is your CI** (no GitHub Actions in your repos) — give the agent `az`/`az devops` CLI tools explicitly and keep PAT handling in the environment.
 5. **Arabic OCR**: benchmark the top-3 vision models on your own `curenure_ocr_ar` corpus before switching; public benchmarks under-sample Arabic.
-6. **This machine runs OpenCode v2.4.1 (v2.4.2 latest)** — v1-only tooling (OmO Ultimate) needs the OmO Native path; dual-host is PAUSED (see [08](./08-oh-my-opencode.md)).
+6. **This machine runs OpenCode v2.4.5 (v2.4.5 latest)** — v1-only tooling (OmO Ultimate) needs the OmO Native path; dual-host is PAUSED (see [08](./08-oh-my-opencode.md)).
 
 ---
 
@@ -142,10 +144,10 @@ Task arrives
  ├─ Routine edit / question / explore  → MiMo-V2.6-Flash / Claude Haiku 5.5 (or the free twins)
  ├─ Free agentic coding                 → Hy4 Flash Free / DeepSeek V4.1 Flash Free / HungerG Free (zero-retention/no-training)
  ├─ Normal feature/build work          → DeepSeek V4.1 Flash (max)
- ├─ Cheap quality step-up              → MiniMax M3.1 Flash (AA 29, 4,905 req/mo measured)
+ ├─ Cheap quality step-up              → MiniMax M3.1 Flash (AA 29, 4,801 req/mo measured)
  ├─ Frontend-heavy visual work         → Muse Spark 1.3 / GLM-5.3-Flash (non-client)
- ├─ Needs planning or design           → Gemini 4 Argon (AA 51, 851 req/mo measured, 55-day) / Kimi K3.1 Pro (AA 47, privacy-safe)
- ├─ Hard bug / marathon / 1M context   → Kimi K3.1 Pro (ration: ~188 req/mo measured)
+ ├─ Needs planning or design           → Gemini 4 Argon (AA 51, 209 req/mo measured, 55-day) / Kimi K3.1 Pro (AA 47, privacy-safe)
+ ├─ Hard bug / marathon / 1M context   → Kimi K3.1 Pro (ration: ~739 req/mo measured)
  ├─ Visual QA / OCR verification       → Qwen3.8 Max (ration: ~198 req/mo measured)
  └─ Must-not-fail / frontier-level     → Copilot Opus 5.5 / Astra (or Zen overflow)
 ```

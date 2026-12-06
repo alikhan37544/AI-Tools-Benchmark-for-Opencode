@@ -1,10 +1,13 @@
 # AI Tools Benchmark for OpenCode — Go Plan Deep Dive
 
-> **Full refresh: October 1, 2026 · roster refreshes: October 13, 16, 25, November 17, 18 and 27, 2026.** API-31 / docs-30 / console-32-stale · 18 task categories · every major benchmark source · **calibrated to this machine's real OpenCode usage history**.
+> **Full refresh: October 1, 2026 · roster refreshes through December 6, 2026.** API-32 / docs-32 · 32 Go models · 18 task categories · every major benchmark source · **calibrated to real OpenCode Go usage across all machines, with the local box reported separately**.
 > 🌐 **Live site (GitHub Pages): https://alikhan37544.github.io/AI-Tools-Benchmark-for-Opencode/**
 > Interactive report: **[opencode-go-analysis.html](./opencode-go-analysis.html)** — searchable, sortable, with charts.
 >
-> **🆕 Nov 27 (latest):** **usage re-pulled: 38,901 req / $78.31 / 30d** (DS $0.002144/req pinned at 33.2% peak → **46,642 req/mo**; fleet triple 3,250/800/207,357; new period Nov 24→Dec 24, meter **3.62%** $2.17/$60, MTD 1,096/$3.54; single account; meter-bug #43032 CLOSED not-planned) · **AA v5.0.2** (Argon 51, K3.1 Pro 47, Haiku 37, DS 32, Q3.8 Flash 28; Neon 62 frontier; Vals Nov-21 Fable 5.2 70.06% #1; TB v4.1 DS 38.5%/Hy4 37.9%/GLM-Flash 37.0%) · roster **−LongCat-2.0 (Nov 22), −GLM-5.2 (Nov 19), −LongCat 2.5 Free; +LongCat-2.5 paid ($60/11,400-5h/China-hosted), +HungerG Free (Nov 24, no training)** · K3.1 Pro $15-held ($60-API-contradiction footnote, do not publish $60) · DS ZDR → Dec 31 · GLM-5.3-Flash Free page-silent removed (twins = DS + Hy4-flash) · tooling **OpenCode v2.4.2 (machine v2.4.1), OmO 5.1.84, dual-host PAUSED**.
+> **🆕 Dec 6 (latest):** **usage re-pulled: 38,541 req / $81.34 / 30d** (DS $0.002204/req at **35.2% peak** → **45,382 req/mo**; fleet triple **3,272 / 816 / 212,380**; period Nov 24→Dec 24, meter **13.0%** $7.81/$60, MTD **5,041/$12.71**; single account) · **roster 32: +MiniMax M4 (AA 47, $15 cap, ~951 req/mo — the new best premium value), +GLM-5.4 (AA 42, ~237/mo), +SubQ Savant 1.4 Free (4M ctx; no training but retained/reviewed), +Beam Contributor (now trains); Hy4 flash free→paid; −Kimi K2.7 Code (Dec 1), −HungerG Free (page-silent)** · **Kimi K3.1 Pro cap $15→$60 — console + API now agree (~739 req/mo)** · **Argon 50%-off ended: list $4/$20 at a $15 cap (~209 req/mo); still AA 51** · **Step 5 re-released Nov 30 and re-scored AA 40** · **Vals Dec 3: Fable 5.2 70.06% #1; Argon 67.37% #6 (still #1 Go); Qwen4 Max 61.66%; MiniMax M4 61.65%; K3.1 Pro 60.88%** · tooling **OpenCode v2.4.5 (machine v2.4.5; v1 1.19.6), OmO 5.1.99, dual-host still PAUSED**.
+>
+> **🆕 Nov 27 (history — superseded Dec 6):** **usage re-pulled: 38,901 req / $78.31 / 30d** (DS $0.002144/req pinned at 33.2% peak → **46,642 req/mo**; fleet triple 3,250/800/207,357; new period Nov 24→Dec 24, meter **3.62%** $2.17/$60, MTD 1,096/$3.54; single account; meter-bug #43032 CLOSED not-planned) · **AA v5.0.2** (Argon 51, K3.1 Pro 47, Haiku 37, DS 32, Q3.8 Flash 28; Neon 62 frontier) · roster **−LongCat-2.0 (Nov 22), −GLM-5.2 (Nov 19), −LongCat 2.5 Free; +LongCat-2.5 paid, +HungerG Free** · K3.1 Pro $15-held · DS ZDR → Dec 31 · tooling **OpenCode v2.4.2 (machine v2.4.1), OmO 5.1.84**.
+
 >
 > **🆕 Nov 18 (history — superseded Nov 27):** **usage re-pulled: 35,013 req / $73.41 / 30d** (DS $0.00210/req at 28.7% peak → **47,619 req/mo**; Nov 17 = new #1 day 9,320/$18.70; meter **84.0%** $50.38/$60, resets Nov 24; frisky access ended Oct 31) · **GLM-5.3 caps $200/$400/$205 (20×, 3,331 req/mo — bulk AA-32 lane)** · **Argon retention corrected to 55-day** (was 0-day; K3.1 Pro is the privacy-safe escalation) · **M3.1 Flash Free deprecated Nov 17** (free twins = DS + GLM only) · frontier **GPT-6.2 Astra 62** (new #2) · Vals leader **Fable 5.2 71.31%** (verifiable, incl. Qwen4 Max 63.20%, DS 61.26%, GLM-5.3 59.85%) · tooling **OpenCode v2.3.2 / v1.19.6** (this machine still v2.3.0 — upgrade pending) · OmO 5.1.75, dual-host PR #9391 still open.
 > **🆕 Nov 17 (history, incl. evening source re-verification):** **OpenCode v2.3.0** (background subagents, `/goal`, image gen, worktree runs, Claude Code provider; v1 = 1.19.5) · **OmO 5.1.75** (accounts + remote sessions live) · roster **29 → 34 → 32 models** (MiMo-V2.5/-Pro dropped Nov 17): +**Qwen4 Max** (AA 43, new board), +**Hy4** GA, +**Iceman Contributor Free** (trains), +**LongCat 2.5 Free** (back), +**Hy4 flash Free** · **DeepSeek V4.1 Flash cap $80 → $100** (was 52,632 measured req/mo on the Nov 17 blend, 10× multiplier; catalog SKU is literally “DeepSeek V4.1 Flash 1017” — the 1017 checkpoint is the served product) · **limit mechanics corrected: the paid models share one allowance** (per-model limits = solo-usage coverage; mixing shares proportionally — see [01 §2](./analysis/01-go-roster-and-limits.md)) · request estimates now Console-published (Argon 566/5h) · third zero-retention free twin on Zen: **MiniMax M3.1 Flash Free** (deprecated Nov 17 — history) · Argon 50% discount **ends Nov 30** · AA re-baselined to **v5.0.1** (Fable 5.1 scored: 50 xhigh/49 max; Fable 5.2 leads at 65) — repo re-based in the **Nov 17 late refresh** below (old v4.3.2 scores kept as labeled history).
@@ -27,22 +30,22 @@ This repo answers eight questions with evidence, not vibes:
 
 ## TL;DR — the answers
 
-### 1. The roster (API-31 / docs-30 / console-32-stale, Nov 27, 2026 — −LongCat-2.0 Nov 22, −GLM-5.2 Nov 19, −LongCat 2.5 Free; +LongCat-2.5 paid, +HungerG Free Nov 24)
-**Qwen4 Max** · Kimi K3.1 Pro ($15-held; $60-API-contradiction — do not publish $60) · Gemini 4 Argon · Grok 4.7 · GLM-5.3/5.3-Flash · GPT 6 Luna, GPT 5.6 Luna · Claude Haiku 5.5 · Kimi K3/K2.7 Code · DeepSeek V4.1 Flash/V4 Pro · MiMo-V2.6-Pro/Flash · MiniMax M3.1 Flash, MiniMax M3 · Qwen3.8 Max/Flash, Qwen3.7 Plus · LongCat-2.5 paid ($60/11,400-5h/China-hosted) · Hy4 (GA), Hy4 preview, Hy3 · Muse Spark 1.3/1.2 Contributor · Step 5 Preview (paid) · **free:** Beam Free, **HungerG Free (NEW Nov 24, no training)**, **Hy4 flash Free**, **Iceman Contributor Free (trains)**. **Removed Nov 27 cycle:** LongCat-2.0 (Nov 22), GLM-5.2 (Nov 19), LongCat 2.5 Free (→paid), GLM-5.3-Flash Free (page-silent removed). History: Space Bunny, Grok 4.6, Kimi K2.6, MiniMax M2.7, DS V4 Flash, MiMo-V2.5/-Pro (Nov 17), M3.1 Flash Free (deprecated Nov 17).
+### 1. The roster (API-32 / docs-32, Dec 6, 2026 — +MiniMax M4, +GLM-5.4, +SubQ Savant 1.4 Free, +Beam Contributor; Hy4 flash paid; −Kimi K2.7 Code, −HungerG Free)
+**Qwen4 Max** · **MiniMax M4 (NEW Dec 3)** · Kimi K3.1 Pro ($60) · Gemini 4 Argon ($15 cap, list) · **GLM-5.4 (NEW Dec 3)** · Grok 4.7 · GLM-5.3/5.3-Flash · GPT 6 Luna, GPT 5.6 Luna · Claude Haiku 5.5 · Kimi K3 · DeepSeek V4.1 Flash/V4 Pro · MiMo-V2.6-Pro/Flash · MiniMax M3.1 Flash, MiniMax M3 · Qwen3.8 Max/Flash, Qwen3.7 Plus · LongCat-2.5 paid · Hy4 (GA), Hy4 preview, **Hy4 flash (paid Nov 30)**, Hy3 · Muse Spark 1.3/1.2 Contributor · Step 5 (re-released Nov 30) · **free:** **SubQ Savant 1.4 Free (NEW Dec 6)**, Beam Contributor (trains), Hy4 Flash Free (Zen), Iceman Contributor Free (trains). **Removed:** Kimi K2.7 Code (Dec 1), HungerG Free (page-silent), LongCat-2.0, GLM-5.2, LongCat 2.5 Free, GLM-5.3-Flash Free. History: Space Bunny, Grok 4.6, Kimi K2.6, MiniMax M2.7, DS V4 Flash, MiMo-V2.5/-Pro, M3.1 Flash Free.
 Plans: **Go $10/mo**, **Go Plus $40/mo**, **Go Teams $20/member/mo** (2-member minimum — $40/mo; +$5 per model cap). **One shared allowance across the paid models**, normalized per model (each limit = solo-usage coverage); 5h = 20% of monthly, weekly = 50%, monthly = 100% of the shared allowance. → [Full details](./analysis/01-go-roster-and-limits.md)
 
 ### 2. Best models overall
 | | Winner | Why |
 |---|---|---|
-| **Highest intelligence on Go** | **Gemini 4 Argon** (AA 51) | The **v5.0.2 ceiling** — K3.1 Pro (47) is now #2, Qwen4 Max (43) #3; 1M ctx, vision, 851 measured req/mo, **55-day retention** |
-| **Best independent agentic coder** | **Gemini 4 Argon** (AA 51) | Vals repriced Nov-21 (see [02](./analysis/02-benchmarks.md)), 851 measured req/mo, **55-day retention (not ZDR)** |
-| **Best privacy-safe intelligence** | **Kimi K3.1 Pro** (AA 47, 0-day, not trained) / **MiMo-V2.6-Pro** (AA 30) / **Grok 4.7** (AA 35, 30-day) | K3.1 Pro is the highest-AA 0-day model on Go (188 req/mo; $15-held, $60-API-contradiction — do not publish $60); MiMo-Pro is the cheapest of the ZDR reasoning tier |
-| **Best marathon / 1M-context** | **Kimi K3.1 Pro** (AA 47) | K3 lineage: SWE-Marathon 42.0, FrontierSWE 81.2, OSWorld 84.8; 3.1 adds 1M ctx + vision |
+| **Highest intelligence on Go** | **Gemini 4 Argon** (AA 51) | The **v5.0.2 ceiling** — K3.1 Pro and MiniMax M4 (47) are #2, Qwen4 Max (43) #3; 1M ctx, vision, **~209 measured req/mo**, **55-day retention** |
+| **Best independent agentic coder** | **Gemini 4 Argon** (AA 51) | Vals Dec 3: **67.37% (#6 overall, #1 Go)**, 45 min/test; ~209 req/mo, **55-day retention (not ZDR)** |
+| **Best privacy-safe intelligence** | **Kimi K3.1 Pro** / **MiniMax M4** (both AA 47, 0-day, not trained) | K3.1 Pro: $60 cap, ~739 req/mo, 1M ctx, max effort. M4: $15 cap, ~951 req/mo, 1M ctx, 150 tok/s — the value pick. MiMo-Pro (30) is the cheap ZDR reasoning tier |
+| **Best marathon / 1M-context** | **Kimi K3.1 Pro** (AA 47) / **MiniMax M4** | K3 lineage: SWE-Marathon 42.0, FrontierSWE 81.2, OSWorld 84.8; 3.1 adds 1M ctx + vision. M4 is the higher-capacity 1M alternative |
 | **Best visual/OS agent** | **Qwen3.8 Max** (AA 34, 0902 snapshot) | **#1 model in the world on OSWorld 86.1**; LMArena Vision **#9** (corrected Oct 25) |
-| **Best daily driver at volume** | **DeepSeek V4.1 Flash** (AA 32 — the catalog SKU is literally “DeepSeek V4.1 Flash 1017”, so the 1017 checkpoint is the served product) | 177.3 tok/s, native vision, **46,642 measured req/mo** ($100 cap; **$0.002144/req pinned** Nov 27 pull), **10× multiplier** — free twin on Zen |
-| **Best paid value workhorse** | **MiniMax M3.1 Flash** (AA 29) | 4,905 measured req/mo; 141.3 tok/s, 1.25s TTFT, **7,112 pts/$** |
-| **Best free coder** | **Hy4 Flash Free / DeepSeek V4.1 Flash Free** (zero-retention) + **HungerG Free** (no training) | $0/req free floor (GLM-5.3-Flash Free page-silent removed Nov 27) |
-| **Best free agentic bulk** | **Beam Free** (AA 18) | Reflection AI 501B/23B MoE, Apache-2.0 weights; 30-day retention, no training |
+| **Best daily driver at volume** | **DeepSeek V4.1 Flash** (AA 32 — the catalog SKU is literally “DeepSeek V4.1 Flash 1017”) | 177.3 tok/s, native vision, **45,382 measured req/mo** ($100 cap; **$0.002204/req pinned** Dec 6 pull), **10× multiplier** — free twin on Zen |
+| **Best paid value workhorse** | **MiniMax M4** (AA 47) | **~951 measured req/mo**, 150 tok/s, $1.74/AA task, **2,981 pts/$**, Vals 61.65% — the premium capacity anchor. M3.1 Flash remains the cheap-volume pick (AA 29, 4,801 req/mo, 6,961 pts/$) |
+| **Best free coder** | **DeepSeek V4.1 Flash Free / Hy4 Flash Free** (zero-retention), **SubQ Savant 1.4 Free** (no training, but retained) | $0/req free floor. Beam Contributor now trains; GLM-5.3-Flash Free and HungerG Free are gone |
+| **Best free agentic bulk** | **SubQ Savant 1.4 Free** | 4M-token context, free with a daily request limit; no training but retained/reviewed. Beam Contributor (AA 18) is the faster free lane but now trains |
 | **Best subagent / quick-task** | **Claude Haiku 5.5** (AA 37) | Fastest Claude, 1M ctx; the strongest cheap-lab model on v5.0.2 |
 
 → [Full benchmark dossier](./analysis/02-benchmarks.md)
@@ -50,20 +53,20 @@ Plans: **Go $10/mo**, **Go Plus $40/mo**, **Go Teams $20/member/mo** (2-member m
 ### 3. Best model per task (Go roster)
 | Task | Best on Go | Value pick |
 |---|---|---|
-| Backend / API / refactors | **Kimi K3.1 Pro** (hard/marathon) / DeepSeek V4.1 Flash (daily) | MiniMax M3.1 Flash |
+| Backend / API / refactors | **Kimi K3.1 Pro** (hard/marathon) / DeepSeek V4.1 Flash (daily) | MiniMax M4 / M3.1 Flash |
 | Frontend / UI | Muse Spark 1.3 | GLM-5.3-Flash |
-| Database / SQL | GLM-5.3 (GLM-5.2 lineage won Spider 2.0-Lite) | MiniMax M3.1 Flash |
+| Database / SQL | GLM-5.3 (GLM-5.2 lineage won Spider 2.0-Lite) | MiniMax M4 / M3.1 Flash |
 | Integrations / auth / webhooks | Kimi K3.1 Pro / Hy4 preview (Toolathlon 74.1) | DeepSeek V4.1 Flash |
-| Agentic terminal / DevOps / git / deploy | **Gemini 4 Argon** (Vals #1 Go) / Kimi K3.1 Pro | DeepSeek V4.1 Flash |
-| Long-horizon autonomy | Kimi K3.1 Pro | Step 5 / DeepSeek V4.1 Flash |
+| Agentic terminal / DevOps / git / deploy | **Gemini 4 Argon** (Vals #1 Go) / Kimi K3.1 Pro / MiniMax M4 | DeepSeek V4.1 Flash |
+| Long-horizon autonomy | Kimi K3.1 Pro / MiniMax M4 | Step 5 (AA 40) / DeepSeek V4.1 Flash |
 | Visual QA / Playwright | **Qwen3.8 Max (OSWorld #1 worldwide)** | Qwen3.8 Flash |
 | Image / OCR / Arabic docs | Qwen3.8 Max | Qwen3.8 Flash / DeepSeek V4.1 Flash |
-| Planning / architecture | **Kimi K3.1 Pro (47)** / Gemini 4 Argon (51, 55-day) | MiniMax M3.1 Flash |
-| Debugging / RCA | Kimi K3.1 Pro / Grok 4.7 (edge cases) | GLM-5.3-Flash Free |
+| Planning / architecture | **Kimi K3.1 Pro (47)** / Gemini 4 Argon (51, 55-day) | MiniMax M4 / M3.1 Flash |
+| Debugging / RCA | Kimi K3.1 Pro / Grok 4.7 (edge cases) | DeepSeek V4.1 Flash Free / GLM-5.3-Flash |
 | Long context (huge repos/logs) | Kimi K3.1 Pro (1M) / DeepSeek V4.1 Flash (cheapest cache) | DeepSeek V4.1 Flash Free |
-| Bulk edits / tests / explore | MiniMax M3.1 Flash / Claude Haiku 5.5 | GLM-5.3-Flash Free (AA 28 at $0) |
-| General intelligence / research | Gemini 4 Argon (51) / Kimi K3.1 Pro (47) | MiniMax M3.1 Flash |
-| Data / ML notebooks | Kimi K3.1 Pro / MiniMax M3.1 Flash | DeepSeek V4.1 Flash |
+| Bulk edits / tests / explore | MiniMax M3.1 Flash / Claude Haiku 5.5 | DeepSeek V4.1 Flash Free (AA 32 at $0) |
+| General intelligence / research | Gemini 4 Argon (51) / Kimi K3.1 Pro (47) | MiniMax M4 / M3.1 Flash |
+| Data / ML notebooks | Kimi K3.1 Pro / MiniMax M4 | DeepSeek V4.1 Flash |
 | **Systems: overclock / ROM / drivers / homelab** | Kimi K3.1 Pro / Grok 4.7 | DeepSeek V4.1 Flash + frontier for brick-risk steps |
 | Voicebot / realtime telephony | DeepSeek V4.1 Flash (integration/debug loops) | MiMo-V2.6-Flash |
 
@@ -78,46 +81,46 @@ Measured from **your actual history** (12,973 requests on DeepSeek V4.1 Flash @ 
 | 7-day rolling | $24.77 | $50 | **50%** |
 | Monthly pace | ~$45–73/mo | $100 | **under cap except crunch months** |
 
-At the **measured fleet profile** (3,250 input + 207,357 cache + 800 output per request; provider-side logs, Go account + all machines, 38,901 requests/30d — Nov 27 pull; the frozen heavy mix 7.8k/146k/1.1k remains the conservative secondary, labeled history), DeepSeek V4.1 Flash gives **~46,642 requests/month** (32,258 at the heavy mix; $0.002144/req pinned at 33.2% peak), not the ~216,500 the Console estimate implies (43,300/5h, week/month derived ×2.5/×5 — console-32-stale; your requests are several× heavier). Premium models at the measured profile: **Kimi K3.1 Pro ~188/mo**, Kimi K3 ~152, Grok 4.7 ~130, Qwen3.8 Max ~198, **GLM-5.3 ~3,227 (20× — bulk lane since the $200 cap)**, **Gemini 4 Argon ~851 (55-day retention)**, **MiniMax M3.1 Flash ~4,905** (the only premium-tier model with real daily capacity).
-**Cheat code:** DeepSeek is 50% off off-peak (after ~15:30 IST + weekends) → doubles your effective cap. **Free cheat code 2.0:** **DeepSeek V4.1 Flash Free**, **Hy4 Flash Free** and **HungerG Free** are zero-retention/no-training and cost nothing — an unlimited floor after caps bind. (GLM-5.3-Flash Free page-silent removed Nov 27; MiniMax M3.1 Flash Free was deprecated Nov 17 — past-tense.)
+At the **measured fleet profile** (3,272 input + 212,380 cache + 816 output per request; provider-side logs, Go account + all machines, **38,541 requests/30d — Dec 6 pull**; the frozen heavy mix 7.8k/146k/1.1k remains the conservative secondary, labeled history), DeepSeek V4.1 Flash gives **~45,382 requests/month** (32,607 at the heavy mix; **$0.002204/req pinned at 35.2% peak**), not the ~216,500 the Console estimate implies (43,300/5h; your requests are several× heavier). Premium models at the measured profile: **Kimi K3.1 Pro ~739/mo** (the $60 cap), **MiniMax M4 ~951/mo**, Kimi K3 ~149, Grok 4.7 ~128, Qwen3.8 Max ~232, Qwen4 Max ~443, GLM-5.4 ~237, Step 5 ~562, **GLM-5.3 ~3,155 (20× — bulk lane since the $200 cap)**, **Gemini 4 Argon ~209 (55-day retention)**, **MiniMax M3.1 Flash ~4,801**.
+**Cheat code:** DeepSeek is 50% off off-peak (after ~15:30 IST + weekends) → doubles your effective cap. **Free cheat code 2.0:** **DeepSeek V4.1 Flash Free** and **Hy4 Flash Free** are zero-retention/no-training and cost nothing — an unlimited floor after caps bind. **SubQ Savant 1.4 Free** is a 4M-context no-training lane but is retained/reviewed, not ZDR. (Beam Contributor now trains; HungerG Free and GLM-5.3-Flash Free are gone.)
 → [Full limits & burn-rate analysis](./analysis/04-limits-and-burn-rate.md)
 
 ### 5. Intelligence per dollar
 | Metric | Winner |
 |---|---|
-| AA points per limit-$ | **Muse Spark 1.3 Contributor — 41,124** (privacy caveat: trains) |
-| Best free (zero-retention/no-training) | **DeepSeek V4.1 Flash Free + Hy4 Flash Free + HungerG Free at $0/req** (GLM-5.3-Flash Free page-silent removed Nov 27) |
-| Best sustainable paid | **DeepSeek V4.1 Flash — 14,925 pts/$** (AA 32 — the served 1017 checkpoint; catalog SKU “DeepSeek V4.1 Flash 1017”), **46,642 measured req/mo** |
-| Best paid quality/value | **MiniMax M3.1 Flash — 7,112 pts/$**, AA 29, 4,905 measured req/mo |
-| Best premium capacity | **Gemini 4 Argon — 1,447 pts/$**, AA 51, 851 measured req/mo, **55-day retention** |
-| Highest intelligence on Go | **Gemini 4 Argon — AA 51**; K3.1 Pro #2 at 47 (588 pts/$, 188 req/mo) |
-| Worst value on Go | Grok 4.7 (304 pts/$), Kimi K3 (172) — ~130–152 req/mo |
+| AA points per limit-$ | **Muse Spark 1.3 Contributor — 40,430** (privacy caveat: trains) |
+| Best free (zero-retention/no-training) | **DeepSeek V4.1 Flash Free + Hy4 Flash Free at $0/req**; **SubQ Savant 1.4 Free** is no-training but retained |
+| Best sustainable paid | **DeepSeek V4.1 Flash — 14,522 pts/$** (AA 32 — the served 1017 checkpoint), **45,382 measured req/mo** |
+| Best paid quality/value | **MiniMax M4 — 2,981 pts/$**, AA 47, **~951 measured req/mo**; M3.1 Flash is the cheap-volume pick (6,961 pts/$, AA 29, 4,801/mo) |
+| Best premium capacity | **MiniMax M4 — ~951 req/mo**, AA 47, $15 cap; K3.1 Pro ~739/mo at the $60 cap |
+| Highest intelligence on Go | **Gemini 4 Argon — AA 51** (709 pts/$, **~209 req/mo**, 55-day retention); K3.1 Pro / M4 #2 at 47 |
+| Worst value on Go | Grok 4.7 (298 pts/$), Kimi K3 (169) — ~128–149 req/mo |
 
 *(All AA = v5.0.2; pts/$ = AA ÷ measured-profile $/req. The old v4.3.2/v5.0.1 figures are kept as labeled history in [05](./analysis/05-intelligence-per-dollar.md).)*
 
-**The cheap tier is re-derived:** Step 5 / M3.1 Flash = 29, Q3.8 Flash drops to the 28-tier (with GLM-5.3-Flash / GPT 6 Luna), MiMo-Flash = 27 — within ±3 pts = measurement noise. Pick on capacity/price/speed/privacy, not AA. Above that, the jump from DeepSeek (32) to the 35–47 tier (Hy4 GA / Grok / Haiku / Qwen4 Max / K3.1 Pro) costs **≈1.6–54× per request**. The two big exceptions: **Argon** (+19 AA over DeepSeek, 851 req/mo, 55-day retention) and the **free floor** (DS + Hy4-flash + HungerG at $0). Beyond Go, Claude Fable 5.2 leads the board at **65** (Vals Nov-21 70.06% #1) with **GPT-6.2 Astra 62** as the new #2 and **Neon 62 frontier entry**, and Claude Opus 5.5 is **AA 59** — for must-not-fail work only.
+**The cheap tier changed shape:** **Step 5 was re-released on Nov 30 and re-scored 40** — it left the cheap tier. MiniMax M3.1 Flash = 29; Qwen3.8 Flash / GLM-5.3-Flash / GPT 6 Luna = 28; MiMo-Flash = 27 — within ±3 pts = measurement noise. Pick on capacity/price/speed/privacy, not AA. Above that, the jump from DeepSeek (32) to the 35–47 tier costs **≈1.3–53× per request**. The big exceptions: **MiniMax M4** (+15 AA, ~951 req/mo, $15 cap), **Argon** (+19 AA, ~209 req/mo, 55-day retention), **K3.1 Pro** (+15 AA, ~739 req/mo, 0-day), and the **free floor** (DS + Hy4 Flash Free at $0; SubQ no-training but retained). Beyond Go, Claude Fable 5.2 leads at **65** (Vals Dec 3 70.06% #1) with **Gemini 4 Neon 62** and **GPT-6.2 Astra 62**; Claude Opus 5.5 is **AA 59** — must-not-fail only.
 → [Full value & tier analysis](./analysis/05-intelligence-per-dollar.md)
 
 ### 6. Tier structure ("pay more for a jump")
 | Tier | Models | Verdict |
 |---|---|---|
-| **T0 Free** | **DeepSeek V4.1 Flash Free, Hy4 Flash Free (both zero-retention), HungerG Free (no training)**, Beam Free, Flint 40B (may train), MiMo-Flash Free, Nemotron free, Big Pickle | Unlimited-ish while windows last; the free floor can carry real work |
-| **T1 Workhorses** | DeepSeek V4.1 Flash, MiMo-V2.6-Flash, **MiniMax M3.1 Flash**, **GLM-5.3 ($200 cap, 20× — bulk AA-32 lane)**, GLM-5.3-Flash, Muse Spark*, LongCat-2.5 paid, Hy3, Qwen3.8 Flash, Claude Haiku 5.5, Step 5 ($15) | Drive 90% of work here. *Muse trains on data |
-| **T2 Premium $15–30** | MiMo-V2.6-Pro, **Gemini 4 Argon ($30, 55-day)**, GPT 6 Luna, GPT 5.6 Luna, Hy4 preview | Best quality/call: planning (non-client), hard debug, OCR verify |
-| **T3 Rations $15** | **Kimi K3.1 Pro (47, privacy-safe)**, Kimi K3, Qwen3.8 Max, Grok 4.7 | 1–5 big tasks/week each; the hard 5% |
-| **T4 Beyond Go** | Claude Fable 5.2 (65, board leader, Vals Nov-21 70.06% #1) + Neon 62 frontier entry, **GPT-6.2 Astra (62, new #2)**, Opus 5.5 (59), GPT-6 Astra (57, earlier), Muse Wonder Full (50) | Copilot/Zen; must-not-fail only |
+| **T0 Free** | **DeepSeek V4.1 Flash Free, Hy4 Flash Free (both zero-retention), SubQ Savant 1.4 Free (no training, retained)**, Beam Contributor (trains), Iceman (trains), Flint 40B (may train), MiMo-Flash Free, Nemotron free, Big Pickle | Unlimited-ish while windows last; only the zero-retention lanes can carry real work |
+| **T1 Workhorses** | DeepSeek V4.1 Flash, **MiniMax M4**, MiMo-V2.6-Flash, **MiniMax M3.1 Flash**, **GLM-5.3 ($200 cap, 20× — bulk AA-32 lane)**, GLM-5.3-Flash, Muse Spark*, LongCat-2.5 paid, Hy3, Qwen3.8 Flash, Claude Haiku 5.5, Step 5 (AA 40), Hy4 GA, Hy4 flash | Drive 90% of work here. *Muse trains on data |
+| **T2 Premium** | MiMo-V2.6-Pro, **Gemini 4 Argon ($15 cap, 55-day, ~209/mo)**, **Kimi K3.1 Pro ($60 cap, ~739/mo)**, **GLM-5.4**, Qwen4 Max, GPT 6 Luna, GPT 5.6 Luna, Hy4 preview | Best quality/call: planning (non-client), hard debug, OCR verify |
+| **T3 Rations** | Kimi K3, Qwen3.8 Max, Grok 4.7, GLM-5.3 (bulk) | The hard 5% where a specific strength matters |
+| **T4 Beyond Go** | Claude Fable 5.2 (65, board leader, Vals Dec 3 70.06% #1) + Neon 62 frontier entry, **GPT-6.2 Astra (62, new #2)**, Opus 5.5 (59), GPT-6 Astra (57, earlier), Muse Wonder Full (50) | Copilot/Zen; must-not-fail only |
 
-**Go Plus ($40):** 2×–8× limits (GLM-5.3 now 2× at $200→$400). Great for the $15 rations (4×), Argon ($30→$120), M3.1 Flash ($20→$80); decent for DeepSeek V4.1 Flash (2×, $100→$200); poor for MiMo-Flash/Muse Spark (2×). **Go Teams ($20/member, 2-member minimum — $40/mo; the second seat covers the next member at no extra charge)** just adds $5 per model cap per member (Extra Usage on by default). For a DeepSeek-heavy workflow, **Go + $30 Zen overflow beats Go Plus**.
+**Go Plus ($40):** 2×–8× limits. Great for the $15 rations (4×: Argon $15→$60, M4 $15→$60, GLM-5.4 $15→$60, Step 5 $15→$60), K3.1 Pro ($60→$120, 2×), M3.1 Flash ($20→$80, 4×); decent for DeepSeek V4.1 Flash (2×, $100→$200); poor for MiMo-Flash/Muse Spark (2×). **Go Teams ($20/member, 2-member minimum — $40/mo; the second seat covers the next member at no extra charge)** adds $5 per model cap per member (Extra Usage on by default). For a DeepSeek-heavy workflow, **Go + $30 Zen overflow beats Go Plus**.
 
 ### 7. Go vs going direct
-Go's per-token prices are essentially the **same as direct** for almost every model. What $10 buys is **one shared allowance with per-model normalization** — each model's $15–$200 limit is **solo-usage coverage** (a 1.5×–20× multiplier vs the $10 price: 20× = solo GLM-5.3 coverage, 10× = solo DeepSeek coverage), and mixing models draws from the same pool proportionally — the pools are **not** additive. **Go wins** when your usage concentrates on a high-multiplier lane (GLM-5.3 20×, DeepSeek 10×, MiMo-Flash/GLM-Flash/Hy4 GA 6×); **direct or a specialist plan wins** below the single-model break-even or when you need provider features. Break-even at the Nov 27 measured profile: **K3.1 Pro 125 req/mo · Argon 284 · GLM-5.3 161 · Step 5 382 · Grok 87 · M3.1 Flash 2,452 · DeepSeek 4,664** (be = 10/new-$/req). → [Full per-model break-even](./analysis/12-opencode-vs-direct.md)
+Go's per-token prices are essentially the **same as direct** for almost every model. What $10 buys is **one shared allowance with per-model normalization** — each model's $15–$200 limit is **solo-usage coverage** (a 1.5×–20× multiplier vs the $10 price: 20× = solo GLM-5.3 coverage, 10× = solo DeepSeek coverage), and mixing models draws from the same pool proportionally — the pools are **not** additive. **Go wins** when your usage concentrates on a high-multiplier lane (GLM-5.3 20×, DeepSeek 10×, MiMo-Flash/GLM-Flash/Hy4 GA 6×); **direct or a specialist plan wins** below the single-model break-even or when you need provider features. Break-even at the Dec 6 measured profile: **K3.1 Pro 123 req/mo · Argon 139 · MiniMax M4 634 · Qwen4 Max 295 · GLM-5.4 158 · GLM-5.3 158 · Step 5 374 · Grok 85 · M3.1 Flash 2,400 · DeepSeek 4,538** (be = 10/$/req). → [Full per-model break-even](./analysis/12-opencode-vs-direct.md)
 
 ### 8. India availability — and the best-value plans
-**OpenCode Go is the only plan with documented UPI** (pay with credit supported), no phone gate, and API-31 / docs-30 models behind one key — the clear India-first buy. **StepFun Step Plan** is the raw-value wildcard (verify credits), **Z.ai Lite** the GLM second-pool play (Go's $200/20× cap leads), **Xiaomi Lite** the cheap MiMo entry, **Kimi Code** the K3.1 Pro subscription, **MiniMax M Plan** the opaque one. **Alibaba Token Plan (Singapore-only) and Meta Muse Code (US-first) are blocked from India.** → [India matrix](./analysis/14-india-availability.md) · [Best-value plan ranking](./analysis/13-best-value-coding-plans.md)
+**OpenCode Go is the only plan with documented UPI** (pay with credit supported), no phone gate, and API-32 / docs-32 models behind one key — the clear India-first buy. **StepFun Step Plan** is the raw-value wildcard (verify credits), **Z.ai Lite** the GLM second-pool play (Go's $200/20× cap leads), **Xiaomi Lite** the cheap MiMo entry, **Kimi Code** the K3.1 Pro subscription, **MiniMax M Plan** the opaque one. **Alibaba Token Plan (Singapore-only) and Meta Muse Code (US-first) are blocked from India.** → [India matrix](./analysis/14-india-availability.md) · [Best-value plan ranking](./analysis/13-best-value-coding-plans.md)
 
 | # | Plan | Price | Req/mo, measured profile (verified model) | India |
 |---|---|---|---|---|
-| 1 | **OpenCode Go** | **$10** | 188 K3.1 Pro · 851 Argon · 4,905 M3.1 Flash · 3,227 GLM-5.3 · **46,642** DeepSeek | 🟢 **UPI** |
+| 1 | **OpenCode Go** | **$10** | 739 K3.1 Pro · 209 Argon · 951 MiniMax M4 · 443 Qwen4 Max · 237 GLM-5.4 · 3,155 GLM-5.3 · **45,382** DeepSeek | 🟢 **UPI** |
 | 2 | StepFun Step Plan Pro | $29 | ~45,000 Step 5 *if credit math holds* | 🟢 Stripe |
 | 3 | Z.ai GLM Coding Plan Lite | $18 | 1,319 GLM-5.3 peak / 2,639 off-peak | 🟢 Card/PayPal |
 | 4 | Xiaomi MiMo Token Plan Lite | $6 | 3,173 Flash / 1,218 Pro | 🟢 Overseas email + Waffo |
@@ -133,25 +136,25 @@ Go's per-token prices are essentially the **same as direct** for almost every mo
 ## The recommended setup
 
 ```jsonc
-// OpenCode v2.4.2 (this machine runs v2.4.1; OmO 5.1.84; dual-host PAUSED). The same model IDs work on v1.19.6.
+// OpenCode v2.4.5 (this machine runs v2.4.5; OmO 5.1.99; dual-host PAUSED). The same model IDs work on v1.19.6.
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode-go/deepseek-v4.1-flash",
   "small_model": "opencode-go/mimo-v2.6-flash",
   "agent": {
-    "plan":    { "model": "opencode-go/gemini-4-argon" },    // 55-day retention — non-client only; or kimi-k3.1-pro for the 1M-ctx marathon lane (AA 47)
+    "plan":    { "model": "opencode-go/gemini-4-argon" },    // 55-day retention, ~209 req/mo — non-client only; or kimi-k3.1-pro (AA 47, ~739/mo, 0-day)
     "explore": { "model": "opencode-go/claude-haiku-5-5" },  // free lane alt: opencode/hy4-flash-free
     "build":   { "model": "opencode-go/deepseek-v4.1-flash" },
-    "value":   { "model": "opencode-go/minimax-m3.1-flash" }
+    "value":   { "model": "opencode-go/minimax-m4" }
   }
 }
 ```
 
 **India settings:** pay Go/Plus with **UPI** (card/Link/Alipay/WeChat also listed; top-ups add 4.6% + $0.31). In Go's model settings set **DeepSeek → Regions = Global** (the default allowed regions are Europe & US). Enable **"Allow paid endpoints that train on request data"** only for Muse Spark on non-client work — leave it off everywhere else.
 
-Free-tier routing note: `opencode/deepseek-v4.1-flash-free` and `opencode/hy4-flash-free` (+HungerG Free) are zero-retention/no-training free models that keep working after Go limits — use them as the bulk/free floor. (GLM-5.3-Flash Free page-silent removed Nov 27; MiniMax M3.1 Flash Free was deprecated Nov 17.)
+Free-tier routing note: `opencode/deepseek-v4.1-flash-free` and `opencode/hy4-flash-free` are zero-retention/no-training free models that keep working after Go limits — use them as the bulk/free floor. `opencode/subq-savant-1.4-free` adds a 4M-token context but is retained/reviewed, not ZDR. (Beam Contributor now trains; HungerG Free and GLM-5.3-Flash Free are gone.)
 
-Escalate per task: `Kimi K3.1 Pro` (hardest 5%, privacy-safe) · `Qwen3.8 Max` (visual QA) · `Gemini 4 Argon` (planning/agentic non-client work, 55-day retention) · `GLM-5.3` (bulk AA-32 lane, 20×) · `Muse Spark 1.3` (design/general, non-client) · `MiMo-V2.6-Pro` (hard reasoning, cheap) · Copilot `Opus 5.5` / `GPT-6.2 Astra` (must-not-fail).
+Escalate per task: `MiniMax M4` (premium value, AA 47) · `Kimi K3.1 Pro` (hardest 5%, privacy-safe, 1M ctx) · `Qwen3.8 Max` (visual QA) · `Gemini 4 Argon` (planning/agentic non-client work, 55-day retention, ~209/mo) · `GLM-5.3` (bulk AA-32 lane, 20×) · `Muse Spark 1.3` (design/general, non-client) · `MiMo-V2.6-Pro` (hard reasoning, cheap) · Copilot `Opus 5.5` / `GPT-6.2 Astra` (must-not-fail).
 → [Full configs + workflow](./analysis/07-recommended-config.md)
 
 ---
@@ -182,7 +185,20 @@ Escalate per task: `Kimi K3.1 Pro` (hardest 5%, privacy-safe) · `Qwen3.8 Max` (
 
 ---
 
-## New: Nov 27 refresh — AA v5.0.2, 38,901-req re-pull, roster deltas, new period
+## New: Dec 6 refresh — MiniMax M4, K3.1 Pro $60, Argon $15, Step 5 40, usage re-pull
+
+- **Usage re-pulled (Dec 6, window Nov 6–Dec 6): 38,541 requests / $81.34 list / 30d** (DeepSeek 35,884 / $79.07; Muse Spark 2,596 / $2.26; GPT-6 Luna 61). **DS $0.002204/req pinned at 35.2% peak → 45,382 req/mo**; fleet triple **3,272 input / 816 output+reasoning / 212,380 cache-read**. **Period Nov 24→Dec 24: meter 13.0% ($7.81/$60), weekly 12.6% ($3.78/$30), 5h 0.2% ($0.02/$12); MTD 5,041/$12.71.** Single account. Local supplement (this box only, not mixed in): 849 Go DeepSeek + 69 free DeepSeek requests.
+- **MiniMax M4 joined Go (Dec 3): AA 47, $0.80/$3.10/$0.05, $15 cap → ~951 measured req/mo, 2,981 pts/$, Vals 61.65%.** 2.7T/66B active, 1M ctx, 150 tok/s, 63.3s TFAAT. It ties K3.1 Pro on AA and gives ~4.5× Argon’s capacity — the new premium value anchor.
+- **GLM-5.4 joined Go (Dec 3): AA 42, $1.40/$4.40/$0.26, $15 cap → ~237 req/mo.** 1M ctx, text/image/video; capacity-poor next to Qwen4 Max (AA 43, ~443/mo), so it is a niche pick, not a driver.
+- **Kimi K3.1 Pro cap $15 → $60** — the console and API now agree; the old contradiction is resolved. At $0.08119/req (frozen 12,004 cache-write) → **~739 req/mo**, 579 pts/$, break-even 123.
+- **Argon’s 50%-off promo ended Nov 30:** list $4/$20/$0.20 at a **$15 cap** → **~209 req/mo** (was 851 at $2/$10 and $30). It remains the AA 51 ceiling and Vals #1 on Go (67.37%, #6 overall), but it is now a low-capacity luxury lane.
+- **Step 5 re-released Nov 30 and re-scored AA 40** (was 29): 1M ctx + vision, 117 tok/s, $1.48/AA task, $15 cap → ~562 req/mo. The API now marks the SKU proprietary — re-verify the old open-weights claim.
+- **Roster 32:** +SubQ Savant 1.4 Free (Dec 6 beta; 4M ctx; no training but retained), +Beam Contributor (Dec 1; replaces Beam Free and **now trains**), Hy4 flash free→paid ($100 cap, AA 24, 91k req/mo); **−Kimi K2.7 Code (Dec 1), −HungerG Free (page-silent)**.
+- **Vals Dec 3:** Fable 5.2 **70.06% #1**; Neon 69.23%; GPT-6.2 Astra 66.36%; Wonder Full 64.67%; Qwen4 Max **61.66%**; MiniMax M4 **61.65%**; K3.1 Pro **60.88%**; DS 59.66%; GLM-5.3 58.40%; Hy4 57.87%; Step 5 53.06%; Beam 41.60%. Argon 67.37% (#6 of 45).
+- **Telemetry (week to Dec 6):** DeepSeek **187T** (+2%), Hy4 flash **19T** (−74% after going paid), seaglass-alpha 5.8T (+291%), Muse Spark 4.1T (−10%), GLM-5.3-Flash 3.6T (−9%), MiMo-Flash 3.1T (+12%), Beam 2.5T (−51%), iceman 2.4T (+32%), GLM-5.3 2T (−30%), **SubQ 1.4T (new)**.
+- **Tooling:** OpenCode **v2.4.5** (Dec 4; machine now v2.4.5), OmO **5.1.99** (Dec 5, senpi 2026.12.5), v1 **1.19.6**; dual-host PR #9391 still open (updated Nov 19) — paused.
+
+## Nov 27 refresh (history — superseded Dec 6) — AA v5.0.2, 38,901-req re-pull, roster deltas, new period
 
 - **Usage re-pulled (Nov 27, window Oct 28–Nov 27): 38,901 requests / $78.31 list / 30d** (DS $0.002144/req pinned at 33.2% peak → **46,642 req/mo**; fleet triple 3,250/800/207,357; write 5k/req except Kimi K3.1 Pro frozen 12,004 + GPT 6 Luna frozen 3,248). **Nov 26 peak-heavy watch** (keep daily blends separate). **New period Nov 24→Dec 24: meter 3.62% ($2.17/$60, resets Dec 24), MTD 1,096/$3.54, single account.** Meter-bug **anomalyco/opencode#43032 CLOSED not-planned** — old "flagged" wording is closed-unresolved history.
 - **AA v5.0.1→v5.0.2** (Nov 24 re-baseline): Argon 50→**51**, K3.1 Pro 46→**47**, Haiku 36→**37**, DS 33→**32** (catalog SKU still DeepSeek V4.1 Flash 1017), Q3.8 Flash 29→**28**; **Neon 62** frontier entry. Vals **Nov-21 repriced full set (Fable 5.2 70.06% #1)**. TB v4.1: **DS 38.5%, Hy4 37.9%, GLM-Flash 37.0%**.
@@ -271,17 +287,17 @@ Escalate per task: `Kimi K3.1 Pro` (hardest 5%, privacy-safe) · `Qwen3.8 Max` (
 
 ## Method (short)
 
-- **Three waves of parallel web-research agents** (roster/benchmarks/value; OmO/v1-v2/plugins/power-ups; then India availability, Go-vs-direct, and plan value) plus vendor docs, billing pages and leaderboards fetched directly. Benchmark data is the **Oct 25** pass **re-based to AA v5.0.2 on Nov 27** (value math re-run on provider-side usage logs, window Oct 28–Nov 27); live docs (roster, caps, prices, privacy, restricted-model settings, tooling versions) were re-verified **Nov 27**.
+- **Three waves of parallel web-research agents** (roster/benchmarks/value; OmO/v1-v2/plugins/power-ups; then India availability, Go-vs-direct, and plan value) plus vendor docs, billing pages and leaderboards fetched directly. Benchmark data is the **Oct 25** pass plus **Dec 3 Vals / AA v5.0.2** updates (value math re-run on provider-side usage logs, window Nov 6–Dec 6); live docs (roster, caps, prices, privacy, restricted-model settings, tooling versions) were re-verified **Dec 6**.
 - **Local calibration:** aggregate token/cost stats were computed from the local OpenCode session database (no session content, no client data). This is what makes the limit math real rather than hand-wavy.
 - **Cross-checks:** every crucial number has a source URL; vendor claims are marked vs independent runs; benchmark version/harness caveats are explicit. 🟢 official · 🟡 proxy/partial · 🔴 vendor-only.
 - **Privacy:** no client names, no PHI, no session content in this repo. Only aggregate usage numbers.
 
 ## Caveats
 
-- Everything is a **snapshot** (Oct 1, 2026; roster/caps/tooling/**AA re-based** **Nov 17**, earlier benchmark passes Oct 25). Model rosters, prices and limits changed ~weekly in Sep–Nov 2026.
-- The **local calibration data is still the Sep 15 – Oct 1 history** (primary machine's v1 DB); the Oct 25 v2 DB is a consistency check (8.2k / 1.25k / 153k per request), not a new baseline. Capacity math uses the **provider-side Nov 27 triple (3,250/800/207,357)** as primary, frozen heavy mix as labeled history.
-- AA Intelligence Index is **v5.0.2** in this repo's headlines (re-based Nov 27, 2026); legacy **v4.3.2** figures are labeled "(retired scale)" and v5.0.1 kept as labeled history. Vals is **v2.2 (Nov-21 repriced: Fable 5.2 70.06% #1)**. Scores from different generations are not comparable.
+- Everything is a **snapshot** (Dec 6, 2026; AA v5.0.2; Vals Dec 3). Model rosters, prices and limits changed ~weekly in Sep–Dec 2026.
+- The **local calibration data is still the Sep 15 – Oct 1 history** (primary machine's v1 DB); the Oct 25 v2 DB is a consistency check. Capacity math uses the **provider-side Dec 6 triple (3,272/816/212,380)** as primary; the frozen heavy mix is labeled history. The local machine is only ~2.4% of the account’s Go requests, so provider-side totals are the basis; local non-Go usage is reported separately.
+- AA Intelligence Index is **v5.0.2** in this repo's headlines (re-based Nov 24, 2026); legacy **v4.3.2** figures are labeled "(retired scale)" and v5.0.1 kept as labeled history. Vals is **v2.2 (Dec 3 board: Fable 5.2 70.06% #1)**. Scores from different generations are not comparable.
 - Vendor benchmarks are self-reported; independent coverage gaps remain (METR/Epoch have almost no Go-model data; K3.1 Pro has no Design Arena/OSWorld entry yet).
 - Limits math uses **your** token profile; a lighter user gets several× more requests per cap.
-- Data policies change; re-verify before sending client/PHI data. **Nov 27:** Argon is 55-day retained (worst on roster); Muse Spark Contributor **and Iceman Contributor Free (+Tidepool/Seaglass)** train; Grok 4.7 is 30-day retention; DeepSeek ZDR is renewed monthly (**through Dec 31, 2026**). Free floor: DS + Hy4-flash + HungerG (GLM-5.3-Flash Free page-silent removed; LongCat free→paid).
+- Data policies change; re-verify before sending client/PHI data. **Dec 6:** Argon is 55-day retained (worst on roster); Muse Spark Contributor, **Beam Contributor**, and Iceman Contributor Free (+Tidepool/Seaglass) train; **SubQ is no-training but retained/reviewed**; Grok 4.7 is 30-day retention; DeepSeek ZDR is renewed monthly (**through Dec 31, 2026**). Free floor: DS Free + Hy4 Flash Free (ZDR); LongCat is paid.
 - India verdicts mix official docs (🟢) and community/third-party evidence (🟡). Payment methods and regional availability can change at checkout — use the 2-minute checklist in `14` before paying.

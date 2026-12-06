@@ -1,6 +1,6 @@
 # 14 — India Availability: Every Recommended Plan vs Signup, Phone & Payment
 
-> **Snapshot: October 25, 2026; AA figures re-baselined November 17, 2026 (v5.0.1).** Scope: the plans recommended in [12](./12-opencode-vs-direct.md) and [13](./13-best-value-coding-plans.md), plus the direct APIs behind the Go roster. **Nov 17: AA v5.0.1 re-baseline applied** — AA scores and capacities below are v5.0.1 / measured profile (heavy mix in parentheses) where noted.
+> **Snapshot: October 25, 2026; re-verified December 6, 2026 (AA v5.0.2).** Scope: the plans recommended in [12](./12-opencode-vs-direct.md) and [13](./13-best-value-coding-plans.md), plus the direct APIs behind the Go roster. **Dec 6 re-verification:** the live Console account shows **paymentMethodKind `upi`, renewalCurrency `INR`**, period Nov 24–Dec 24 — the India payment path still works. Roster is **32 Go models**; the **MiniMax M4 / GLM-5.4 / SubQ** additions and **K3.1 Pro $60 / Argon $15** cap changes do not alter any India verdict. **AA v5.0.2** scores/capacities below; older v5.0.1 figures are history.
 >
 > **Definition used here — "works in India" means all four gates pass:**
 > 1. you can create an account with an Indian identity (country/region selectable);
@@ -18,7 +18,7 @@
 
 | Rank | Plan | India verdict | Why |
 |---|---|---|---|
-| **1** | **OpenCode Go — $10/mo** (Plus $40) | 🟢 **Available, cleanest path** | No phone verification; Stripe checkout with **UPI**, card, Link, Alipay, WeChat Pay (pay with credit supported); **API-31 / docs-30 models behind one key (console-32-stale)**; free zero-retention floor (DS + Hy4-flash + HungerG) as the floor. |
+| **1** | **OpenCode Go — $10/mo** (Plus $40) | 🟢 **Available, cleanest path** | No phone verification; Stripe checkout with **UPI**, card, Link, Alipay, WeChat Pay (pay with credit supported); **API-32 / docs-32 models behind one key**; free zero-retention floor (DS Free + Hy4 Flash Free) plus SubQ (no training, retained). |
 | **2** | **StepFun Step Plan — $6.99–$99** | 🟢 **Available** | Email signup, Stripe/account balance, no phone gate. The published credit conversion makes it the raw-value outlier — **verify consumption in the console before relying on it**. |
 | **3** | **Z.ai GLM Coding Plan — $18/$80/$168** | 🟢 **Available** | Bank card or PayPal, no phone gate, OpenCode officially supported. Best value if you specifically want GLM-5.3. |
 | **4** | **Xiaomi MiMo Token Plan — $6–$100** | 🟢 **Available via the overseas path** | Overseas email/Google/Facebook registration; **no Chinese phone needed**; Waffo USD checkout (Apple Pay/Google Pay/card). Roughly list-price parity with Go. |
@@ -27,7 +27,7 @@
 | — | **Alibaba Token Plan** | 🔴 **Blocked** | Singapore-only; India is not selectable as country/region; the phone country must match the selected region. Use Qwen through Go or OpenRouter instead. |
 | — | **Meta Muse Code** | 🔴 **Blocked** | US-first rollout; no India availability announced as of Oct 2026. Muse Spark is still reachable **through Go**, with the Contributor-training caveat. |
 
-**If you buy exactly one thing: OpenCode Go at $10.** It is the only plan where an Indian resident can pay by UPI, get 30+ models (API-31/docs-30), and keep working on free models after the caps. Everything else is a specialist add-on.
+**If you buy exactly one thing: OpenCode Go at $10.** It is the only plan where an Indian resident can pay by UPI, get 32 models (API-32/docs-32), and keep working on free models after the caps. Everything else is a specialist add-on.
 
 ---
 
@@ -35,7 +35,7 @@
 
 | Plan / price | Signup from India | Phone / identity | Payment | Models & access | Verdict |
 |---|---|---|---|---|---|
-| **OpenCode Go** $10/mo · **Plus** $40/mo | 🟢 Email/GitHub; no country gate documented | 🟢 **None** | 🟢 **Card, Link, Alipay, UPI, WeChat Pay** (Stripe); top-ups add **4.6% + $0.31** | 🟢 API-31/docs-30 Go models + Zen + free models. **DeepSeek needs Regions = Global**; Muse needs “Allow paid endpoints that train on request data”; Beam regional exclusions **do not include India** | **#1 — buy this first** |
+| **OpenCode Go** $10/mo · **Plus** $40/mo | 🟢 Email/GitHub; no country gate documented | 🟢 **None** | 🟢 **Card, Link, Alipay, UPI, WeChat Pay** (Stripe); top-ups add **4.6% + $0.31** | 🟢 API-32/docs-32 Go models + Zen + free models. **DeepSeek needs Regions = Global**; Muse needs “Allow paid endpoints that train on request data”; Beam regional exclusions **do not include India** | **#1 — buy this first** |
 | **Z.ai GLM Coding Plan** Lite $18 · Pro $80 · Max $168 (annual −30%) | 🟢 Email; global | 🟢 None documented | 🟢 **Bank card / PayPal** ([usage policy](https://docs.z.ai/devpack/usage-policy)); UPI not documented | 🟢 GLM-5.3, GLM-5.3-Flash; OpenCode listed as supported; off-peak 50% (peak Mon–Fri 14:00–18:00 SGT) | **#3 — best GLM-only value** |
 | **StepFun Step Plan** Mini $6.99 · Plus $9.99 · Pro $29 · Max $99 | 🟢 Email; global platform | 🟢 None documented | 🟢 **Stripe or account balance** | 🟢 Step 5 / Step 3.7 Flash / Step 3.5 Flash; OpenCode-compatible; monthly credits | **#2 — value wildcard; verify credits** |
 | **Xiaomi MiMo Token Plan** Lite $6 · Standard $16 · Pro $50 · Max $100 (annual −12%) | 🟢 **Overseas email, Google or Facebook**; no Chinese phone | 🟢 Email is the security identifier; overseas real-name not required | 🟢 **Waffo USD checkout** — Apple Pay, Google Pay, credit/debit cards ([FAQ](https://mimo.mi.com/docs/en-US/quick-start/faq/payment)) | 🟢 MiMo-V2.6 Pro/Flash; OpenCode supported; overseas **Base URL + key are separate** from China | **#4 — cheap MiMo entry; no invoice overseas** |
@@ -100,7 +100,7 @@ Most AI plans let you pick India and proceed. Two do not:
 - **OpenCode** serves all Go models through its own gateway (US-hosted). Two models need a setting changed:
   - **DeepSeek V4.1 Flash / V4 Pro:** set **Regions = Global** in the Go model settings. The default allowed regions are **Europe & United States**, so DeepSeek can appear “blocked” until you change it.
   - **Muse Spark 1.3/1.2 Contributor:** enable **“Allow paid endpoints that train on request data.”** Only do this on non-client, non-sensitive work.
-  - **Beam Free:** the regional exclusion list (Angola, Belarus, Cambodia, China/HK/Macau, Cuba, DRC, Equatorial Guinea, Iran, Iraq, Laos, Libya, Nigeria, North Korea, Russia, Syria, Turkmenistan, Uzbekistan, Venezuela, Crimea/Donetsk/Luhansk) **does not include India**.
+  - **Beam Contributor:** the regional exclusion list (Angola, Belarus, Cambodia, China/HK/Macau, Cuba, DRC, Equatorial Guinea, Iran, Iraq, Laos, Libya, Nigeria, North Korea, Russia, Syria, Turkmenistan, Uzbekistan, Venezuela, Crimea/Donetsk/Luhansk) **does not include India**.
 - **Gemini API:** India is explicitly listed in Google’s available regions (updated Oct 22, 2026).
 - **xAI:** the global endpoint (`https://api.x.ai`) is the default; no India restriction documented.
 - **Alibaba/Qwen:** the models are reachable through Go/OpenRouter even though the Token Plan is not sold to India.
@@ -111,11 +111,11 @@ Most AI plans let you pick India and proceed. Two do not:
 
 ### If you want one subscription
 **OpenCode Go — $10/mo.** Pay by UPI. Set DeepSeek to Regions=Global. Use:
-- `deepseek-v4.1-flash` as the daily driver (46,642 req/mo measured / 32,258 heavy; $0.002144/req pinned),
-- `minimax-m3.1-flash` as the cheap quality step-up (4,905 req/mo measured / 4,975 heavy, AA 29),
-- `kimi-k3.1-pro` for the hard 5% (188 req/mo measured / 269 heavy, AA 47),
-- `gemini-4-argon` for planning on non-client work (851 req/mo measured / 728 heavy, AA 51 — the AA ceiling — now **55-day retained, worst on the roster**),
-- the free twins `deepseek-v4.1-flash-free` / `glm-5.3-flash-free` when a cap binds.
+- `deepseek-v4.1-flash` as the daily driver (45,382 req/mo measured / 32,607 heavy; $0.002204/req pinned),
+- `minimax-m4` as the premium value (951 req/mo measured / 885 heavy, AA 47) or `minimax-m3.1-flash` as the cheap step-up (4,801 req/mo measured / 4,975 heavy, AA 29),
+- `kimi-k3.1-pro` for the hard 5% (739 req/mo measured / 752 heavy, AA 47, $60 cap),
+- `gemini-4-argon` for planning on non-client work (209 req/mo measured / 182 heavy, AA 51 — the AA ceiling — now **55-day retained, worst on the roster**; the promo ended and the cap reset to $15),
+- the free twins `deepseek-v4.1-flash-free` / `hy4-flash-free` when a cap binds; `subq-savant-1.4-free` is no-training but retained.
 
 ### If you are GLM-first
 **Z.ai GLM Coding Plan Lite — $18/mo.** At the frozen profile that is ~1,319 GLM-5.3 requests/mo at peak (2,639 off-peak) vs Go's 3,720 (heavy mix; 3,331 measured) — **Go now leads at 0.56× the price**, so Lite is only a second pool or off-peak doubler. Card/PayPal. Keep Go for the non-GLM models.

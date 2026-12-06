@@ -1,9 +1,11 @@
 # 02 — Model Benchmark Dossier (Go Roster)
 
-> **Snapshot: October 1, 2026; refreshed October 13, 16, 25, November 17, 18 and 27, 2026 — full AA v5.0.2 re-baseline (Nov 24: TB4.1 rescore + FrontierCode regrade).** Nov 17 rebuilt §1 (v5.0.1 master table + v4.3.2 retired table for history); Nov 27 re-based §1/§2/§5 to **v5.0.2** (moves below).
+> **Snapshot: October 1, 2026; refreshed through December 6, 2026 — AA v5.0.2 (Nov 24: TB4.1 rescore + FrontierCode regrade); Dec 6 roster/Vals refresh.** Nov 17 rebuilt §1 (v5.0.1 master table + v4.3.2 retired table for history); Nov 27 re-based §1/§2/§5 to **v5.0.2** (moves below).
 > **Confidence legend:** 🟢 independent multi-source · 🟡 vendor + partial independent · 🔴 vendor-only / unverified. **Legacy** = retired upstream or removed from Go docs — still billed on Zen, but avoid for new work.
 >
-> 🆕 **Nov 27 — the new stuff (current):** **AA v5.0.1→v5.0.2** (Nov 24 re-baseline note: TB4.1 rescore + FrontierCode regrade) — moves: Argon 50→**51**, K3.1 Pro 46→**47**, Haiku 36→**37**, DS 33→**32** (catalog SKU still **DeepSeek V4.1 Flash 1017**), Q3.8 Flash 29→**28**; **Neon 62 frontier entry**. Vals Nov-21 repriced full set (**Fable 5.2 70.06% #1** — see §4). TB v4.1 board: **DS 38.5%, Hy4 37.9%, GLM-Flash 37.0%** (see §2).
+> 🆕 **Dec 6 — the new stuff (current):** AA v5.0.2 unchanged; new scores are **MiniMax M4 47**, **GLM-5.4 42**, **Step 5 40** (re-released Nov 30; was 29), **Hy4 flash 24**; **SubQ Savant 1.4 Free** is unmeasured. **Argon 51** is still the ceiling; K3.1 Pro and M4 are #2 at 47. **Vals Dec 3:** Fable 5.2 **70.06% #1**; Neon 69.23%; GPT-6.2 Astra 66.36%; Wonder Full 64.67%; Qwen4 Max **61.66%**; MiniMax M4 **61.65%**; K3.1 Pro **60.88%**; DS **59.66%**; GLM-5.3 **58.40%**; Hy4 **57.87%**; Step 5 **53.06%**; Beam **41.60%**. Argon’s own page: **67.37% (#6 of 45)**.
+>
+> 🆕 **Nov 27 — history (superseded Dec 6):** AA v5.0.2 re-baseline (Argon 51, K3.1 Pro 47, Haiku 37, DS 32, Q3.8 Flash 28; Neon 62). Vals Dec 3: Fable 5.2 70.06% #1. TB v4.1: DS 38.5%, Hy4 37.9%, GLM-Flash 37.0%.
 > 🆕 **Nov 17 — history (superseded Nov 27):** **Gemini 4 Argon (AA 50)** was then the highest-intelligence model on Go; **Kimi K3.1 Pro (AA 46)** #2 and **Qwen4 Max (AA 43)** #3. **Claude Haiku 5.5 (36)** was the best cheap lab model; cheap tier (27–29) compressed into noise. *(Oct 25, history: K3.1 Pro and M3.1 Flash launched; Argon's privacy corrected to 0-day retention / not trained.)*
 
 **The single most important caveat:** benchmark scores are only comparable **within the same index version and harness** — and **AA v5.0.1 is not comparable with v4.3.2**. AA shipped **v5.0 on Oct 27, 2026** (added HLE-Diamond, Terminal-Bench-Science, FrontierCode-AA 2.0 and CritPt v2 Hard Subset; dropped GDPval-AA, SciCode, AA-LCR, HLE; four equal 25% categories; 9 evaluations) and the **v5.0.1 regrade went live Nov 3** (CritPt v2 grading-robustness fixes from the CritPt authors; all models regraded; nothing else changed vs v5.0). Same-model moves are large and non-uniform (K3.1 Pro 55.1→46, Argon 53→50), and the frontier moved ≈58→65 partly because of the **Nov 9 Fable 5.2 release** — a newer model, not a pure rescale. For cross-vintage comparison AA itself points to its separate **Progress Index v1** ("one capability scale"). Terminal-Bench 2.1 ≠ 3.0 ≠ 4.0, and every TB4.0 score swings by 10+ points depending on scaffold. v5 tasks are also heavier (median output 35k→59k tokens).
@@ -16,9 +18,11 @@ All Go-roster models with a v5.0.2 AA run are listed (Nov 24 re-baseline: TB4.1 
 
 | Model | AA Index v5.0.2 | Speed (tok/s) | TTFT (TFAAT) | AA $/task | Context | Vision | Notes |
 |---|---|---|---|---|---|---|---|
-| **Gemini 4 Argon** ✨ | **51** (high) 🟢 | 66.3 | 43.9s (=) | $4.97 | 1M | ✅ | No max effort on AA (High/Medium only); 50% off through Nov 30 |
-| **Kimi K3.1 Pro** | **47** (max) 🟢 | 31.0 | 3.92s (151.0s) | $3.68 | 1M | ✅ | Single variant @max |
-| **Qwen4 Max** ✨ | **43** (42.89) 🟢 | 54.4 | 5.28s (147.6s) | $3.27 | 984K | — | Rel Nov 16; AA changelog Nov 15 "43" |
+| **Gemini 4 Argon** ✨ | **51** (high) 🟢 | 66.3 | 43.9s (=) | $4.97 | 1M | ✅ | No max effort on AA (High/Medium only); promo ended Nov 30 → $4/$20 at a $15 cap (~209/mo) |
+| **Kimi K3.1 Pro** | **47** (max) 🟢 | 31.0 | 3.92s (151.0s) | $3.68 | 1M | ✅ | Single variant @max; $60 cap (~739/mo) |
+| **MiniMax M4** ✨ | **47** (max) 🟢 | 150 | 63.3s (=) | $1.74 | 1M | ✅ | Rel Dec 3; 2.7T/66B active; Vals 61.65%; $15 cap (~951/mo) |
+| **Qwen4 Max** ✨ | **43** (42.89) 🟢 | 54.4 | 5.28s (147.6s) | $3.27 | 984K | — | Rel Nov 16; $15 cap (~443/mo) |
+| **GLM-5.4** ✨ | **42** (max) 🟢 | 101 | 30.2s (=) | $5.08 | 1M | ✅ | Rel Dec 3; proprietary; $15 cap (~237/mo); not yet on Vals |
 | **Muse Spark 1.3 Contributor** | **37** (max; 36.62) 🟡 | 109.3 | 31.6s (=) | $2.39 | 1M | ✅ | ⚠ trains on data; AA prices **Meta's endpoint ($1.25/$4.25), NOT the Go Contributor SKU** |
 | **Claude Haiku 5.5** | **37** (max) 🟢 | 257.0 | 182.3s (=) | $0.41 | 1M | ✅ | Effort spread 36/35/30/25/19 (max→low) |
 | **Hy4 (GA)** | **35** (34.56) 🟢 | 95.6 | 2.89s (112.8s) | $1.03 | 1M | — | AA "Tencent Hy4"; rel Nov 3, results Nov 4; **AA has no separate Hy4-preview entry** |
@@ -27,16 +31,17 @@ All Go-roster models with a v5.0.2 AA run are listed (Nov 24 re-baseline: TB4.1 
 | **DeepSeek V4.1 Flash 1017** | **32** (max) 🟢 | 177.3 | 1.26s (40.0s) | $0.60 | 1M | ✅ | The catalog SKU is literally "DeepSeek V4.1 Flash 1017" — the 1017 checkpoint **is** the served product (AA 32 = what you get on v5.0.2); base (Sep-10) checkpoint unscored |
 | **GLM-5.3** (max) | **32** (31.65) 🟢 | 89.4 | 2.53s (59.5s) | $5.01 | 1M | ❌ | (Low) variant = 23 |
 | **MiMo-V2.6-Pro** | **30** (29.89) 🟢 | 54.4 | 4.06s (25.8s) | $0.26 | 1M | ✅ omni | |
-| **Step 5 Preview** | **29** (28.53) 🟢 | 133.2 | 0.87s (22.1s) | $2.35 | 1M | ✅ | |
+| **Step 5** ✨ | **40** (max) 🟢 | 117 | 27.9s (=) | $1.48 | 1M | ✅ | Re-released Nov 30; API marks it proprietary; $15 cap (~562/mo) |
 | **MiniMax M3.1 Flash** | **29** (29.06) 🟢 | 141.3 | 1.25s (46.3s) | $0.49 | 1M | ✅ | |
 | **Qwen3.8 Flash** | **28** 🟢 | 84.0 | 2.43s (59.9s) | $0.57 | 1M | ✅ | AA name "Qwen3.8-Flash-Next" — mapping inferred (same release date + price) |
 | **GLM-5.3-Flash** | **28** (27.8) 🟢 | 57.1 | 3.09s (78.6s) | $0.58 | 1M | ✅ (in) | |
 | **GPT 6 Luna** (max) | **28** (27.86) 🟢 | 102.6 | 68.3s (=) | $0.15 | 1.05M | ✅ | Spread 28/23/21/18/10/9 (max→low→non-reas) |
 | **MiMo-V2.6-Flash** | **27** (26.73) 🟢 | 42.9 | 5.20s (26.0s) | $0.13 | 1M | ✅ omni | |
 | **GPT 5.6 Luna** (max) | **24** (23.79) 🟢 | 105.0 | 49.5s (=) | $0.33 | 1.05M | ✅ | Other efforts unscored |
+| **Hy4 flash** ✨ | **24** 🟢 | — | 26.0s (=) | $0.0562 | 1M | ✅ | Moved to paid Nov 30; $100 cap (~91k/mo); cheapest AA task on Go |
 | **DeepSeek V4 Pro 0813** (legacy, max) | **23** (23.06) 🟢 | 94.9 | 2.69s (49.8s) | $1.77 | 1M | ❌ | (high)=21, (non-reas)=13 |
 | **MiniMax M3** | **19** (18.88) 🟢 | 112.5 | 1.48s (65.2s) | $1.29 | 1M | ✅ | |
-| **Beam Free** | **18** (17.73) 🟢 | 281.2 | 0.74s (7.7s) | $0.28 | 1M | ❌ text-only | AA "Beam 1.0"; AA prices the public API ($0.40/$1.20) — Go SKU is free |
+| **Beam Contributor** | **18** (17.73) 🟢 | 281.2 | 0.74s (7.7s) | $0.28 | 1M | ❌ text-only | AA "Beam 1.0"; Go SKU free but **now trains**; limited regions |
 | **Kimi K3** | **17** (low only; 17.42) 🟢 | 46.6 (max) | 5.22s (54.8s) | $2.37 | 1M | ✅ | ⚠ AA scores ONLY the (Low) variant; (Max) = N/A — **do not over-read** |
 
 **Not measured (v5.0.2)** — AA shows N/A; old scores live only in the retired table below:
@@ -56,11 +61,11 @@ All Go-roster models with a v5.0.2 AA run are listed (Nov 24 re-baseline: TB4.1 
 | Hy4 preview (Go-only SKU) | not measured (v5.0.2) | AA has no Hy4-preview entry at all |
 | MiniMax M2.7 (removed) | not measured (v5.0.2) | (v4.3.2, retired scale: 23) |
 
-**Not on AA at all (Go-only SKUs):** Iceman Contributor Free (⚠ trains on data) · HungerG Free (NEW Nov 24, no training) · Hy4 Flash Free. (LongCat 2.5 Free removed Nov 27 → LongCat-2.5 paid.)
+**Not on AA at all (Go/Zen-only SKUs):** Iceman Contributor Free (⚠ trains) · SubQ Savant 1.4 Free (no training, retained) · Hy4 Flash Free. (LongCat 2.5 Free removed → LongCat-2.5 paid.)
 
-**Frontier anchors (not on Go — scale context, v5.0.2):** **Neon 62 (NEW frontier entry, Nov 27)** · Claude Fable 5.2 (max) **65** (64.56; Vals 70.06% #1 Nov-21 repriced — new Vals leader; effort spread 65/62/62/56/54; $26.54/task) — board leader · **GPT-6.2 Astra (max/xhigh) 62 (new #2; high 60, med 57, low 46; Vals 67.66% #7)** · Gemini 4 Carbon (high) 60 (60.03; Vals 70.45%) · Claude Opus 5.5 (max) 59 (59.11) · GPT-6 Astra (max) 57 (56.85 — earlier anchor, superseded by 6.2) · GPT-6.2 Sol (max) 57 (Vals 66.06% #9) · Claude Sonnet 5.5 (max) 55 (54.54) · GPT-6.1 Sol (max) 55 · Gemini 4 Hydrogen (xhigh) 54 · GPT-6.1 Terra (max) 51 · Muse Wonder Full (max) 50 (Vals 66.79%) · **Claude Fable 5.1 (xhigh) 50** (49 max / 47 high / 43 med / 39 low — deprecated but benchmarked every 18h; $12.99/task at max) · GPT-6 Sol (max) 44 (44.16). ⚠ Bare **"Claude Fable 5"** (Jun 2026) is an **unscored stub** — but **Fable 5.1 is scored** (50 xhigh / 49 max — same tier as Argon 50.4) and Fable 5.2 leads at 65. "Gemini 4 Argon Pro" does not exist on AA.
+**Frontier anchors (not on Go — scale context, v5.0.2):** **Neon 62 (NEW frontier entry, Nov 27)** · Claude Fable 5.2 (max) **65** (64.56; Vals 70.06% #1 Dec 3 repriced — new Vals leader; effort spread 65/62/62/56/54; $26.54/task) — board leader · **GPT-6.2 Astra (max/xhigh) 62 (new #2; high 60, med 57, low 46; Vals 67.66% #7)** · Gemini 4 Carbon (high) 60 (60.03; Vals 70.45%) · Claude Opus 5.5 (max) 59 (59.11) · GPT-6 Astra (max) 57 (56.85 — earlier anchor, superseded by 6.2) · GPT-6.2 Sol (max) 57 (Vals 66.06% #9) · Claude Sonnet 5.5 (max) 55 (54.54) · GPT-6.1 Sol (max) 55 · Gemini 4 Hydrogen (xhigh) 54 · GPT-6.1 Terra (max) 51 · Muse Wonder Full (max) 50 (Vals 66.79%) · **Claude Fable 5.1 (xhigh) 50** (49 max / 47 high / 43 med / 39 low — deprecated but benchmarked every 18h; $12.99/task at max) · GPT-6 Sol (max) 44 (44.16). ⚠ Bare **"Claude Fable 5"** (Jun 2026) is an **unscored stub** — but **Fable 5.1 is scored** (50 xhigh / 49 max — same tier as Argon 50.4) and Fable 5.2 leads at 65. "Gemini 4 Argon Pro" does not exist on AA.
 
-**What this means (v5.0.2):** **Argon (51)** is the highest-AA model on Go and (per [05](./05-intelligence-per-dollar.md)) the best top-end value on raw pts/$ — **but 55-day retention (corrected Nov 18)**, so the old "privacy-clean (ZDR)" claim is withdrawn: default it for non-client planning, contract-check for client/PHI, escalate privacy-safe to K3.1 Pro. **K3.1 Pro (47)** is #2 and the 1M-ctx/Max-effort specialist. **Qwen4 Max (43)** is the new #3 (Vals repriced Nov-21 — see §4). **Haiku 5.5 (37)** is the strongest cheap-lab model. The cheap tier is re-derived: Step 5 / M3.1 Flash = 29, **Q3.8 Flash drops to the 28-tier** (with GLM-5.3-Flash / GPT 6 Luna), MiMo-V2.6-Flash = 27 — within ±3 points that is measurement noise, so pick on capacity/price/speed/privacy. And the DeepSeek checkpoint question is resolved: the console catalog names the SKU **"DeepSeek V4.1 Flash 1017"** — Go serves the 1017 checkpoint as the product (AA 32 = what you get on v5.0.2 — was 33 on v5.0.1), so the earlier checkpoint ambiguity is over (light hedge: router behavior can still change).
+**What this means (v5.0.2):** **Argon (51)** is the highest-AA model on Go and (per [05](./05-intelligence-per-dollar.md)) the best top-end value on raw pts/$ — **but 55-day retention (corrected Nov 18)**, so the old "privacy-clean (ZDR)" claim is withdrawn: default it for non-client planning, contract-check for client/PHI, escalate privacy-safe to K3.1 Pro. **K3.1 Pro (47)** and **MiniMax M4 (47)** are #2 and the strongest premium alternatives; K3.1 Pro is the 1M-ctx/Max-effort specialist, M4 the value pick. **Qwen4 Max (43)** is #3; **GLM-5.4 (42)** is a capacity-poor GLM alternative. **Haiku 5.5 (37)** is the strongest cheap-lab model. The cheap tier changed shape: **Step 5 was re-released and re-scored 40**, so it left the band; M3.1 Flash 29, Q3.8 Flash / GLM-5.3-Flash / GPT 6 Luna 28, MiMo-V2.6-Flash 27 — within ±3 points that is measurement noise, so pick on capacity/price/speed/privacy. And the DeepSeek checkpoint question is resolved: the console catalog names the SKU **"DeepSeek V4.1 Flash 1017"** — Go serves the 1017 checkpoint as the product (AA 32 = what you get on v5.0.2 — was 33 on v5.0.1), so the earlier checkpoint ambiguity is over (light hedge: router behavior can still change).
 
 ---
 
@@ -120,18 +125,18 @@ Triangulated across Vals AI, AA, LMArena, Terminal-Bench/vendor harnesses, SWE-b
 | 4 | **Kimi K3** | 17 (low ⚠) | **Terminal-Bench 2.1 88.3** (verified), DeepSWE 67.5 (verified), SWE-bench 93.4, SWE-Marathon 42, OSWorld 84.8 | FrontierSWE 81.2, BrowseComp 91.2, MCP-Atlas 84.2; ⚠ AA's 17 is @Low only — do not over-read |
 | 5 | **GLM-5.3 (max)** | 32 | Vals 59.85%; TB2.1 88.2, **standardized TB4.0 41.9 (best Go)**, DeepSWE 66.9 | CyberGym 84.5, Z.ai Code Bench 34.5 |
 | 6 | **Grok 4.7** | 35 (xhigh) | Vals 58.62%; consults/reasoning (xhigh) | CursorBench 4.0 46.3, DeepSWE 71.0, TB4.0 37.6 |
-| 7 | **DeepSeek V4.1 Flash** | 32 (1017 — the served SKU) | Vals repriced Nov-21 (see §4); vendor DeepSWE 74.2 / TB2.1 90.6; **TB v4.1 board 38.5%** | AutomationBench 54.8, CyberGym 88.1; catalog SKU = "DeepSeek V4.1 Flash 1017" (base ckpt unscored, not served) |
+| 7 | **DeepSeek V4.1 Flash** | 32 (1017 — the served SKU) | Vals repriced Dec 3 (see §4); vendor DeepSWE 74.2 / TB2.1 90.6; **TB v4.1 board 38.5%** | AutomationBench 54.8, CyberGym 88.1; catalog SKU = "DeepSeek V4.1 Flash 1017" (base ckpt unscored, not served) |
 | 8 | **GPT 5.6 Luna** | 24 (max) | Vals SWE-bench 93.0, TB2.1 84.7, AA Coding Agent Index 71.5, DeepSWE 67.2 | cheap; weak on TB4.0 |
 | 9 | **MiniMax M3.1 Flash** | 29 | **$0.49/AA task**, Vals 53.78%, 141.3 tok/s, 1.25s TTFT | cheap-agent value lane; long-horizon data still thin |
 | 10 | **MiMo-V2.6-Pro** | 30 | Vals 57.81%; table stakes all vendor: TB2.1 89.9, DeepSWE 71.9, AutomationBench 53.1 | AA AutomationBench high; tool-call repetition bug (fixed Sep 25) |
 | 11 | **GLM-5.3-Flash** | 28 | AA AutomationBench 60.4% (highest Go); **TB v4.1 board 37.0%** | TB2.1 84.3 vendor vs 62.9 Vals — harsh harness gap |
 | 12 | **Qwen3.8 Max** | 34 (0902 ⚠) | SWE-bench Pro **67.7** (best Go, verified), OSWorld 86.1 (#1 overall) | Terminal-Bench 2.1 86.6; ⚠ Go serves the unscored 0803 snapshot |
-| 13 | **Step 5 Preview** | 29 | Vals 54.76%; vendor DeepSWE 67.7 (= Kimi K3), TB2.1 85.0; TB4.0 33.3 | StepCodeBench 49.0, ProgramBench 80.5 — open weights |
+| 13 | **Step 5** | 40 | Vals 53.06%; vendor DeepSWE 67.7 (preview-era), TB2.1 85.0; TB4.0 33.3 | Re-released Nov 30 with vision; API now marks it proprietary |
 | 14 | **Claude Haiku 5.5** | 37 (max) | Vals 54.31% (#16, $2.99/test), Vibe Code Bench 90.44%, TB4.0 35.35% | best cheap lab model / best subagent; matched Sonnet 5 on many coding tasks (Copilot testing) |
-| 15 | **Hy4 (GA)** | 35 | Vals repriced Nov-21 (see §4); vendor SWE-bench Pro **65.7**, Toolathlon 74.1; **TB v4.1 board 37.9%** | AA "Tencent Hy4" (GA); ⚠ preview is a separate Go SKU and is unscored |
+| 15 | **Hy4 (GA)** | 35 | Vals repriced Dec 3 (see §4); vendor SWE-bench Pro **65.7**, Toolathlon 74.1; **TB v4.1 board 37.9%** | AA "Tencent Hy4" (GA); ⚠ preview is a separate Go SKU and is unscored |
 | 16 | **LongCat-2.0** (removed Nov 22) | not measured | Vendor SWE-bench Pro 59.5, SWE Multilingual 77.3 | absent from Western independent boards; replaced by LongCat-2.5 paid (unmeasured) |
 | — | **Grok 4.6** (removed) | (v4.3.2, retired scale: 44) | Vals 71.8, SWE-bench Verified 95.6%, TB2.1 78.3 Vals / 88.4 AA | best *verified* Grok generation; Zen only |
-| — | **Beam Free** | 18 | Vals 43.42% | AA "Beam 1.0"; SWE-bench Verified 80.9 vendor; token-efficient |
+| — | **Beam Contributor** | 18 | Vals 41.60% | AA "Beam 1.0"; free but **now trains**; limited regions |
 | — | **Kimi K2.7 Code** | not measured | **All six headline benchmarks are first-party**; KernelBench regression vs K2.6 | treat with suspicion until third-party runs |
 
 **Flags & caveats on the AA numbers (all open, not resolved):**
@@ -142,7 +147,7 @@ Triangulated across Vals AI, AA, LMArena, Terminal-Bench/vendor harnesses, SWE-b
 - **Muse Spark's AA score prices Meta's endpoint ($1.25/$4.25)**, not the Go Contributor SKU.
 - The effort setting Go actually serves per model is **undocumented — open question**. AA name quirks: Grok 4.7's creator is "SpaceXAI"; Beam = "Beam 1.0".
 
-**The one-line summary:** the consensus reversal is real — **Argon (AA 51, Vals repriced Nov-21 — see §4) still leads the Go pair on both boards**, and AA and Vals agree **Argon ≥ K3.1 Pro (47)**, with **Qwen4 Max (43)** the fresh #3. **Argon is now the worst retention on Go (55-day, corrected Nov 18)** — the old privacy-clean claim is withdrawn; K3.1 Pro is the privacy-safe escalation. **Haiku 5.5 (37)** is the best cheap lab model and the best subagent pick; the cheap tier is re-derived (Q3.8 Flash drops to 28-tier). **DeepSeek V4.1 Flash (AA 32)** remains the volume/value driver (46,642 req/mo measured — see [05](./05-intelligence-per-dollar.md)). Muse Spark Contributor remains the only *paid* training-on-data route on Go (Iceman Free also trains).
+**The one-line summary:** the consensus reversal is real — **Argon (AA 51, Vals repriced Dec 3 — see §4) still leads the Go pair on both boards**, and AA and Vals agree **Argon ≥ K3.1 Pro (47)**, with **Qwen4 Max (43)** the fresh #3. **Argon is now the worst retention on Go (55-day, corrected Nov 18)** — the old privacy-clean claim is withdrawn; K3.1 Pro is the privacy-safe escalation. **Haiku 5.5 (37)** is the best cheap lab model and the best subagent pick; the cheap tier is re-derived (Q3.8 Flash drops to 28-tier). **DeepSeek V4.1 Flash (AA 32)** remains the volume/value driver (45,382 req/mo measured — see [05](./05-intelligence-per-dollar.md)). Muse Spark Contributor remains the only *paid* training-on-data route on Go (Iceman Free also trains).
 
 ---
 
@@ -175,7 +180,7 @@ Vendor table: DeepSWE 71.9, **TB2.1 89.9**, TB4.0 34.9, ProgramBench 26.5, Autom
 
 ⚠️ **Known issue:** Xiaomi's Sept 27 post documents **tool-call repetition** (OpenCode: Flash 1.02%, Pro 0.54% of turns; up to 41.7% of replayed MiMo-Code samples). Fixed via MOPD distillation, API updated Sept 25. Also poor p95 TTFT (9.1s). [Post](https://mimo.xiaomi.com/blog/mimo-v2-6-tool-call-repetition)
 
-**MiMo-V2.6-Flash** — smaller RL sibling; 67.9 DeepSWE, 87.6 TB2.1 (vendor). **AA 27 (26.73)** on v5.0.2 at **$0.13/AA-task** ((v4.3.2: 38)) — still the cheapest smart volume on Go: **47,634 req/mo measured (33,171 heavy), 21,435 AA pts/$** — #2 on the value podium.
+**MiMo-V2.6-Flash** — smaller RL sibling; 67.9 DeepSWE, 87.6 TB2.1 (vendor). **AA 27 (26.73)** on v5.0.2 at **$0.13/AA-task** ((v4.3.2: 38)) — still the cheapest smart volume on Go: **46,830 req/mo measured (33,171 heavy), 21,074 AA pts/$** — #2 on the value podium.
 
 **MiMo-V2.5 / Pro** (legacy — retired upstream Oct 21, dropped from the Go catalog Nov 17) — **not measured (v5.0.1)** ((v4.3.2, retired scale: 25/26)). Only useful as volume filler where still reachable; prefer V2.6.
 
@@ -215,7 +220,7 @@ Vendor table: DeepSWE 71.9, **TB2.1 89.9**, TB4.0 34.9, ProgramBench 26.5, Autom
 
 ### 3.5 Moonshot Kimi
 
-**Kimi K3.1 Pro** ✨ (Oct 2026; on Go Oct 25) — Moonshot's refreshed flagship; **AA 47 (max)** on v5.0.2 — **#2 on Go, behind Argon (51)** ((v4.3.2, retired scale: 55.1, then the Go ceiling; v5.0.1: 46)). AA-measured: 31.0 tok/s, 3.92s TTFT (151.0s TFAAT), **$3.68/AA task**, 1M ctx, vision. Go price **$2/$10/$0.20, cache write $2, $15 cap held** (API catalog contradicts at $60 — unresolved footnote in [01](./01-go-roster-and-limits.md), do NOT publish $60) → **188 req/mo measured (269 heavy)** on the Nov 27 triple. Vals repriced Nov-21 (see §4). On v5.0.2 it is no longer the ceiling: Argon is 4 AA points ahead, gives ~4.5× the capacity (851 vs 188) and costs less per Go request ($0.035 vs $0.080 measured). K3.1 Pro keeps its niches: 1M ctx, Max effort, and OmO 5.1.47's K3.1 Pro-specific Sisyphus/Atlas prompts. Independent long-horizon/agentic numbers are still thin — treat the AA score as solid and the vendor agentic claims as 🟡.
+**Kimi K3.1 Pro** ✨ (Oct 2026; on Go Oct 25) — Moonshot's refreshed flagship; **AA 47 (max)** on v5.0.2 — **#2 on Go, behind Argon (51)** ((v4.3.2, retired scale: 55.1, then the Go ceiling; v5.0.1: 46)). AA-measured: 31.0 tok/s, 3.92s TTFT (151.0s TFAAT), **$3.68/AA task**, 1M ctx, vision. Go price **$2/$10/$0.20, cache write $2, $60 cap** (console + API now agree) → **739 req/mo measured (752 heavy)** on the Dec 6 triple. Vals repriced Dec 3 (see §4). On v5.0.2 it is no longer the ceiling: Argon is 4 AA points ahead, gives ~4.5× the capacity (209 vs 739) and costs less per Go request ($0.035 vs $0.080 measured). K3.1 Pro keeps its niches: 1M ctx, Max effort, and OmO 5.1.47's K3.1 Pro-specific Sisyphus/Atlas prompts. Independent long-horizon/agentic numbers are still thin — treat the AA score as solid and the vendor agentic claims as 🟡.
 
 **Kimi K3** (Jul 16) — **2.8T total / 104B active**, 93 layers (KDA + Gated MLA), MoonViT-V2 vision, 1M ctx, MXFP4 QAT, always-thinking, open weights under the Kimi K3 license. [HF card](https://huggingface.co/moonshotai/Kimi-K3)
 
@@ -229,7 +234,7 @@ Highlights (max): GPQA 93.5, HLE 43.5/56.0 tools, DeepSWE 67.5, TB2.1 88.3, **SW
 
 ### 3.6 Alibaba Qwen
 
-**Qwen4 Max** ✨ (Nov 16, 2026) — Alibaba's fresh flagship; **984K ctx**. **AA 43 (42.89) on v5.0.2** (AA changelog Nov 15 "43"; held through the v5.0.2 regrade). Vals repriced Nov-21 (see §4). AA-measured: 54.4 tok/s, 5.28s TTFT (147.6s TFAAT), **$3.27/task**. Go price **$1.50/$4.50/$0.075 (cache write $1.875), $15 cap** → **449 req/mo measured (543 heavy)** on the Nov 27 triple. New #3 on Go behind Argon and K3.1 Pro. Independent agentic runs are **not measured yet** — AA is the anchor for now.
+**Qwen4 Max** ✨ (Nov 16, 2026) — Alibaba's fresh flagship; **984K ctx**. **AA 43 (42.89) on v5.0.2** (AA changelog Nov 15 "43"; held through the v5.0.2 regrade). Vals repriced Dec 3 (see §4). AA-measured: 54.4 tok/s, 5.28s TTFT (147.6s TFAAT), **$3.27/task**. Go price **$1.50/$4.50/$0.075 (cache write $1.875), $15 cap** → **443 req/mo measured (543 heavy)** on the Nov 27 triple. New #3 on Go behind Argon and K3.1 Pro. Independent agentic runs are **not measured yet** — AA is the anchor for now.
 
 **Qwen3.8 Max** (Aug 3; 0902 snapshot) — 2.4T/95B, 1M ctx, text+image(+video), reasoning xhigh/medium/low. Prices $2/$6. AA **34 (0902 snapshot)** on v5.0.1 — ⚠ **Go serves the 0803 snapshot, which is unscored** ((v4.3.2, retired scale: 45)); 60.6 tok/s and $10.02/task — still **the most expensive Go model per unit of work**. Verified: **SWE-bench Pro 67.7 (best Go)**, TB2.1 86.6, **OSWorld 86.1 (#1 overall)**, MMMU-Pro 82.3, IFBench 82.8, LMArena WebDev **1688 (#2)**, LMArena Vision **#9** (not #2 — correction), ScreenSpot-Pro 84.5.
 
@@ -277,7 +282,7 @@ Highlights (max): GPQA 93.5, HLE 43.5/56.0 tools, DeepSWE 67.5, TB2.1 88.3, **SW
 
 ### 3.11 MiniMax
 
-**MiniMax M3.1 Flash** ✨ (Oct 2026; on Go Oct 25) — MiniMax's refreshed agentic Flash model: **AA 29 (29.06)** on v5.0.2 ((v4.3.2: 43; v5.0.1: 29)), **141.3 tok/s**, **1.25s TTFT (46.3s TFAAT)**, **$0.49/AA task**, 1M ctx, vision. Vals repriced Nov-21 (see §4). Go price **$0.15/$0.60/$0.015, $20 cap** → **4,905 req/mo measured (4,975 heavy), 7,112 AA pts/$** on the Nov 27 triple. On v5.0.2 it sits in the re-derived cheap tier (29 vs the 28-tier — noise), but still wins the value comparison on pts/$ (7,112 vs 3,939) and speed (141.3 vs 57.1 tok/s). Telemetry: #2 by tokens (+92% in a week). Community reports it is the early "Space Bunny" model. This is still the paid quality/value workhorse.
+**MiniMax M3.1 Flash** ✨ (Oct 2026; on Go Oct 25) — MiniMax's refreshed agentic Flash model: **AA 29 (29.06)** on v5.0.2 ((v4.3.2: 43; v5.0.1: 29)), **141.3 tok/s**, **1.25s TTFT (46.3s TFAAT)**, **$0.49/AA task**, 1M ctx, vision. Vals repriced Dec 3 (see §4). Go price **$0.15/$0.60/$0.015, $20 cap** → **4,801 req/mo measured (4,975 heavy), 7,112 AA pts/$** on the Nov 27 triple. On v5.0.2 it sits in the re-derived cheap tier (29 vs the 28-tier — noise), but still wins the value comparison on pts/$ (7,112 vs 3,939) and speed (141.3 vs 57.1 tok/s). Telemetry: #2 by tokens (+92% in a week). Community reports it is the early "Space Bunny" model. This is still the paid quality/value workhorse.
 
 **MiniMax M3** (Jun 1) — 428B/23B, 1M ctx, open weights, multimodal. Vendor: SWE-bench Pro 59.0, TB2.1 66.0, OSWorld 70.06. **AA 19 (18.88)** on v5.0.1 ((v4.3.2, retired scale: 29)) — vendor claims far outrun independent measurement. ⚠ Tiered pricing: **>512K prompts double** ($0.60/$2.40/$0.12).
 
@@ -285,53 +290,58 @@ Highlights (max): GPQA 93.5, HLE 43.5/56.0 tools, DeepSWE 67.5, TB2.1 88.3, **SW
 
 ---
 
-### 3.12 StepFun Step 5 Preview (paid, promo ended)
+### 3.12 Step 5 (re-released Nov 30 — AA 40)
 
-**Step 5 Preview** (API Sep 20; Go free Oct 8–15; now **$1.00/$2.70/$0.10 with a $15/mo cap**) — 600B total / **27B active** sparse MoE, 1M ctx, native vision, built for long-horizon reasoning and autonomous execution. **AA 29 (28.53) on v5.0.1** ((v4.3.2, retired scale: 44, independently confirmed)); Vals Index **54.76%**; Vals TB4.0 31.8% matches vendor 33.3%. **Open weights released Oct 15** (BF16 + FP8, HuggingFace + ModelScope) — self-hostable. [StepFun announcement](https://www.stepfun.com/step-5-preview) · [Vals page](https://www.vals.ai/models/stepfun_step-5-preview)
+**Step 5** (API Sep 20; Go free Oct 8–15; **re-released Nov 30** at **$1.00/$2.70/$0.10 with a $15/mo cap**) — 600B total / **27B active** sparse MoE, 1M ctx, native vision, built for long-horizon reasoning and autonomous execution. **AA 40 (max) on v5.0.2** — a **+11 jump** from the 29-era preview; 117 tok/s, 27.9s TFAAT, **$1.48/AA task**; Vals Index **53.06%**. The API now marks the new SKU **proprietary**; the Oct 15 open-weights release (BF16 + FP8) applied to the preview and needs re-verification. [StepFun announcement](https://www.stepfun.com/step-5-preview) · [Vals page](https://www.vals.ai/models/stepfun_step-5)
 
 | Benchmark | Step 5 (High) | Kimi K3 (Max) | GLM-5.3 (Max) |
 |---|---|---|---|
-| AA Intelligence Index (v5.0.1) | **29** | 17 (low only; max N/A) | 32 |
-| DeepSWE v1.1 | **67.7** | 67.5 | 66.9 |
-| Terminal-Bench 2.1 | 85.0 | 85.0 | 83.9 |
-| Terminal-Bench 4.0 | **33.3** | 12.6 | 41.9 |
-| StepCodeBench | **49.0** | 43.9 | 40.2 |
-| ProgramBench | **80.5** | 77.8 | 72.0 |
-| AA-LCR v1.1 (v4.3.2-era eval, retired) | **88.3** | 88.7 | 79.7 |
+| AA Intelligence Index (v5.0.2) | **40** | 17 (low only; max N/A) | 32 |
+| DeepSWE v1.1 (preview-era) | **67.7** | 67.5 | 66.9 |
+| Terminal-Bench 4.0 (preview-era) | 33.3 | 12.6 | 41.9 |
+| Vals Index (Dec 3) | **53.06%** | 50.95% | 58.40% |
 
-**Verdict:** the non-AA evidence still says Kimi-class across the board, 2.6× Kimi K3 on TB4.0 — but on AA v5.0.2 it is **29** (old (v4.3.2: 44) must not be compared). At the $15 cap it buys **574 req/mo measured (591 heavy)** on the Nov 27 triple, and it is self-hostable.
+**Verdict:** the re-release is a real quality jump (29 → 40), and the $15 cap buys **562 req/mo measured (591 heavy)**. It is no longer in the cheap 27–29 band; treat it as a mid-tier workhorse. Re-verify the open-weights claim before relying on self-hosting.
 
 ---
 
 ### 3.13 NEW — Kimi K3.1 Pro (on Go Oct 25)
 
-**Kimi K3.1 Pro** — Moonshot's mid-October flagship refresh, listed on Go on Oct 25 at **$2.00/$10.00/$0.20 (cache write $2.00), $15/mo held** (API $60 contradiction — unresolved, do NOT publish $60). **AA 47 (max) on v5.0.2** — **#2 on Go** behind Argon (51); on the retired scale it scored (v4.3.2: 55.1; v5.0.1: 46). AA-measured: **31.0 tok/s, 3.92s TTFT (151.0s TFAAT), $3.68/AA task**, 1M ctx, vision. Vals repriced Nov-21 (see §4). At the Nov 27 fleet profile it costs **$0.07998/request** → **188 req/mo measured** (269 heavy; 5h ~38, week ~94).
+**Kimi K3.1 Pro** — Moonshot's mid-October flagship refresh, listed on Go on Oct 25 at **$2.00/$10.00/$0.20 (cache write $2.00), $60/mo** (console + API agree). **AA 47 (max) on v5.0.2** — **#2 on Go** behind Argon (51); on the retired scale it scored (v4.3.2: 55.1; v5.0.1: 46). AA-measured: **31.0 tok/s, 3.92s TTFT (151.0s TFAAT), $3.68/AA task**, 1M ctx, vision. Vals repriced Dec 3 (see §4). At the Dec 6 fleet profile it costs **$0.08119/request** → **739 req/mo measured** (752 heavy; 5h ~148, week ~370).
 
-**Verdict:** no longer the Go ceiling — a specialist ration. Argon beats it on AA (51 vs 47), on cost per Go request ($0.035 vs $0.080) and on capacity (851 vs 188 req/mo). Keep K3.1 Pro for what its specific strengths buy you: **1M context, Max effort, and its OmO prompt tooling** — hardest plan/debug/review calls where those matter.
+**Verdict:** no longer the Go ceiling — a premium specialist. Argon still leads on AA (51 vs 47) but only ~209 req/mo; **MiniMax M4 matches K3.1 on AA with ~951 req/mo**. Keep K3.1 Pro for **1M context, Max effort, 0-day privacy, and its OmO prompt tooling** — hardest plan/debug/review calls where those matter.
 
 ---
 
 ### 3.14 NEW — MiniMax M3.1 Flash (on Go Oct 25)
 
-**MiniMax M3.1 Flash** — MiniMax's refreshed Flash model, listed on Go Oct 25 at **$0.15/$0.60/$0.015, $20/mo**. **AA 29 (29.06) on v5.0.2** ((v4.3.2: 43; v5.0.1: 29)), **141.3 tok/s**, **1.25s TTFT (46.3s TFAAT)**, **$0.49/AA task**, 1M ctx, vision. Vals repriced Nov-21 (see §4). At the Nov 27 fleet profile: **$0.004078/request** → **4,905 req/mo measured (4,975 heavy)**, **7,112 AA pts/$**. Telemetry: **37T tokens/week, #2 overall, +92%** — the fastest adoption of any new Go model this cycle.
+**MiniMax M3.1 Flash** — MiniMax's refreshed Flash model, listed on Go Oct 25 at **$0.15/$0.60/$0.015, $20/mo**. **AA 29 (29.06) on v5.0.2** ((v4.3.2: 43; v5.0.1: 29)), **141.3 tok/s**, **1.25s TTFT (46.3s TFAAT)**, **$0.49/AA task**, 1M ctx, vision. Vals repriced Dec 3 (see §4). At the Nov 27 fleet profile: **$0.004078/request** → **4,801 req/mo measured (4,975 heavy)**, **7,112 AA pts/$**. Telemetry: **387B tokens/week** — down sharply as MiniMax M4 took the premium lane. M3.1 Flash remains the cheap-volume pick, but **M4 is the new premium value**.
 
 **Verdict:** still the paid quality/value workhorse, but on v5.0.2 it is inside the re-derived cheap tier (29 vs the 28-tier — noise). It keeps the edge on pts/$ (7,112 vs 3,939 for GLM-5.3-Flash) and speed. For high-volume days: DeepSeek V4.1 Flash / MiMo-V2.6-Flash are the volume lanes, M3.1 Flash the quality lane.
 
 ---
 
+### 3.14b NEW — MiniMax M4 (on Go Dec 3) & GLM-5.4 (Dec 3)
+
+**MiniMax M4** — MiniMax's 2.7T-parameter (66B active) proprietary flagship, on Go Dec 3 at **$0.80/$3.10/$0.05, $15/mo**. **AA 47 (max) on v5.0.2** — tied with K3.1 Pro and behind only Argon (51). AA-measured: **150 tok/s, 63.3s TFAAT, $1.74/AA task**, 1M ctx, text+image. **Vals 61.65% (Dec 3)** — a hair behind Qwen4 Max (61.66%) and ahead of K3.1 Pro (60.88%). At the Dec 6 profile: **$0.01577/req → ~951 req/mo, 2,981 pts/$**. It is the new premium value anchor.
+
+**GLM-5.4** — Z.ai's proprietary Dec 3 flagship at **$1.40/$4.40/$0.26, $15/mo**. **AA 42 (max)**; 101 tok/s, 30.2s TFAAT, $5.08/AA task; 1M ctx, text/image/video. Not yet on Vals. At the Dec 6 profile: **$0.06339/req → ~237 req/mo, 663 pts/$** — Qwen4 Max (AA 43, ~443/mo) dominates it on both quality and capacity; it is a niche for GLM/Spider-lineage work.
+
+---
+
 ### 3.15 Gemini 4 Argon — privacy correction & new AA ceiling (on Go since Oct 13)
 
-**Gemini 4 Argon** (GA Sep 30; Go SKU renamed from "Contributor" and cut to **50% off through Nov 30 — use-or-lose; Dec-1 time-bomb**) — Google's frontier model. **AA 51 (high) on v5.0.2 — now the highest-AA model on Go** ((v4.3.2, retired scale: 53, then behind K3.1 Pro; v5.0.1: 50)). AA has no max-effort variant (High/Medium only). **Vals repriced Nov-21 (see §4; launch 69.24% #3 of 41 is history)**, **AutomationBench #1 (51.3%)**, **lowest hallucination on AA-Omniscience** (15% wrong guesses vs 29% next best). Vendor claim: DeepSWE 77.9 SOTA (Oct 13).
+**Gemini 4 Argon** (GA Sep 30; the 50% promo **ended Nov 30**, so it is now $4/$20/$0.20 at a **$15 cap**) — Google's frontier model. **AA 51 (high) on v5.0.2 — now the highest-AA model on Go** ((v4.3.2, retired scale: 53, then behind K3.1 Pro; v5.0.1: 50)). AA has no max-effort variant (High/Medium only). **Vals repriced Dec 3 (see §4; launch 69.24% #3 of 41 is history)**, **AutomationBench #1 (51.3%)**, **lowest hallucination on AA-Omniscience** (15% wrong guesses vs 29% next best). Vendor claim: DeepSWE 77.9 SOTA (Oct 13).
 
 | Go facts | Value |
 |---|---|
-| Go price | **$2.00 / $10.00 / $0.10** (50% off; list returns after Nov 30) |
-| Go monthly cap | **$30** — Plus **$120** — Teams **$35** |
-| Your cost/request | ≈ **$0.0352** (Nov 27 mix) → **851 req/mo measured** (728 heavy) |
+| Go price | **$4.00 / $20.00 / $0.20** (list; promo ended Nov 30) |
+| Go monthly cap | **$15** — Plus **$60** — Teams **$20** |
+| Your cost/request | ≈ **$0.07188** (Dec 6 mix) → **209 req/mo measured** (182 heavy) |
 | Privacy | ⚠️ **Not trained BUT 55-day retention** — corrected Nov 18 (the "0-day / ZDR" claim is withdrawn); worst retention on the Go roster. Footnote: "Requests are retained for up to 55 days for abuse monitoring in accordance with Google's Gemini API Terms" |
 | Capacity | 5h ~192 req; week ~480 (measured mix; heavy: 146 / 364) |
 
-**Verdict:** the Go **ceiling (AA 51) and the best hard-task capacity** in one SKU: 851 req/mo measured — 4.5× K3.1 Pro's capacity at ~56% lower cost per request, and 4 AA points *ahead*. But it is **no longer the privacy-safe default**: 55-day retention rules it out for client/PHI work without a contract check — **K3.1 Pro (0-day, not trained, AA 47) is the privacy-safe escalation**. The old "ZDR / trains-on-your-data withdrawn" framing in this repo was **half-right and is now corrected**: training was never the issue; retention is. Still confirm with the client and re-verify the table before PHI work.
+**Verdict:** the Go **ceiling (AA 51) and the best hard-task capacity** in one SKU: 209 req/mo measured — 4.5× K3.1 Pro's capacity at ~56% lower cost per request, and 4 AA points *ahead*. But it is **no longer the privacy-safe default**: 55-day retention rules it out for client/PHI work without a contract check — **K3.1 Pro (0-day, not trained, AA 47) is the privacy-safe escalation**. The old "ZDR / trains-on-your-data withdrawn" framing in this repo was **half-right and is now corrected**: training was never the issue; retention is. Still confirm with the client and re-verify the table before PHI work.
 
 ---
 
@@ -341,7 +351,7 @@ Highlights (max): GPQA 93.5, HLE 43.5/56.0 tools, DeepSWE 67.5, TB2.1 88.3, **SW
 
 **LongCat 2.5 Preview Free** — the old free window ended; a **LongCat 2.5 Free** SKU is listed again per the Nov 17 live docs (free/unlimited, limited time, **China-hosted — needs Regions=Global**; not on AA).
 
-**Beam Free** (Reflection AI, free since Oct 12) — 501B/23B MoE, **AA 18 (17.73) on v5.0.1** ((v4.3.2, retired scale: 30)), Apache-2.0 weights, 30-day retention, no training, limited regions. AA name "Beam 1.0"; AA prices the public API ($0.40/$1.20) — the Go SKU is free. Good free mid-tier agent, not a frontier alternative.
+**Beam Contributor** (Reflection AI, free since Oct 12; renamed Dec 1) — 501B/23B MoE, **AA 18 (17.73)**, Apache-2.0 weights, 30-day retention, **now trains on prompts/completions**, limited regions. AA name "Beam 1.0"; AA prices the public API ($0.40/$1.20) — the Go SKU is free. Good free mid-tier agent, not a frontier alternative.
 
 **Iceman Contributor Free** (Go) — free/unlimited (limited time); **⚠ trains on your data**; not on AA. Never for client work.
 
@@ -358,7 +368,7 @@ Highlights (max): GPQA 93.5, HLE 43.5/56.0 tools, DeepSWE 67.5, TB2.1 88.3, **SW
 | Source | Status | Notes |
 |---|---|---|
 | Artificial Analysis | 🟢 healthy | **v5.0.2 current** (v5.0 Oct 27 → v5.0.1 Nov 3 regrade → **v5.0.2 Nov 24: TB4.1 rescore + FrontierCode regrade**); moves Argon 50→51, K3.1 Pro 46→47, Haiku 36→37, DS 33→32, Q3.8 Flash 29→28; Neon 62 frontier entry; retired v4.3.2 scores kept in §1 for history only |
-| Vals AI | 🟢 healthy | Index v2.2 — **Nov-21 repriced full set: Fable 5.2 70.06% #1** (repriced; was 71.31% Nov 18) · full figure set per brief · DS $0.002144/req pinned for capacity math. History: Nov 18 verifiable Fable 5.2 71.31% #1, Carbon 70.45%, GPT-6.2 Astra 67.66% #7, Qwen4 Max 63.20% #11, K3.1 Pro 62.52%, DS 1017 61.26%, GLM-5.3 59.85%, Hy4 59.35%, Grok 58.62%, MiMo-Pro 57.81%, Step 5 54.76%, Haiku 54.31% #16, M3.1 Flash 53.78%, Beam 43.42% |
+| Vals AI | 🟢 healthy | Index v2.2 — **Dec 3 repriced full set: Fable 5.2 70.06% #1** (repriced; was 71.31% Nov 18) · full figure set per brief · DS $0.002204/req pinned for capacity math. History: Nov 18 verifiable Fable 5.2 71.31% #1, Carbon 70.45%, GPT-6.2 Astra 67.66% #7, Qwen4 Max 63.20% #11, K3.1 Pro 62.52%, DS 1017 61.26%, GLM-5.3 59.85%, Hy4 59.35%, Grok 58.62%, MiMo-Pro 57.81%, Step 5 54.76%, Haiku 54.31% #16, M3.1 Flash 53.78%, Beam 43.42% |
 | LMArena | 🟡 unverifiable | JS-only leaderboard; this cycle's numbers come from mirrors/snippets. Qwen3.8 Max is **Vision #9**, not #2. |
 | SWE-bench official | 🟡 partial | JS board only renders headers for many rows; numbers circulate via mirrors |
 | Terminal-Bench official | 🟡 partial | TB2.1 renders; **TB v4.1 board: DS 38.5%, Hy4 37.9%, GLM-Flash 37.0%** (Nov 27) |
@@ -376,16 +386,16 @@ Highlights (max): GPQA 93.5, HLE 43.5/56.0 tools, DeepSWE 67.5, TB2.1 88.3, **SW
 ## 5. Final consensus rankings
 
 **Overall intelligence (Go only, AA v5.0.2):**
-1. **Gemini 4 Argon (51, high)** · 2. **Kimi K3.1 Pro (47, max)** · 3. **Qwen4 Max (43)** · 4. Muse Spark 1.3 (37, max) ⚠️ trains · 5. Claude Haiku 5.5 (37, max) · 6. Hy4 GA / Grok 4.7 (35) · 8. Qwen3.8 Max (34, 0902 snapshot ⚠️) · 9. DeepSeek V4.1 Flash 1017 (32, max — the served SKU) · 10. GLM-5.3 (32, max; low 23) · 11. MiMo-V2.6-Pro (30) · 12. Step 5 Preview / MiniMax M3.1 Flash (29) · 14. GLM-5.3-Flash / GPT 6 Luna / Qwen3.8 Flash (28) · 17. MiMo-V2.6-Flash (27) · 18. GPT 5.6 Luna (24) · 19. DeepSeek V4 Pro (23, legacy) · 20. MiniMax M3 (19) · 21. Beam Free (18) · 22. Kimi K3 (17, low only ⚠️). **Not measured (v5.0.2):** Kimi K2.7 Code · Hy3 · Qwen3.7 Plus · Muse Spark 1.2 · DeepSeek base checkpoint (not the served SKU) · Qwen3.8 Max 0803 (the Go SKU) · Kimi K3 (max) · Hy4 preview. Removed: GLM-5.2 (Nov 19) · LongCat-2.0 (Nov 22). **Not on AA:** Iceman Contributor Free · HungerG Free (NEW Nov 24) · Hy4 Flash Free.
+1. **Gemini 4 Argon (51, high)** · 2. **Kimi K3.1 Pro / MiniMax M4 (47)** · 4. **Qwen4 Max (43)** · 5. **GLM-5.4 (42)** · 6. **Step 5 (40)** · 7. Muse Spark 1.3 (37, max) ⚠️ trains · 8. Claude Haiku 5.5 (37, max) · 9. Hy4 GA / Grok 4.7 (35) · 11. Qwen3.8 Max (34, 0902 snapshot ⚠️) · 12. DeepSeek V4.1 Flash 1017 (32, max — the served SKU) · 13. GLM-5.3 (32, max; low 23) · 14. MiMo-V2.6-Pro (30) · 15. MiniMax M3.1 Flash (29) · 16. GLM-5.3-Flash / GPT 6 Luna / Qwen3.8 Flash (28) · 19. MiMo-V2.6-Flash (27) · 20. Hy4 flash / GPT 5.6 Luna (24) · 22. DeepSeek V4 Pro (23, legacy) · 23. MiniMax M3 (19) · 24. Beam Contributor (18) · 25. Kimi K3 (17, low only ⚠️). **Not measured (v5.0.2):** SubQ Savant 1.4 Free · Hy3 · Qwen3.7 Plus · Muse Spark 1.2 · DeepSeek base checkpoint · Qwen3.8 Max 0803 · Kimi K3 (max) · Hy4 preview. Removed: Kimi K2.7 Code (Dec 1) · HungerG Free · GLM-5.2 · LongCat-2.0. **Not on AA:** Iceman Contributor Free · Hy4 Flash Free.
 
 **Agentic coding (Go only, independent-evidence weighted):**
-1. **Gemini 4 Argon** (AA 51, Vals repriced Nov-21 — see §4, 55-day retained) · 2. **Kimi K3.1 Pro** (AA 47, privacy-safe) · 3. **Qwen4 Max** (AA 43; Vals repriced Nov-21; agentic evidence thin) · 4. Kimi K3 (TB2.1 88.3 / DeepSWE 67.5 verified; AA 17 @low — do not over-read) · 5. GLM-5.3 (Vals 59.85%) · 6. Grok 4.7 (Vals 58.62%) · 7. DeepSeek V4.1 Flash (value king; Vals 61.26%) · 8. GPT 5.6 Luna · 9. **MiniMax M3.1 Flash** (value lane; Vals 53.78%) · 10. MiMo-V2.6-Pro (Vals 57.81%) · 11. GLM-5.3-Flash · 12. Qwen3.8 Max · 13. Step 5 (Vals 54.76%) · 14. Claude Haiku 5.5 (best cheap lab / best subagent; Vals 54.31%) · 15. Hy4 GA (Vals 59.35%) · 16. LongCat-2.0 (removed Nov 22). Free tier: DeepSeek V4.1 Flash Free / Hy4 Flash Free (zero-retention) + HungerG Free (NEW Nov 24) > Beam Free (18, no training) > Hy4 Flash Free (unmeasured). (GLM-5.3-Flash Free page-silent removed Nov 27; LongCat free→paid.)
+1. **Gemini 4 Argon** (AA 51, Vals 67.37% #6 of 45, 55-day retained, ~209/mo) · 2. **Kimi K3.1 Pro** (AA 47, Vals 60.88%, 0-day) · 3. **MiniMax M4** (AA 47, Vals 61.65%, 0-day, ~951/mo) · 4. **Qwen4 Max** (AA 43, Vals 61.66%; agentic evidence thin) · 5. **GLM-5.4** (AA 42; no Vals yet) · 6. **Step 5** (AA 40, Vals 53.06%) · 7. Kimi K3 (TB2.1 88.3 / DeepSWE 67.5 verified; AA 17 @low — do not over-read) · 8. GLM-5.3 (Vals 58.40%) · 9. Grok 4.7 (Vals 56.53%) · 10. DeepSeek V4.1 Flash (value king; Vals 59.66%) · 11. MiMo-V2.6-Pro (Vals 55.32%) · 12. **MiniMax M3.1 Flash** (cheap volume; Vals 51.75%) · 13. GLM-5.3-Flash · 14. Qwen3.8 Max · 15. Claude Haiku 5.5 (best cheap lab / subagent; Vals 57.04%) · 16. Hy4 GA (Vals 57.87%). Free tier: DeepSeek V4.1 Flash Free / Hy4 Flash Free (zero-retention) > SubQ (no training, retained) > Beam Contributor (18, now trains).
 
 **Design/frontend:** Muse Spark 1.3 > Kimi K3.1 Pro / K3 > GLM-5.3 > MiMo-Pro > Qwen3.8 Max. **Value:** MiMo-V2.6-Flash / DeepSeek V4.1 Flash / M3.1 Flash.
 
 **Vision/visual QA:** Qwen3.8 Max (OSWorld #1) > Kimi K3 > Muse Spark 1.3 > MiMo-Pro > Qwen3.8 Flash. For OCR: Qwen3.8 Max/Flash, DeepSeek V4.1 Flash (DocVQA 95.6).
 
-**The one-line summary:** the ceiling and the value story both changed — **Argon is the ceiling (AA 51, 851 req/mo measured, 50%-off through Nov 30 use-or-lose) but 55-day retained** — pick it for non-client planning, escalate privacy-safe to K3.1 Pro; the **cheap tier is re-derived (Q3.8 Flash drops to 28-tier)** — pick it on capacity/price/speed/privacy; **Haiku 5.5 (37) is the best cheap lab model**. **K3.1 Pro (47)** is the specialist ration (1M ctx, Max effort), **Qwen4 Max (43)** the fresh #3, and **DeepSeek V4.1 Flash (AA 32)** stays the volume king (46,642 req/mo measured, 10× multiplier).
+**The one-line summary:** the ceiling and the value story both changed — **Argon is the ceiling (AA 51, 209 req/mo measured, 50%-off through Nov 30 use-or-lose) but 55-day retained** — pick it for non-client planning, escalate privacy-safe to K3.1 Pro; the **cheap tier is re-derived (Q3.8 Flash drops to 28-tier)** — pick it on capacity/price/speed/privacy; **Haiku 5.5 (37) is the best cheap lab model**. **K3.1 Pro (47)** is the specialist ration (1M ctx, Max effort), **Qwen4 Max (43)** the fresh #3, and **DeepSeek V4.1 Flash (AA 32)** stays the volume king (45,382 req/mo measured, 10× multiplier).
 
 ---
 
