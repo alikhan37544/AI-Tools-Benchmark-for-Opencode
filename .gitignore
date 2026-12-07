@@ -4,3 +4,8 @@
 # OS / editor noise
 .DS_Store
 *.swp
+
+# Python / benchmark scratch
+__pycache__/
+*.pyc
+analysis/benchmarks/*.partial.json

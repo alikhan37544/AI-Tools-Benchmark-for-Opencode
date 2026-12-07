@@ -1,0 +1,664 @@
+{
+  "meta": {
+    "tag": "recommended-r2",
+    "date": "2026-12-07",
+    "started_utc": "2026-12-07T14:35:58.439305+00:00",
+    "finished_utc": "2026-12-07T14:37:07.036160+00:00",
+    "base_url": "https://lucencode-gateway.blacksmoke-eaef5c7c.centralindia.azurecontainerapps.io",
+    "prompt": "Write the numbers 1 through 50 separated by single spaces. No other text.",
+    "max_tokens": 256,
+    "catalog_count": 560,
+    "selected_count": 17,
+    "plan": {
+      "slug": "solo",
+      "name": "Observer"
+    },
+    "usage_before": {
+      "cost_cap_usd": "1.00000000",
+      "settled_cost_usd": "0.03391687",
+      "reserved_cost_usd": "0.00000000",
+      "remaining_cost_usd": "0.96608313",
+      "percent_used": "3.39",
+      "request_count": 196,
+      "inflight_requests": 0,
+      "input_tokens": 26712511,
+      "output_tokens": 258027,
+      "cached_tokens": 23973120
+    },
+    "usage_after": {
+      "cost_cap_usd": "1.00000000",
+      "settled_cost_usd": "0.03765754",
+      "reserved_cost_usd": "0.00000000",
+      "remaining_cost_usd": "0.96234246",
+      "percent_used": "3.77",
+      "request_count": 213,
+      "inflight_requests": 0,
+      "input_tokens": 26714405,
+      "output_tokens": 260012,
+      "cached_tokens": 23973632
+    },
+    "models": {
+      "lucencode/smart-auto": {
+        "upstream_label": null,
+        "input_token_limit": null,
+        "max_output_tokens": null,
+        "modality": null,
+        "reasoning_levels": null
+      },
+      "cb/deepseek-v4.1-flash": {
+        "upstream_label": "DeepSeek V4.1 Flash",
+        "input_token_limit": 1000000,
+        "max_output_tokens": 393216,
+        "modality": "text,image",
+        "reasoning_levels": null
+      },
+      "cb/glm-5.3": {
+        "upstream_label": "GLM 5.3",
+        "input_token_limit": 1000000,
+        "max_output_tokens": 48000,
+        "modality": "text",
+        "reasoning_levels": [
+          "low",
+          "high",
+          "max"
+        ]
+      },
+      "cb/gpt-5.4": {
+        "upstream_label": "GPT 5.4",
+        "input_token_limit": 272000,
+        "max_output_tokens": 128000,
+        "modality": "text,image",
+        "reasoning_levels": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "cb/gpt-5.6-luna": {
+        "upstream_label": "GPT 5.6 Luna",
+        "input_token_limit": 272000,
+        "max_output_tokens": 128000,
+        "modality": "text,image",
+        "reasoning_levels": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "cb/kimi-k3": {
+        "upstream_label": "Kimi K3",
+        "input_token_limit": 1000000,
+        "max_output_tokens": 32000,
+        "modality": "text,image,video",
+        "reasoning_levels": [
+          "low",
+          "high",
+          "max"
+        ]
+      },
+      "cb/minimax-m3.1-flash": {
+        "upstream_label": "MiniMax M3.1 Flash",
+        "input_token_limit": 1000000,
+        "max_output_tokens": 128000,
+        "modality": "text,image",
+        "reasoning_levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "cc/claude-haiku-5-5": {
+        "upstream_label": "Claude Haiku 5.5",
+        "input_token_limit": 1000000,
+        "max_output_tokens": 128000,
+        "modality": "text,image",
+        "reasoning_levels": [
+          "none",
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "cc/claude-opus-5-5": {
+        "upstream_label": "Claude Opus 5.5",
+        "input_token_limit": 1000000,
+        "max_output_tokens": 128000,
+        "modality": "text,image",
+        "reasoning_levels": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "cc/claude-sonnet-5-5": {
+        "upstream_label": "Claude Sonnet 5.5",
+        "input_token_limit": 1000000,
+        "max_output_tokens": 128000,
+        "modality": "text,image",
+        "reasoning_levels": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "cx/gpt-5.6-terra": {
+        "upstream_label": "Terra",
+        "input_token_limit": 272000,
+        "max_output_tokens": 128000,
+        "modality": "text,image",
+        "reasoning_levels": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "cx/gpt-6-astra": {
+        "upstream_label": "GPT 6 Astra",
+        "input_token_limit": 272000,
+        "max_output_tokens": 128000,
+        "modality": "text,image",
+        "reasoning_levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "cx/gpt-6-luna": {
+        "upstream_label": "GPT 6 Luna",
+        "input_token_limit": 272000,
+        "max_output_tokens": 128000,
+        "modality": "text,image",
+        "reasoning_levels": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "cx/gpt-6-sol": {
+        "upstream_label": "GPT 6 Sol",
+        "input_token_limit": 272000,
+        "max_output_tokens": 128000,
+        "modality": "text,image",
+        "reasoning_levels": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "cx/gpt-6.1-sol": {
+        "upstream_label": "GPT 6.1 Sol",
+        "input_token_limit": 500000,
+        "max_output_tokens": 128000,
+        "modality": "text,image",
+        "reasoning_levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "cx/gpt-6.1-terra": {
+        "upstream_label": "GPT 6.1 Terra",
+        "input_token_limit": 500000,
+        "max_output_tokens": 128000,
+        "modality": "text,image",
+        "reasoning_levels": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "zai/glm-5.3-flash": {
+        "upstream_label": "GLM 5.3 Flash",
+        "input_token_limit": 1000000,
+        "max_output_tokens": 128000,
+        "modality": "text,image,video",
+        "reasoning_levels": [
+          "low",
+          "high",
+          "max"
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "model": "lucencode/smart-auto",
+      "served_model": "cb/minimax-m3.1-flash",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 2.383,
+      "first_event_s": 1.765,
+      "total_s": 2.384,
+      "completion_tokens": 117,
+      "reasoning_tokens": 15,
+      "tokens_per_s": 49.1,
+      "cost_usd": 1e-05,
+      "usage": {
+        "completion_tokens": 117,
+        "completion_tokens_details": {
+          "reasoning_tokens": 15
+        },
+        "cost": 1e-05,
+        "prompt_tokens": 203,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 379
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cb/deepseek-v4.1-flash",
+      "served_model": "cb/deepseek-v4.1-flash",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 1.876,
+      "first_event_s": 1.499,
+      "total_s": 1.902,
+      "completion_tokens": 128,
+      "reasoning_tokens": 28,
+      "tokens_per_s": 67.3,
+      "cost_usd": 1e-05,
+      "usage": {
+        "completion_tokens": 128,
+        "completion_tokens_details": {
+          "reasoning_tokens": 28
+        },
+        "cost": 1e-05,
+        "prompt_tokens": 38,
+        "total_tokens": 225
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cb/glm-5.3",
+      "served_model": "cb/glm-5.3",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 2.277,
+      "first_event_s": 1.444,
+      "total_s": 2.468,
+      "completion_tokens": 108,
+      "reasoning_tokens": 8,
+      "tokens_per_s": 43.8,
+      "cost_usd": 1e-05,
+      "usage": {
+        "completion_tokens": 108,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8
+        },
+        "cost": 1e-05,
+        "prompt_tokens": 20,
+        "total_tokens": 187
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cb/gpt-5.4",
+      "served_model": "cb/gpt-5.4",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 2.963,
+      "first_event_s": 2.963,
+      "total_s": 3.417,
+      "completion_tokens": 114,
+      "reasoning_tokens": 9,
+      "tokens_per_s": 33.4,
+      "cost_usd": 0.00087625,
+      "usage": {
+        "completion_tokens": 114,
+        "completion_tokens_details": {
+          "reasoning_tokens": 9
+        },
+        "cost": 0.00087625,
+        "prompt_tokens": 17,
+        "total_tokens": 190
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cb/gpt-5.6-luna",
+      "served_model": "cb/gpt-5.6-luna",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 1.823,
+      "first_event_s": 1.8,
+      "total_s": 2.455,
+      "completion_tokens": 103,
+      "reasoning_tokens": 0,
+      "tokens_per_s": 42.0,
+      "cost_usd": 6.096e-05,
+      "usage": {
+        "completion_tokens": 103,
+        "cost": 6.096e-05,
+        "prompt_tokens": 17,
+        "total_tokens": 179
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cb/kimi-k3",
+      "served_model": "cb/kimi-k3",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 4.625,
+      "first_event_s": 1.481,
+      "total_s": 4.882,
+      "completion_tokens": 253,
+      "reasoning_tokens": 144,
+      "tokens_per_s": 51.8,
+      "cost_usd": 6.9768e-05,
+      "usage": {
+        "completion_tokens": 253,
+        "completion_tokens_details": {
+          "reasoning_tokens": 144
+        },
+        "cost": 6.9768e-05,
+        "prompt_tokens": 103,
+        "total_tokens": 415
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cb/minimax-m3.1-flash",
+      "served_model": "cb/minimax-m3.1-flash",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 1.964,
+      "first_event_s": 1.341,
+      "total_s": 1.964,
+      "completion_tokens": 116,
+      "reasoning_tokens": 14,
+      "tokens_per_s": 59.1,
+      "cost_usd": 1e-05,
+      "usage": {
+        "completion_tokens": 116,
+        "completion_tokens_details": {
+          "reasoning_tokens": 14
+        },
+        "cost": 1e-05,
+        "prompt_tokens": 203,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 378
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cc/claude-haiku-5-5",
+      "served_model": "cc/claude-haiku-5-5",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 0.815,
+      "first_event_s": 0.815,
+      "total_s": 1.113,
+      "completion_tokens": 101,
+      "reasoning_tokens": 0,
+      "tokens_per_s": 90.8,
+      "cost_usd": 2.36457e-05,
+      "usage": {
+        "completion_tokens": 101,
+        "cost": 2.36457e-05,
+        "prompt_tokens": 454,
+        "total_tokens": 555
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cc/claude-opus-5-5",
+      "served_model": "cc/claude-opus-5-5",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 1.015,
+      "first_event_s": 1.015,
+      "total_s": 1.616,
+      "completion_tokens": 101,
+      "reasoning_tokens": 0,
+      "tokens_per_s": 62.5,
+      "cost_usd": 0.000792948,
+      "usage": {
+        "completion_tokens": 101,
+        "cost": 0.000792948,
+        "prompt_tokens": 158,
+        "total_tokens": 259
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cc/claude-sonnet-5-5",
+      "served_model": "cc/claude-sonnet-5-5",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 0.906,
+      "first_event_s": 0.906,
+      "total_s": 1.329,
+      "completion_tokens": 101,
+      "reasoning_tokens": 0,
+      "tokens_per_s": 76.0,
+      "cost_usd": 0.0003354,
+      "usage": {
+        "completion_tokens": 101,
+        "cost": 0.0003354,
+        "prompt_tokens": 454,
+        "total_tokens": 555
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cx/gpt-5.6-terra",
+      "served_model": "cx/gpt-5.6-terra",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 1.223,
+      "first_event_s": 1.223,
+      "total_s": 3.561,
+      "completion_tokens": 103,
+      "reasoning_tokens": 0,
+      "tokens_per_s": 28.9,
+      "cost_usd": 0.0002604,
+      "usage": {
+        "completion_tokens": 103,
+        "cost": 0.0002604,
+        "prompt_tokens": 33,
+        "total_tokens": 136
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cx/gpt-6-astra",
+      "served_model": "cx/gpt-6-astra",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 2.041,
+      "first_event_s": 2.041,
+      "total_s": 4.413,
+      "completion_tokens": 103,
+      "reasoning_tokens": 0,
+      "tokens_per_s": 23.3,
+      "cost_usd": 0.000822,
+      "usage": {
+        "completion_tokens": 103,
+        "cost": 0.000822,
+        "prompt_tokens": 33,
+        "total_tokens": 136
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cx/gpt-6-luna",
+      "served_model": "cx/gpt-6-luna",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 6.948,
+      "first_event_s": 6.948,
+      "total_s": 9.331,
+      "completion_tokens": 115,
+      "reasoning_tokens": 0,
+      "tokens_per_s": 12.3,
+      "cost_usd": 1.08832e-05,
+      "usage": {
+        "completion_tokens": 115,
+        "cost": 1.08832e-05,
+        "prompt_tokens": 33,
+        "total_tokens": 148
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cx/gpt-6-sol",
+      "served_model": "cx/gpt-6-sol",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 1.706,
+      "first_event_s": 1.706,
+      "total_s": 3.471,
+      "completion_tokens": 103,
+      "reasoning_tokens": 0,
+      "tokens_per_s": 29.7,
+      "cost_usd": 0.0001644,
+      "usage": {
+        "completion_tokens": 103,
+        "cost": 0.0001644,
+        "prompt_tokens": 33,
+        "total_tokens": 136
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cx/gpt-6.1-sol",
+      "served_model": "cx/gpt-6.1-sol",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 2.06,
+      "first_event_s": 2.06,
+      "total_s": 4.781,
+      "completion_tokens": 103,
+      "reasoning_tokens": 0,
+      "tokens_per_s": 21.5,
+      "cost_usd": 0.0001644,
+      "usage": {
+        "completion_tokens": 103,
+        "cost": 0.0001644,
+        "prompt_tokens": 33,
+        "total_tokens": 136
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "cx/gpt-6.1-terra",
+      "served_model": "cx/gpt-6.1-terra",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 1.582,
+      "first_event_s": 1.582,
+      "total_s": 3.458,
+      "completion_tokens": 103,
+      "reasoning_tokens": 0,
+      "tokens_per_s": 29.8,
+      "cost_usd": 0.0001096,
+      "usage": {
+        "completion_tokens": 103,
+        "cost": 0.0001096,
+        "prompt_tokens": 33,
+        "total_tokens": 136
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "model": "zai/glm-5.3-flash",
+      "served_model": "zai/glm-5.3-flash",
+      "status": 200,
+      "error": null,
+      "curl_stderr": null,
+      "ttft_s": 4.328,
+      "first_event_s": 3.573,
+      "total_s": 4.495,
+      "completion_tokens": 113,
+      "reasoning_tokens": 12,
+      "tokens_per_s": 25.1,
+      "cost_usd": 1e-05,
+      "usage": {
+        "completion_tokens": 113,
+        "completion_tokens_details": {
+          "reasoning_tokens": 12
+        },
+        "cost": 1e-05,
+        "prompt_tokens": 29,
+        "total_tokens": 142
+      },
+      "finish_reason": "stop",
+      "numbers_ok": true,
+      "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # 17 — LucentraCode vs OpenCode Go: the $10 switch, stress-tested
 
-> **Snapshot: December 7, 2026.** Primary sources retrieved the same day: `lucentracode.com/{pricing,models,privacy,terms,usage-policy,refund-policy,security,getting-started,cli-commands,integrations,configuration,supported-models,api-reference,community}`, `platform.lucentracode.com/plans` in **US** and **IN** regions, npm registry (`lucentracode@0.2.10`), the public JS bundle, Product Hunt, HN Algolia, PullPush/Reddit, GitHub, and MCA aggregators. Go figures use the **Dec 6 measured profile**: 38,541 requests/30d; **3,272 input / 816 output+reasoning / 212,380 cache-read** per request; DeepSeek pinned at **$0.002204/req**. AA scores are v5.0.2 unless marked. ₹ at **₹88/$** (assumption for the rupee columns).
+> **Snapshot: December 7, 2026.** Primary sources retrieved the same day: `lucentracode.com/{pricing,models,privacy,terms,usage-policy,refund-policy,security,getting-started,cli-commands,integrations,configuration,supported-models,api-reference,community}`, `platform.lucentracode.com/plans` in **US** and **IN** regions, npm registry (`lucentracode@0.2.10`), the public JS bundle, Product Hunt, HN Algolia, PullPush/Reddit, GitHub, and MCA aggregators. Go figures use the **Dec 6 measured profile**: 38,541 requests/30d; **3,272 input / 816 output+reasoning / 212,380 cache-read** per request; DeepSeek pinned at **$0.002204/req**. AA scores are v5.0.2 unless marked. ₹ at **₹88/$** (assumption for the rupee columns). **Hands-on addendum (§11, added later the same day):** upstream OpenCode 2.4.1 integration, gateway limits, plan concurrency, and a quick measured benchmark.
 
 ## 1. The finding that decides the switch
 
@@ -145,11 +145,13 @@ The biggest loss is **MiniMax M4** (AA 47, 951 req/mo, 1M ctx, 150 tok/s, ZDR). 
 | Weekly | Not published (India Observer bills weekly) | 50%, Mon 00:00 UTC |
 | Monthly | Pool resets each period; no rollover stated | 100% of shared allowance |
 | Overage | No metered overage; upgrade | Extra Usage opt-in → Zen PAYG |
-| Concurrency | 1 / 3 / 6 parallel | Not published as a number |
+| Concurrency | 1 / 3 / 6 parallel (Observer / Operator / Obsessed; published plan table; the 429 body carries `max_parallel_requests`) | Not published as a number |
+| Completion cap | **32,768 output tokens/request** (hard gateway limit; `/v1/models` advertises up to 393k) | Provider/model cap |
+| Model IDs | Concrete `<prefix>/<model>` required; bare aliases return `503 pricing_unavailable` | n/a |
 | Models | 21 (10 common + 11 frontier/legacy) | 32, incl. M4, Qwen4, GLM-5.4, Step 5, Grok, MiMo, Hy4, free |
 | Ceiling | AA 59 (Opus 5.5) | AA 51 (Argon) |
 | Privacy | **May train; no ZDR**; no retention window; no SOC 2/ISO | ZDR lanes + free twins; Argon 55-day |
-| Client | Own OpenCode fork; no BYOK/public API | Native OpenCode |
+| Client | Own OpenCode fork; **undocumented OpenAI-compatible gateway usable from upstream OpenCode 2.4.1 (measured)**; no BYOK/public API docs | Native OpenCode |
 | India | Razorpay; UPI not documented; weekly Observer; +18% GST | UPI; $10 |
 | Refunds | Non-refundable; auto-renew | Standard plan terms |
 | “Unlimited” | Obsessed DS/GLM-Flash; contradicted; no fair-use | No claim |
@@ -188,3 +190,150 @@ The biggest loss is **MiniMax M4** (AA 47, 951 req/mo, 1M ctx, 150 tok/s, ZDR). 
 6. Is the served model attested, or can Smart Auto substitute silently? The client trusts a header.
 7. What is the retention window and subprocessor list? Not published.
 8. Is the MCA status active? Aggregators conflict; check the official portal before paying.
+
+## 11. Hands-on addendum (Dec 7, 2026) — upstream OpenCode + the LucentraCode gateway
+
+> Added after the vendor comparison. These are operational measurements from an active **Observer** account and the `lucentracode@0.2.10` binary; they do not re-litigate the marketing/platform gap above. The headline: the gateway is effectively an OpenAI-compatible endpoint, so it can be driven from **upstream OpenCode 2.4.1**, but Observer’s **one parallel request** is the integration constraint.
+
+### 11.1 The gateway is a usable OpenAI-compatible provider
+
+- **Base URL (0.2.10):** `https://lucencode-gateway.blacksmoke-eaef5c7c.centralindia.azurecontainerapps.io/v1`. The binary reads `LUCENTRACODE_API_BASE_URL` as an override.
+- **Auth:** `Authorization: Bearer <key>`. The key the CLI writes to `~/.local/share/lucentracode/auth.json` works directly against `/v1/models`, `/v1/me`, `/v1/me/usage`, and `/v1/chat/completions`.
+- **Catalog:** 578 IDs on Dec 7, but **255 are `owned_by: alias`**. Aliases (e.g. `deepseek-v4.1-flash`) return `503 pricing_unavailable`; only concrete `<prefix>/<model>` IDs (e.g. `cb/deepseek-v4.1-flash`, `cx/gpt-6.1-sol`) are billable. **310** concrete IDs are chat/text; **19** are recommended (18 concrete + `lucencode/smart-auto`).
+- **Smart Auto:** `lucencode/smart-auto` routes server-side. A trivial prompt returned `model: cb/minimax-m3.1-flash`; the client only sees the routed model in the response.
+- **OpenCode recipe:** use the native `@opencode/ai/providers/openai-compatible` runtime, `modelID` for the slash-bearing upstream ID, and a slash-free key for the OpenCode model ID:
+
+```jsonc
+{
+  "providers": {
+    "lucentracode": {
+      "name": "LucentraCode",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://lucencode-gateway.blacksmoke-eaef5c7c.centralindia.azurecontainerapps.io/v1",
+        "apiKey": "{file:~/.secrets/lucentracode-key}",
+        "chunkTimeout": 120000
+      },
+      "models": {
+        "cb-deepseek-v4.1-flash": {
+          "modelID": "cb/deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "limit": { "context": 1000000, "output": 32768 }
+        }
+      }
+    }
+  }
+}
+```
+
+### 11.2 Measured gateway limits
+
+| Limit | Measured behavior |
+|---|---|
+| Completion tokens | **32,768 per request.** `/v1/models` advertises up to **393,216** for `cb/deepseek-v4.1-flash`, but `max_tokens > 32768` returns `422 Requested completion-token limit exceeds the maximum this gateway allows (32768)`. Clamp every OpenCode model’s `limit.output` to 32,768 (or the model’s lower maximum). |
+| Alias IDs | `503 pricing_unavailable`; use concrete `<prefix>/<model>` IDs. |
+| Parallel requests | **Observer 1, Operator 3, Obsessed 6** (published plan table). The 429 body includes `"max_parallel_requests": 1` on Observer. |
+| Context | Per model: 1 M for most recommended routes; 272 k–500 k for GPT routes. |
+| Billing | Subscription/credit pool, not per-token USD; the gateway still returns `usage.cost` per response. |
+| Enforced cost meter | `/v1/me/usage` on this Observer account reports **`cost_cap_usd: $1.00`**, `settled_cost_usd: $0.02878236`, **`percent_used: 2.88%`** after 173 requests. The CLI labels this an “internal model-cost allowance (not a bill)”; the advertised $200 pool is not visible in the endpoint. |
+
+**The meter gap is 200×.** The live gateway exposes a **$1.00** internal cost cap for this Observer period, while the marketing page sells a **$200** pool. The CLI’s usage percentage is calculated against the $1.00, not the $200. Whether the $200 is a separate billing credit or the $1 is a routing guardrail is unpublished; until the vendor reconciles it, **treat the $1 meter as the only client-visible enforcement**. At the measured per-request costs in §11.5, $1 covers roughly **100k** DeepSeek/GLM-Flash requests but only **~900** GPT-6-Astra requests; the $200 pool would imply 200× those figures.
+
+### 11.3 Why Observer + upstream OpenCode deadlocks (and the fix)
+
+OpenCode fires hidden maintenance requests (`title`, `summary`, `compaction`) alongside the main session request. On Observer’s single slot, the title request can hold the slot; the main request gets a 429, OpenCode retries, and a failed/aborted call can leave a **stale reservation**:
+
+- `GET /v1/me/usage` showed `inflight_requests: 1`, `reserved_cost_usd: 0.00079648`, unchanged across polls.
+- The first occurrence cleared after roughly **25–30 minutes**; a second persisted for **over an hour** before testing stopped. No client-side release endpoint was found — `/v1/me/cache`, `/v1/me/usage`, and the OpenAI-compatible surface expose counts, not cancellation.
+- On Observer that blocks **every** new request. On Operator/Obsessed it would consume one of 3/6 slots and leave headroom, but it is still a vendor-side leak.
+- **A new API key does not help.** A freshly created key returned the same account-wide `request_count` and `settled_cost` as the old key, even though the `key_prefix` changed. Usage and concurrency are per account, not per key; rotating keys does not clear a stale reservation.
+- **Verified after the slot cleared:** with the hidden agents moved off LucentraCode, `opencode run --model lucentracode/cb-deepseek-v4.1-flash` returned `OK`, and `inflight_requests` returned to 0. The integration itself works; the failure mode is concurrency, not the provider recipe.
+
+**Fix for Observer:** keep the hidden agents off LucentraCode. Route them to another provider (shown here with OpenCode Go; any working provider will do):
+
+```jsonc
+{
+  "agents": {
+    "title":      { "model": "opencode-go/deepseek-v4.1-flash" },
+    "summary":    { "model": "opencode-go/deepseek-v4.1-flash" },
+    "compaction": { "model": "opencode-go/deepseek-v4.1-flash" }
+  }
+}
+```
+
+This leaves LucentraCode with only the main session request. It does not remove the 32,768 cap or the alias-ID rule.
+
+### 11.4 Does Operator or Obsessed fix it?
+
+| Plan | Parallel | Fixes Observer’s single-slot contention? | Price | Pool |
+|---|---:|---|---:|---:|
+| Observer | 1 | **No** — requires the agent override above | $10/mo | $200 |
+| Operator | 3 | **Yes** — main + title + one subagent fit | $20/mo | $400 |
+| Obsessed | 6 | **Yes** — heavier subagent/fan-out workloads | $40/mo | $800 |
+
+Operator/Obsessed remove the *concurrency* failure mode, not the gateway-wide limits: **32,768 output tokens/request** and **concrete model IDs only** apply on every tier. A leaked reservation also still consumes a slot until the gateway releases it; with 3 or 6 slots it no longer blocks all work.
+
+### 11.5 Recommended-model benchmark (Observer, 17 models, 3 passes)
+
+Scoped to the vendor’s `lucencode_recommended` set + Smart Auto — **not** the 295-route catalog of duplicates/aliases. Each model was run **3 times**; the table shows medians. Prompt: “Write the numbers 1 through 50 separated by single spaces.” · `max_tokens=256` · streaming · sequential. **All 17 routes returned 200 in every pass.**
+
+**Why scoped:** `/v1/models` is dynamic (560–578 IDs across minutes; 295–310 concrete text routes). A broader spot check hit provider `429` (“providers out of quota”), `502 upstream error`, and `503 pricing_unavailable` even on concrete IDs. The recommended flag is the stable subset; duplicates and deprecated routes are not a useful benchmark.
+
+| Model | TTFT median | Total median | Total range | tok/s | Cost/req | Reply |
+|---|---:|---:|---|---:|---:|---:|
+| `cc/claude-haiku-5-5` | **0.93s** | **1.15s** | 1.11–1.23s | **87.8** | $0.000024 | 3/3 |
+| `cc/claude-sonnet-5-5` | 1.16s | 1.52s | 1.33–3.62s | 66.3 | $0.000335 | 3/3 |
+| `cc/claude-opus-5-5` | 0.91s | 1.53s | 1.46–1.62s | 66.0 | $0.000793 | 3/3 |
+| `cb/deepseek-v4.1-flash` | 1.88s | 1.90s | 1.72–2.17s | 67.3 | $0.000010 | 3/3 |
+| `cb/minimax-m3.1-flash` | 1.96s | 2.03s | 1.96–2.06s | 54.4 | $0.000010 | 3/3 |
+| `lucencode/smart-auto` | 2.07s | 2.20s | 2.08–2.38s | 49.1 | $0.000010 | 3/3 |
+| `cb/glm-5.3` | 2.28s | 2.47s | 2.15–2.77s | 52.4 | $0.000010 | 3/3 |
+| `cb/gpt-5.6-luna` | 1.91s | 2.53s | 2.46–2.92s | 40.7 | $0.000061 | 3/3 |
+| `zai/glm-5.3-flash` | 2.94s | 3.09s | 1.83–4.50s | 35.9 | $0.000010 | 3/3 |
+| `cb/gpt-5.4` | 2.96s | 3.42s | 3.22–3.94s | 33.4 | $0.000876 | 3/3 |
+| `cx/gpt-6.1-terra` | 1.85s | 3.47s | 3.46–4.39s | 29.7 | $0.000110 | 3/3 |
+| `cx/gpt-5.6-terra` | 1.23s | 3.56s | 3.55–3.62s | 28.9 | $0.000260 | 3/3 |
+| `cx/gpt-6-sol` | 2.04s | 3.75s | 3.47–4.42s | 27.5 | $0.000164 | 3/3 |
+| `cx/gpt-6.1-sol` | 2.08s | 3.95s | 3.92–4.78s | 26.1 | $0.000164 | 3/3 |
+| `cx/gpt-6-astra` | 2.54s | 4.41s | **3.92–17.91s** | 23.3 | $0.000822 | 3/3 |
+| `cb/kimi-k3` | 4.64s | 5.20s | 4.88–6.06s | 42.2 | $0.000070 | 2/3 |
+| `cx/gpt-6-luna` | 7.47s | 9.90s | **9.33–20.50s** | 11.5 | $0.000011 | 3/3 |
+
+**What it says:**
+- **Claude Haiku 5.5** is the median speed winner: 0.93s TTFT, 1.15s total, 87.8 tok/s. Sonnet 5.5 and Opus 5.5 are ~1.5s total; DeepSeek V4.1 Flash is the best cheap route at 1.90s / 67.3 tok/s / ~$0.00001.
+- **MiniMax M3.1 Flash** (2.03s) and **Smart Auto** (2.20s) are the next cheap band. Smart Auto served `cb/minimax-m3.1-flash` in all three passes.
+- **GPT routes are slower:** GPT 6.1 Terra 3.47s, GPT 6 Sol 3.75s, GPT 6.1 Sol 3.95s, GPT 6 Astra 4.41s median — but Astra ranged **3.92–17.91s**, and GPT 6 Luna ranged **9.33–20.50s**. Single-sample numbers are misleading; use the median.
+- **Cost spread is ~85×:** cheap routes ~$0.00001; Opus 5.5 $0.000793, Astra $0.000822, GPT 5.4 $0.000876. At $1, cheap routes cover ~100k requests; the premium routes cover ~1.1k–1.3k.
+- **Kimi K3** completed 2/3 passes; one hit the 256-token cap with 155 reasoning tokens (`finish=length`). The “Reply” column measures completion under the cap, not model quality.
+- **Usage delta (3 passes):** **53 requests**, **$0.011298**, **1.13 pp** (3.01% → 4.14%), average **$0.000213/request**. After reload, the dashboard should show **231 requests / 4.14% / $0.04137** (from the screenshot’s 173 / 2.88% / $0.02878).
+- **Limitations:** 3 passes, not a controlled load test; short non-agentic prompt; TTFT includes reasoning time; the catalog is dynamic; structural limits (32,768 output cap, concrete IDs, 1/3/6 parallel) are unchanged.
+
+Raw data: **[median table](./benchmarks/lucentracode-2026-12-07-recommended-median.md)** · **[pass 1](./benchmarks/lucentracode-2026-12-07-recommended.json)** · **[pass 2](./benchmarks/lucentracode-2026-12-07-recommended-r2.json)** · **[pass 3](./benchmarks/lucentracode-2026-12-07-recommended-r3.json)** · **[pass 1 summary](./benchmarks/lucentracode-2026-12-07-recommended.summary.md)**.
+
+### 11.6 Advertised vs enforced: the $200 pool vs the $1.00 meter
+
+The dashboard screenshot (Dec 7, 2026) and `/v1/me/usage` agree exactly:
+
+- **173 requests**, **2.88%** used, **$0.02878 settled of $1.00**, period **2026-12-07 → 2026-12-13**.
+- API fields: `cost_cap_usd=1.00000000`, `settled_cost_usd=0.02878236`, `percent_used=2.88`, `input_tokens=26,710,276`, `output_tokens=255,614`, `cached_tokens=23,972,736`.
+- The dashboard labels the $1.00 an **“Internal model-cost allowance, not an invoice.”** The CLI uses the same wording. The **$200 marketing pool is not visible** in the dashboard or API.
+- After the 3-pass recommended sweep: **231 requests, 4.14%, $0.04137** (from the screenshot’s 173 / 2.88% / $0.02878). The benchmark itself added **53 requests / $0.011298 / 1.13 pp**, average **$0.000213/request**.
+
+| Source | Observer allowance | Requests covered at the measured real-session average |
+|---|---:|---:|
+| Marketing `/pricing` | **$200** | ~1.2M |
+| Platform `/plans` (GLM-5.3 Flash) | ~$40/week | ~240k |
+| **Dashboard / API** | **$1.00** | **~6,000** |
+
+At the measured real-session average (`$0.02878236 ÷ 173 = $0.00016637/request`), the **$1.00** meter covers ~**6,000** requests; the advertised **$200** would cover ~**1.2M**. Your measured month (38,541 requests) would cost ~**$6.41** at this average — **6.4× the $1 cap**, while the $200 pool would cover ~**31 months**. At ~1,285 requests/day, the $1 meter lasts about **4.7 days**; the current period is **6 days**.
+
+The benchmark’s short-prompt average was **$0.000213/request** (3 passes, 53 requests); at that mix, $1 covers ~**4,700** requests. The real-session average is the capacity-relevant number; the short-prompt average is the model-comparison number.
+
+Model choice dominates the burn rate. At the benchmark’s short-prompt costs:
+
+- $1 ≈ **100k** requests on DeepSeek V4.1 Flash / GLM-5.3 Flash (~$0.00001 each).
+- $1 ≈ **900** requests on GPT 6 Astra (~$0.001096 each).
+
+**Verdict:** on the only user-facing meter, the Observer allowance is **$1.00**, not **$200** — a **200× gap**. The vendor’s “internal … not an invoice” wording leaves room for a separate credit pool, but no such pool, ledger, or conversion is exposed. Until the vendor reconciles the marketing pool, the ~$40 platform card, and the **$1.00** dashboard meter, the enforceable limit is the $1.00. This is a **material misrepresentation on the available evidence**, not a settled fraud finding.
+
+**Caveat:** the 173-request mix includes premium benchmark calls; a pure DeepSeek-heavy month may have a lower average. The dashboard’s own `settled_cost_usd` and `percent_used` are the authoritative meter for this period.
