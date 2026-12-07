@@ -539,6 +539,50 @@ p.prose .chip{white-space:normal}
 .wn-card p{margin:0;font-size:12.5px;line-height:1.55;color:var(--txt-2)}
 .wn-card p b{color:#fff}
 @media (max-width:600px){.notice-bar{margin:10px 0 0}.notice-bar .txt{flex-basis:100%;order:3}.whatsnew{margin-top:14px}}
+/* Lucentra mobile cards — keep the four-number comparison readable at 390px */
+.luc-cards{display:none}
+@media (max-width:1100px){
+  #tbl-luc-common{display:none}
+  .luc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:10px 0}
+  .luc-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:12px 13px}
+  .luc-card .lc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .luc-card .lc-name{font-weight:700;color:#fff;font-size:14px;line-height:1.3}
+  .luc-card .lc-aa{font-size:12px;color:var(--dim);white-space:nowrap}
+  .luc-card .lc-metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}
+  .luc-card .lc-metric{font-size:11px;color:var(--dim);line-height:1.35}
+  .luc-card .lc-metric b{display:block;font-size:14px;color:#fff;font-variant-numeric:tabular-nums}
+  .luc-card .lc-note{font-size:11.5px;color:var(--dim);line-height:1.5;margin-top:8px;border-top:1px solid var(--line-soft);padding-top:8px}
+}
+/* Stacked mobile tables — keep wide Lucentra tables readable at 390px */
+@media (max-width:700px){
+  .mstack thead{display:none}
+  .mstack,.mstack tbody,.mstack tr,.mstack td{display:block;width:100%}
+  .mstack tr{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:11px 12px;margin:9px 0}
+  .mstack td{border:none;padding:2px 0;white-space:normal;text-align:left;font-size:12.5px;color:var(--txt-2)}
+  .mstack td::before{content:attr(data-label);display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+  .mstack td:first-child{font-size:14px;font-weight:700;color:#fff;padding-bottom:4px}
+  .mstack td:first-child::before{display:none}
+  .mstack td.num{font-variant-numeric:tabular-nums}
+  .mstack td.note{font-size:12px;line-height:1.55;border-top:1px solid var(--line-soft);margin-top:6px;padding-top:6px}
+  .mstack td.note::before{display:none}
+  #tbl-luc-month td:nth-child(2)::before{content:'Go coverage'}
+  #tbl-luc-month td:nth-child(3)::before{content:'Pool coverage'}
+  #tbl-luc-month td:nth-child(4)::before{content:'Marketing coverage'}
+  #tbl-luc-only td:nth-child(2)::before{content:'AA'}
+  #tbl-luc-only td:nth-child(3)::before{content:'Marketing'}
+  #tbl-luc-only td:nth-child(4)::before{content:'Platform US'}
+  #tbl-luc-only td:nth-child(5)::before{content:'Platform IN'}
+  #tbl-luc-only td:nth-child(6)::before{content:'Face value'}
+  #tbl-luc-only td:nth-child(7)::before{content:'AA per $100'}
+  #tbl-go-only td:nth-child(2)::before{content:'AA'}
+  #tbl-go-only td:nth-child(3)::before{content:'Go cap'}
+  #tbl-go-only td:nth-child(4)::before{content:'Req/mo'}
+  #tbl-go-only td:nth-child(5)::before{content:'₹/1k'}
+  #tbl-go-only td:nth-child(6)::before{content:'AA/₹1k'}
+  #tbl-luc-limits td:nth-child(2)::before{content:'LucentraCode'}
+  #tbl-luc-limits td:nth-child(3)::before{content:'OpenCode Go'}
+  #tbl-luc-limits td:nth-child(4)::before{content:'Edge'}
+}
 </style>
 </head>
 <body>
@@ -577,6 +621,10 @@ p.prose .chip{white-space:normal}
       <button class="tabbtn" data-tab="india">India</button>
     </div>
     <div class="navgroup">
+      <span class="navlabel">Compare</span>
+      <button class="tabbtn" data-tab="lucentra">Lucentra vs OpenCode</button>
+    </div>
+    <div class="navgroup">
       <span class="navlabel">Stack</span>
       <button class="tabbtn" data-tab="omo">OmO</button>
       <button class="tabbtn" data-tab="plugins">Plugins</button>
@@ -610,6 +658,11 @@ p.prose .chip{white-space:normal}
       <a class="small" href="#changes" style="margin-left:auto">Full change log ↓</a>
     </div>
     <div class="wn-grid">
+      <div class="card danger wn-card">
+        <span class="chip chip-new">Dec 7 comparison</span>
+        <h3>LucentraCode vs OpenCode Go</h3>
+        <p>Marketing says <b>$3,000</b> of DeepSeek/GLM-Flash at $10; the live platform says <b>~$40</b> and “Varies”. The only verified number is the <b>20× pool</b>. <b>Verdict: do not switch</b>; at most test one ₹223 week. <a href="#lucentra" data-tab-link="lucentra">Open the deep dive →</a></p>
+      </div>
       <div class="card new wn-card">
         <span class="chip chip-new">New models</span>
         <h3>MiniMax M4 · GLM-5.4</h3>
@@ -1107,6 +1160,7 @@ p.prose .chip{white-space:normal}
 <section id="plans" class="tabpanel" aria-label="Plans">
   <h2>Best-value coding plans, ranked</h2>
 <p class="prose small">Ranked on verified cost per request at the same token profile, then adjusted for model quality (AA v5.0.2), quota transparency, OpenCode compatibility, privacy and <b>India availability</b> — a plan that cannot be bought from India has no rank. Every advertised unit (dollars, credits, requests, “3× usage”) is normalised to requests. <span class="chip chip-partial">heavy-mix basis</span> Cross-plan req/mo figures normalise every vendor on the frozen heavy mix so the comparison is apples-to-apples — Go's measured-basis figures are in the <a href="#value" data-tab-link="value">money table</a>. Vendor plan prices verified Oct 25, 2026; Go figures are Dec 6.</p>
+  <p class="small"><span class="chip chip-new">Dec 7</span> <b>LucentraCode</b> is the new raw-value challenger, but it is excluded from this ranking because it is a separate OpenCode fork, has no ZDR, and its marketing and platform tables disagree by up to <b>75×</b>. Full stress test → <a href="#lucentra" data-tab-link="lucentra">Lucentra vs OpenCode</a>.</p>
 
   <div class="tblwrap">
     <table class="tbl" id="tbl-plans">
@@ -1120,7 +1174,7 @@ p.prose .chip{white-space:normal}
         <th scope="col">India</th>
       </tr></thead>
       <tbody>
-        <tr><td class="num"><span class="rank">1</span></td><td class="name">OpenCode Go</td><td><b>Best overall. Buy first.</b> 31 models, one key, free floor, highest ceiling.</td><td>$10/mo<br><span class="small">Plus $40 · Teams $20/member (2-seat min)</span></td><td>Argon 51 · K3.1 Pro 47 · Qwen4 Max 43 · M3.1 Flash 29 · DeepSeek 32</td><td class="num"><span class="chip chip-partial">heavy mix</span><br>728 Argon · 269 K3.1<br>4,975 M3.1 · 32,258 DeepSeek</td><td><span class="chip chip-zdr">UPI</span></td></tr>
+        <tr><td class="num"><span class="rank">1</span></td><td class="name">OpenCode Go</td><td><b>Best overall. Buy first.</b> 32 models, one key, free floor, highest ceiling.</td><td>$10/mo<br><span class="small">Plus $40 · Teams $20/member (2-seat min)</span></td><td>Argon 51 · K3.1 Pro 47 · Qwen4 Max 43 · M3.1 Flash 29 · DeepSeek 32</td><td class="num"><span class="chip chip-partial">heavy mix</span><br>728 Argon · 269 K3.1<br>4,975 M3.1 · 32,258 DeepSeek</td><td><span class="chip chip-zdr">UPI</span></td></tr>
         <tr><td class="num"><span class="rank">2</span></td><td class="name">StepFun Step Plan Pro</td><td><b>Raw-value outlier.</b> Step 5 is now AA 40 (was 29) — test the $6.99 Mini first and verify credits.</td><td>$29/mo<br><span class="small">Mini $6.99 · Plus $9.99 · Max $99</span></td><td>Step 5 40</td><td class="num">~45,000 <span class="small">(if credit math holds)</span></td><td><span class="chip chip-zdr">Stripe</span></td></tr>
         <tr><td class="num"><span class="rank">3</span></td><td class="name">Z.ai GLM Coding Plan Lite</td><td><b>GLM-only lane.</b> Lite covers 1,319 peak / 2,639 off-peak; Go's $200 GLM-5.3 pool now covers ~3,720 heavy-mix req/mo — Go wins for mixed work, Lite only for a GLM-only workflow.</td><td>$18/mo<br><span class="small">Pro $80 · Max $168</span></td><td>GLM-5.3 32 · GLM-5.3-Flash 28</td><td class="num">1,319 peak · 2,639 off-peak</td><td><span class="chip chip-zdr">Card/PayPal</span></td></tr>
         <tr><td class="num"><span class="rank">4</span></td><td class="name">Xiaomi MiMo Token Plan Lite</td><td><b>Cheap MiMo entry.</b> Wins below the crossovers; Go wins above. No invoice.</td><td>$6/mo<br><span class="small">Standard $16 · Pro $50 · Max $100</span></td><td>MiMo-V2.6-Pro 30 · Flash 27</td><td class="num">1,218 Pro · 3,173 Flash</td><td><span class="chip chip-zdr">Waffo USD</span></td></tr>
@@ -1143,7 +1197,7 @@ p.prose .chip{white-space:normal}
         <th scope="col" class="num">≈ req/mo (heavy-mix basis)</th>
       </tr></thead>
       <tbody>
-        <tr><td class="name">OpenCode Go</td><td>$10</td><td>One shared allowance · 31 models (per-model normalized)</td><td class="num" id="pm-go"></td></tr>
+        <tr><td class="name">OpenCode Go</td><td>$10</td><td>One shared allowance · 32 models (per-model normalized)</td><td class="num" id="pm-go"></td></tr>
         <tr><td class="name">StepFun</td><td>Mini $6.99</td><td>400M credits</td><td class="num">~2,250</td></tr>
         <tr><td class="name">StepFun</td><td>Plus $9.99</td><td>1.6B credits</td><td class="num">~9,000</td></tr>
         <tr><td class="name">StepFun</td><td><b>Pro $29</b></td><td>8B credits</td><td class="num"><b>~45,000</b></td></tr>
@@ -1164,7 +1218,7 @@ p.prose .chip{white-space:normal}
   <div class="grid2">
     <div class="card">
       <h3 class="card-title">#1 OpenCode Go — $10</h3>
-      <p class="flush">Not one plan: <b>one shared allowance across 31 models</b>, normalized per model (each $15–$200 limit = solo-usage coverage). The multiplier is the product — DeepSeek 10× solo-usage face value (docs cap $100), GLM-5.3 20× ($200 cap), MiMo-Flash / GLM-Flash 6×, Argon 3×, M3.1 Flash 2×, most $15 rations 1.5×. <b>Strengths:</b> highest ceiling, breadth, UPI, free twins, Zen overflow, one bill. <b>Weaknesses:</b> the per-model limits are solo-usage figures (mixing models shares the one allowance proportionally — pools are not additive), small premium allowances, weekly roster churn, US-hosted gateway.</p>
+      <p class="flush">Not one plan: <b>one shared allowance across 32 models</b>, normalized per model (each $15–$200 limit = solo-usage coverage). The multiplier is the product — DeepSeek 10× solo-usage face value (docs cap $100), GLM-5.3 20× ($200 cap), MiMo-Flash / GLM-Flash 6×, Argon 1.5×, M3.1 Flash 2×, most $15 rations 1.5×. <b>Strengths:</b> highest ceiling, breadth, UPI, free twins, Zen overflow, one bill. <b>Weaknesses:</b> the per-model limits are solo-usage figures (mixing models shares the one allowance proportionally — pools are not additive), small premium allowances, weekly roster churn, US-hosted gateway.</p>
     </div>
     <div class="card">
       <h3 class="card-title">#2 StepFun — $6.99–$99</h3>
@@ -1203,7 +1257,7 @@ p.prose .chip{white-space:normal}
         <th scope="col">Verdict</th>
       </tr></thead>
       <tbody>
-        <tr><td class="num"><span class="rank">1</span></td><td class="name">OpenCode Go</td><td>$10/mo</td><td>Argon 51 · K3.1 Pro 47 · DeepSeek 32</td><td class="num"><span class="chip chip-partial">heavy mix</span><br>728 · 269 · 32,258 req/mo</td><td><span class="chip chip-zdr">UPI</span></td><td><span class="chip chip-zdr">native</span></td><td><b>Best overall.</b> 31 models, free floor, highest ceiling.</td></tr>
+        <tr><td class="num"><span class="rank">1</span></td><td class="name">OpenCode Go</td><td>$10/mo</td><td>Argon 51 · K3.1 Pro 47 · DeepSeek 32</td><td class="num"><span class="chip chip-partial">heavy mix</span><br>728 · 269 · 32,258 req/mo</td><td><span class="chip chip-zdr">UPI</span></td><td><span class="chip chip-zdr">native</span></td><td><b>Best overall.</b> 32 models, free floor, highest ceiling.</td></tr>
         <tr><td class="num"><span class="rank">2</span></td><td class="name">DeepSeek Flash API</td><td>PAYG off-peak $0.15/$0.60 (peak ×2)</td><td>DeepSeek V4.1 Flash 32</td><td class="num">Unlimited (PAYG)</td><td><span class="chip chip-zdr">global</span></td><td><span class="chip chip-zdr">native</span></td><td><b>Cheapest frontier-class API.</b> ZDR through Dec 31, 2026.</td></tr>
         <tr><td class="num"><span class="rank">3</span></td><td class="name">Alibaba Qwen3.7-Flash</td><td>PAYG $0.03/$0.13</td><td>Qwen-class flash tier</td><td class="num">Unlimited (PAYG)</td><td><span class="chip chip-zdr">global</span></td><td><span class="chip chip-zdr">compatible</span></td><td><b>Cheapest per token found.</b> Singapore endpoint.</td></tr>
         <tr><td class="num"><span class="rank">4</span></td><td class="name">Tencent Hy3 (TokenHub)</td><td>PAYG $0.132/$0.528</td><td>Hy3 <span class="chip chip-unmeas">unmeasured</span></td><td class="num">Unlimited (PAYG)</td><td><span class="chip chip-zdr">global</span></td><td><span class="chip chip-zdr">compatible</span></td><td><b>Cheapest open-weights lane.</b> 262K context.</td></tr>
@@ -1265,13 +1319,274 @@ p.prose .chip{white-space:normal}
   </div>
 </section>
 
+<!-- ==================== LUCENTRA VS OPENCODE ==================== -->
+<section id="lucentra" class="tabpanel" aria-label="LucentraCode versus OpenCode Go">
+  <h2>LucentraCode vs OpenCode Go — the $10 switch, stress-tested</h2>
+  <p class="prose small">Deep comparison, <b>December 7, 2026</b>. LucentraCode is an MIT-licensed <b>fork of OpenCode</b> sold as a separate CLI by Lucentra Labs (New Delhi). OpenCode Go is the native 32-model plan this site covers. Both are ~$10 at entry ($10/mo INTL; India Observer is ₹189/7 days + GST). The critical finding: <b>Lucentra's marketing page and its live platform checkout do not agree on what $10 buys.</b> The marketing page says <b>$3,000 of DeepSeek or GLM-5.3 Flash</b>; the platform Observer card shows <b>~$40 of GLM-5.3 Flash and “Varies” for DeepSeek</b>. That is a <b>75× gap on the same plan</b>. The only number that survives both pages is the <b>20× credit pool</b> ($200 at $10). This section therefore shows <b>three cases</b> — the theoretical pool, the marketing claim, and the live platform card — so you can see the real range before switching. Full dossier: <code>analysis/17-lucentra-vs-opencode.md</code>.</p>
+
+  <div class="card danger">
+    <h3 class="card-title">Headline: do not switch on the $3,000 figure</h3>
+    <p><b>Verified:</b> $10 → <b>~$200 credits</b> (exactly 20×, pre-tax). <b>Contradicted:</b> the per-model “model-equivalent” numbers. The marketing table gives GLM-5.3 Flash <b>$3,000</b>; the live platform Observer card gives <b>~$40</b>. DeepSeek V4.1 Flash is <b>$3,000</b> in marketing and <b>“Varies”</b> on the platform. Kimi K3 goes <b>$3,000 → ~$400</b> when you upgrade Observer → Operator. Some Observer cells meet or exceed the $200 pool (Terra $200, K3.1 Pro $200, M3.1 $300), which is impossible if the pool is a hard cap. <b>Treat the per-model dollars as marketing until you have measured one billing cycle.</b></p>
+    <p><b>The decision range:</b> if the pool spends 1:1 at list, Lucentra is <b>2×–13.3× Go</b> on the common models at $10 — still better raw capacity, but nowhere near 30×–50×. If the marketing hosted-model numbers are real, it is <b>30×–50×</b>. If the live platform card is right, it is <b>worse than Go on GLM-5.3 Flash</b> (~$40 vs Go's $60) and <b>opaque on DeepSeek</b>. The cash risk is only $10, but the workflow risk is a CLI switch plus a no-ZDR vendor. Test first.</p>
+  </div>
+
+  <div class="card warn">
+    <h3 class="card-title">Independent evidence: almost none</h3>
+    <ul class="clean tight">
+      <li><b>0 Hacker News items, 0 Reddit threads, 0 Product Hunt reviews, 0 independent benchmarks</b> as of Dec 7 (the only Reddit hit is a founder comment). Product Hunt: <b>9 points / 21 followers</b>; npm: <b>~353 downloads/month</b> (2,353 total since Sep 11).</li>
+      <li><b>Company:</b> registry aggregators list Lucentra Labs Pvt Ltd, incorporated <b>Jan 8, 2026</b>, <b>3 directors</b>, <b>₹10,000 paid-up capital</b>. The logo wall (AWS, Google, Deloitte, Infosys, Rolls-Royce, Sandia…) has <b>no case studies, quotes or named customers</b>.</li>
+      <li><b>“Open source” claim:</b> npm says MIT fork of OpenCode, but there is <b>no public source repo</b>; the linked repo is 404. The fork reports upstream <b>1.18.29</b> vs current OpenCode <b>1.19.6</b>.</li>
+      <li><b>Model substitution is possible:</b> Smart Auto routes server-side; the client trusts the <code>X-Lucen-Routed-Model</code> header. There is no provider-side attestation that the pinned model served the request.</li>
+      <li><b>API docs are fictional:</b> <code>api.lucentracode.com</code> is NXDOMAIN and <code>@lucentracode/sdk</code> is not on npm. No BYOK.</li>
+    </ul>
+  </div>
+
+  <div class="chiprow" style="margin-top:14px">
+    <div class="statchip accent"><span class="v">20×</span><span class="l">Verified pool — $10 buys ~$200 credits</span></div>
+    <div class="statchip danger"><span class="v">75×</span><span class="l">Marketing vs platform gap on GLM-5.3 Flash</span></div>
+    <div class="statchip"><span class="v">2×–13.3×</span><span class="l">Theoretical pool-vs-Go range at $10</span></div>
+    <div class="statchip"><span class="v">30×–50×</span><span class="l">Marketing claim for hosted DeepSeek / GLM-Flash</span></div>
+    <div class="statchip warn"><span class="v">$40/wk</span><span class="l">India Observer pool — not $200/mo</span></div>
+    <div class="statchip danger"><span class="v">no ZDR</span><span class="l">Training permitted; 11-month-old vendor</span></div>
+  </div>
+
+  <h3>What is verified — and what is not</h3>
+  <div class="tblwrap">
+    <table class="tbl" id="tbl-luc-verified">
+      <thead><tr>
+        <th scope="col">Item</th>
+        <th scope="col">Status</th>
+        <th scope="col">What the evidence says</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="name">Entry price &amp; pool (INTL)</td><td><span class="chip chip-zdr">verified</span></td><td>$10 Observer / $20 Operator / $40 Obsessed → <b>$200 / $400 / $800 credits</b>. Exactly 20×, pre-tax, per billing period.</td></tr>
+        <tr><td class="name">Entry price &amp; pool (India)</td><td><span class="chip chip-zdr">verified</span></td><td>Observer <b>₹189 / 7 days</b> with a <b>$40 weekly pool</b>; Operator ₹1,899/mo ($400); Obsessed ₹3,799/mo ($800). <b>18% GST is added</b> at checkout (the marketing page says “includes” — contradiction).</td></tr>
+        <tr><td class="name">Concurrency</td><td><span class="chip chip-zdr">verified</span></td><td><b>1 / 3 / 6 parallel requests</b> for Observer / Operator / Obsessed.</td></tr>
+        <tr><td class="name">Per-model “model-equivalent” dollars</td><td><span class="chip chip-danger">contradictory</span></td><td>Marketing vs platform gap up to <b>75×</b>; some cells exceed the pool; Kimi K3 upgrade inversion. Not usable as a balance.</td></tr>
+        <tr><td class="name">Credit → token conversion</td><td><span class="chip chip-danger">not published</span></td><td>No token counts, no credits-per-1M formula. The CLI reports usage as a <b>percentage</b>, not tokens.</td></tr>
+        <tr><td class="name">5-hour / weekly / daily limits</td><td><span class="chip chip-danger">not published</span></td><td>Only the pool and the parallel-request count. No burst sub-limits, no queue policy.</td></tr>
+        <tr><td class="name">Rollover / overage</td><td><span class="chip chip-r30">no / no</span></td><td>“Usage refreshes each billing period”; no rollover documented. No metered overage or top-up — upgrade the plan or stop.</td></tr>
+        <tr><td class="name">“Unlimited”</td><td><span class="chip chip-danger">contradictory</span></td><td>Obsessed claims DS + GLM-5.3 Flash unlimited; `/codex-alternative` says Operator too; the homepage says no plan is unlimited unless stated. No fair-use threshold.</td></tr>
+        <tr><td class="name">Training / ZDR</td><td><span class="chip chip-danger">no ZDR</span></td><td>Privacy policy §8: prompts may be used to “evaluate, improve, train, or fine-tune models”. No plan-specific no-training commitment published.</td></tr>
+        <tr><td class="name">Client / API</td><td><span class="chip chip-r30">fork only</span></td><td>Own `lucentracode` OpenCode fork. No BYOK, no public API. Advertised API host does not resolve; SDK is not on npm.</td></tr>
+        <tr><td class="name">Refunds / maturity</td><td><span class="chip chip-danger">non-refundable</span></td><td>No refunds; auto-renew. Incorporated Jan 2026; npm first published Sep 2026; ~353 downloads/month; no benchmarks or SLA.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Common models — four numbers per model</h3>
+  <p class="small">This is the apples-to-apples set. <b>Go $10</b> is the explicit cap. <b>Pool 1:1</b> is the theoretical maximum if the $200 pool spends at the model's list price — the live platform card is lower on most models, so treat this as an upper bound, not a floor. <b>Marketing</b> is the per-model figure on the page you linked. <b>Platform US / IN</b> is the live Observer card at `platform.lucentracode.com/plans`. When the four disagree, the model is not a safe basis for a switch. IN values are <b>per 7-day Observer cycle</b>; GST is extra.</p>
+  <div class="tblwrap">
+    <table class="tbl" id="tbl-luc-common">
+      <thead><tr>
+        <th scope="col">Model</th>
+        <th scope="col" class="num">AA</th>
+        <th scope="col" class="num">Go $10</th>
+        <th scope="col" class="num">Pool 1:1</th>
+        <th scope="col" class="num">Marketing</th>
+        <th scope="col" class="num">Platform US</th>
+        <th scope="col" class="num">Platform IN</th>
+        <th scope="col">Verdict</th>
+      </tr></thead>
+      <tbody id="luc-common-body"></tbody>
+    </table>
+  </div>
+  <div id="luc-common-cards" class="luc-cards" aria-label="Common models mobile comparison"></div>
+
+  <h3>Charts — the contradiction, the range, and the per-rupee view</h3>
+  <p class="small">Lucentra has three possible values per model: the <b>theoretical pool</b>, the <b>marketing claim</b>, and the <b>live platform card</b>. The charts show all three where the data exists. Go is measured/derived on the Dec 6 profile; Lucentra is a vendor estimate in every case.</p>
+
+  <div class="chartcard">
+    <p class="chart-title">1 · The 75× disagreement — same Observer plan, same model</p>
+    <p class="chart-sub">Model-equivalent dollars at Observer, log scale. <b>Marketing</b> is the /pricing table; <b>Platform US</b> and <b>Platform IN</b> are the live Observer cards. “Varies” models are omitted. This is the chart to look at before believing any 30×/50× claim.</p>
+    <svg id="chart-luc-discrepancy" class="chart" viewBox="0 0 1000 520" role="img" aria-label="Grouped bar chart comparing LucentraCode marketing versus platform model-equivalent dollars at the Observer plan"></svg>
+    <div class="legend">
+      <span class="legend-item"><span style="width:10px;height:10px;border-radius:2px;background:var(--accent);display:inline-block"></span>Marketing /pricing</span>
+      <span class="legend-item"><span style="width:10px;height:10px;border-radius:2px;background:var(--tier-frontier);display:inline-block"></span>Platform US (monthly)</span>
+      <span class="legend-item"><span style="width:10px;height:10px;border-radius:2px;background:var(--amber);display:inline-block"></span>Platform IN (per 7 days)</span>
+    </div>
+  </div>
+
+  <div class="chartcard">
+    <p class="chart-title">2 · Monthly requests at $10 — Go vs pool vs marketing</p>
+    <p class="chart-sub">Measured profile. <b>Go</b> = cap ÷ $/req. <b>Pool 1:1</b> = $200 ÷ $/req (the theoretical maximum if the pool spends at list). <b>Marketing</b> = the vendor's per-model figure ÷ $/req. The dashed line is your measured <b>38,541 req/month</b>. The gap between the grey and accent bars is the size of the uncertainty.</p>
+    <svg id="chart-luc-capacity" class="chart" viewBox="0 0 1000 540" role="img" aria-label="Grouped bar chart of OpenCode Go, Lucentra pool and Lucentra marketing monthly request capacity at ten dollars"></svg>
+    <div class="legend">
+      <span class="legend-item"><span style="width:10px;height:10px;border-radius:2px;background:var(--tier-frontier);display:inline-block"></span>OpenCode Go $10</span>
+      <span class="legend-item"><span style="width:10px;height:10px;border-radius:2px;background:var(--green);display:inline-block"></span>Lucentra pool 1:1 (theoretical max)</span>
+      <span class="legend-item"><span style="width:10px;height:10px;border-radius:2px;background:var(--accent);display:inline-block"></span>Lucentra marketing claim</span>
+    </div>
+  </div>
+
+  <div class="chartcard">
+    <p class="chart-title">3 · Cost per 1,000 heavy requests — Go vs pool vs marketing</p>
+    <p class="chart-sub">Plan-effective cost: plan price ÷ monthly requests × 1,000. Lower is better; log scale. The theoretical pool already beats Go on 8 of 9 priced models; the marketing claim is the optimistic case. Where the platform card is lower than both, the model is a trap until verified.</p>
+    <svg id="chart-luc-cost" class="chart" viewBox="0 0 1000 520" role="img" aria-label="Grouped bar chart of cost per one thousand heavy requests for OpenCode Go, Lucentra pool and Lucentra marketing"></svg>
+    <div class="legend">
+      <span class="legend-item"><span style="width:10px;height:10px;border-radius:2px;background:var(--tier-frontier);display:inline-block"></span>OpenCode Go $10</span>
+      <span class="legend-item"><span style="width:10px;height:10px;border-radius:2px;background:var(--green);display:inline-block"></span>Lucentra pool 1:1</span>
+      <span class="legend-item"><span style="width:10px;height:10px;border-radius:2px;background:var(--accent);display:inline-block"></span>Lucentra marketing</span>
+    </div>
+  </div>
+
+  <div class="chartcard">
+    <p class="chart-title">4 · Intelligence per rupee — AA points per ₹1,000 of request spend</p>
+    <p class="chart-sub">Formula: <code>AA × 1,000 ÷ (₹ per 1,000 requests)</code>. Higher is better; log scale. The pool bar is the theoretical maximum, not a floor; the marketing bar is the vendor's upside. Because the model is identical on both sides, this is the quality-weighted capacity comparison. ₹ at <b>₹88/$</b>.</p>
+    <svg id="chart-luc-aa" class="chart" viewBox="0 0 1000 520" role="img" aria-label="Grouped bar chart of intelligence per rupee for OpenCode Go, Lucentra pool and Lucentra marketing"></svg>
+    <div class="legend">
+      <span class="legend-item"><span style="width:10px;height:10px;border-radius:2px;background:var(--tier-frontier);display:inline-block"></span>OpenCode Go $10</span>
+      <span class="legend-item"><span style="width:10px;height:10px;border-radius:2px;background:var(--green);display:inline-block"></span>Lucentra pool 1:1</span>
+      <span class="legend-item"><span style="width:10px;height:10px;border-radius:2px;background:var(--accent);display:inline-block"></span>Lucentra marketing</span>
+    </div>
+  </div>
+
+  <h3>Your measured month — 38,541 requests</h3>
+  <p class="small">Your Dec 6 pull is DeepSeek-heavy (35,884 DeepSeek). Coverage = monthly capacity ÷ 38,541. <b>Go already covers the month</b> at 1.18× on DeepSeek; the theoretical pool doubles it; the marketing claim multiplies it by ~35×. On GLM-5.3 Flash, Go is short, the pool is still short, and only the marketing claim covers. That is the real switch decision: you are buying headroom and frontier access, not fixing a current wall.</p>
+  <div class="tblwrap">
+    <table class="tbl mstack" id="tbl-luc-month">
+      <thead><tr>
+        <th scope="col">Model</th>
+        <th scope="col" class="num">Go coverage</th>
+        <th scope="col" class="num">Pool coverage</th>
+        <th scope="col" class="num">Marketing coverage</th>
+        <th scope="col">Read</th>
+      </tr></thead>
+      <tbody id="luc-month-body"></tbody>
+    </table>
+  </div>
+
+  <h3>Only on LucentraCode — the frontier upside (and its own contradiction)</h3>
+  <p class="small">These models have no Go equivalent at any price. The marketing column is the vendor's claim; the platform columns show what the live Observer card says. <b>Opus 5.5 is the highest-intelligence option but the smallest allowance</b> — $35 marketing, $10 platform US, $7 platform IN. “AA per $100” is a rough quality-per-equivalent-dollar proxy, not a per-request measurement.</p>
+  <div class="tblwrap">
+    <table class="tbl mstack" id="tbl-luc-only">
+      <thead><tr>
+        <th scope="col">Model</th>
+        <th scope="col" class="num">AA</th>
+        <th scope="col" class="num">Marketing</th>
+        <th scope="col" class="num">Platform US</th>
+        <th scope="col" class="num">Platform IN</th>
+        <th scope="col" class="num">Face value</th>
+        <th scope="col" class="num">AA per $100</th>
+        <th scope="col">Why it matters</th>
+      </tr></thead>
+      <tbody id="luc-only-body"></tbody>
+    </table>
+  </div>
+
+  <h3>Only on OpenCode Go — what you would lose</h3>
+  <p class="small">Go-only models at $10. ₹/1k and AA/₹1k are plan-effective at the same measured profile; lower ₹/1k is better, higher AA/₹1k is better. The free models are listed separately — Lucentra has no free floor.</p>
+  <div class="tblwrap">
+    <table class="tbl mstack" id="tbl-go-only">
+      <thead><tr>
+        <th scope="col">Model</th>
+        <th scope="col" class="num">AA</th>
+        <th scope="col" class="num">Go cap</th>
+        <th scope="col" class="num">Req/mo</th>
+        <th scope="col" class="num">₹/1k</th>
+        <th scope="col" class="num">AA/₹1k</th>
+        <th scope="col">Why it matters</th>
+      </tr></thead>
+      <tbody id="go-only-body"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3 class="card-title">The free floor — Go only</h3>
+    <p class="flush"><b>SubQ Savant 1.4 Free</b> (4M context; no training but retained), <b>Hy4 Flash Free</b> (ZDR, no training), <b>Beam Contributor</b> (trains; 30-day retention) and <b>Iceman Contributor Free</b> (trains). Lucentra has no free models; every request draws on the credit pool.</p>
+  </div>
+
+  <h3>Usage limits and terms — side by side</h3>
+  <div class="tblwrap">
+    <table class="tbl mstack" id="tbl-luc-limits">
+      <thead><tr>
+        <th scope="col">Term</th>
+        <th scope="col">LucentraCode</th>
+        <th scope="col">OpenCode Go</th>
+        <th scope="col">Edge</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="name">Entry price</td><td>$10/mo Observer (1 parallel). India: <b>₹189 / 7 days</b> + 18% GST with a <b>$40 weekly pool</b>.</td><td>$10/mo Go; Plus $40. UPI.</td><td><span class="chip chip-zdr">Go India</span></td></tr>
+        <tr><td class="name">Allowance model</td><td><b>20× credit pool</b> — $200 at $10. Per-model figures are marketing, not additive; credit→token conversion unpublished.</td><td><b>One shared allowance</b> with explicit per-model caps ($15–$200); each cap = solo-usage coverage; mixing draws proportionally.</td><td><span class="chip chip-zdr">Go transparency</span></td></tr>
+        <tr><td class="name">5-hour limit</td><td>Not published.</td><td><b>20%</b> of the monthly allowance, rolling from first use.</td><td><span class="chip chip-zdr">Go known</span></td></tr>
+        <tr><td class="name">Weekly limit</td><td>Not published. India Observer bills weekly.</td><td><b>50%</b>, resets Monday 00:00 UTC.</td><td><span class="chip chip-zdr">Go known</span></td></tr>
+        <tr><td class="name">Monthly limit</td><td>The pool; resets each billing period. No rollover stated.</td><td><b>100%</b> of the shared allowance.</td><td><span class="chip chip-partial">tie</span></td></tr>
+        <tr><td class="name">Overage</td><td>No metered overage; upgrade the plan.</td><td><b>Extra Usage</b> opt-in — falls back to Zen PAYG instead of blocking.</td><td><span class="chip chip-zdr">Go</span></td></tr>
+        <tr><td class="name">Concurrency</td><td><b>1 / 3 / 6</b> parallel requests.</td><td>Not published as a number; single-account plan.</td><td><span class="chip chip-zdr">Lucentra explicit</span></td></tr>
+        <tr><td class="name">Models</td><td><b>21</b> — 10 common + 11 frontier/legacy. No Qwen, Grok, MiMo, Hy4 or free models.</td><td><b>32</b> — includes MiniMax M4, Qwen4 Max, GLM-5.4, Step 5, Grok, Qwen3.8, MiMo, Hy4, free floor.</td><td><span class="chip chip-partial">Lucentra ceiling</span> <span class="chip chip-zdr">Go breadth</span></td></tr>
+        <tr><td class="name">Intelligence ceiling</td><td><b>AA 59</b> — Claude Opus 5.5. Also GPT 6 Astra 57, GPT 6.1 SOL 55, Terra 51.</td><td><b>AA 51</b> — Gemini 4 Argon. MiniMax M4 and K3.1 Pro at 47 are the value ceiling.</td><td><span class="chip chip-zdr">Lucentra</span></td></tr>
+        <tr><td class="name">Privacy / training</td><td>Prompts <b>may be used for training</b>. <b>No ZDR.</b> No published retention window, subprocessor list, SOC 2 or ISO 27001.</td><td>ZDR lanes (DeepSeek, K3.1 Pro, M4, M3.1, etc.) + zero-retention free twins. Argon is 55-day, not ZDR.</td><td><span class="chip chip-zdr">Go</span></td></tr>
+        <tr><td class="name">Client / integration</td><td>Own <b>OpenCode fork</b> (`lucentracode`), proprietary gateway. <b>No BYOK, no public API</b>.</td><td><b>Native OpenCode.</b> One key, 32 models, Extra Usage, public docs and issue tracker.</td><td><span class="chip chip-zdr">Go</span></td></tr>
+        <tr><td class="name">India payment</td><td>Razorpay; UPI not documented. Operator/Obsessed <b>~27% above USD</b> after 18% GST. GST copy contradicts itself.</td><td><b>UPI</b>, card, Link, Alipay, WeChat Pay; USD $10. No phone gate.</td><td><span class="chip chip-zdr">Go</span></td></tr>
+        <tr><td class="name">Refunds / risk</td><td><b>Non-refundable</b>; auto-renew; outages/model unavailability excluded. Vendor incorporated Jan 2026, ~353 npm downloads/month, no benchmarks/SLA.</td><td>Established plan with public docs, measured capacity and a live roster; still a single gateway.</td><td><span class="chip chip-zdr">Go</span></td></tr>
+        <tr><td class="name">“Unlimited”</td><td>Obsessed claims DS + GLM-5.3 Flash unlimited. Other pages say Operator too; the homepage says no plan is unlimited unless stated. No fair-use threshold.</td><td>No “unlimited” claim. Caps are explicit.</td><td><span class="chip chip-danger">Lucentra unverified</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Verdict</h3>
+  <div class="grid2">
+    <div class="card new">
+      <h3 class="card-title">The theoretical pool case is still good — but not 30×</h3>
+      <p class="flush">If the $200 pool spends 1:1 at list, Lucentra is <b>2× Go on DeepSeek, 3.3× on GLM-5.3 Flash and K3.1 Pro, 10× on M3.1, 13.3× on Argon / Haiku / Luna</b>, and a tie on GLM-5.3. That is a real raw-value edge on the common models, and the frontier ceiling (AA 59) is unmatched by Go. But it is <b>not</b> the 30×–50× the marketing hosted-model table implies, and it is <b>not verified</b>: the live platform card is lower on most models.</p>
+    </div>
+    <div class="card danger">
+      <h3 class="card-title">The marketing claim is not safe to underwrite</h3>
+      <p class="flush">The same Observer plan shows <b>$3,000 vs $40</b> for GLM-5.3 Flash and <b>$3,000 vs “Varies”</b> for DeepSeek. If the live platform card is right, Lucentra is <b>worse than Go on GLM-5.3 Flash</b> (0.67×) and opaque on DeepSeek. The <b>$3,000</b> figure cannot be used to justify a switch until you have measured a billing cycle. The $10 ticket is cheap; the mistake is moving your workflow before you know.</p>
+    </div>
+    <div class="card warn">
+      <h3 class="card-title">India changes the math</h3>
+      <p class="flush">India Observer is <b>₹189 every 7 days + 18% GST</b> with a <b>$40 weekly pool</b>, not $200/mo. That is ~<b>₹966/mo (~$11)</b> and ~<b>17×</b> post-tax, not 20×. The <b>$3,000</b> marketing figures are the INTL table; the India platform values are scaled and capped. Go at <b>$10 UPI</b> is the safer India buy unless the Lucentra trial proves the pool goes far on your models.</p>
+    </div>
+    <div class="card key">
+      <h3 class="card-title">Recommendation for this machine</h3>
+      <p class="flush"><b>Do not switch now.</b> Keep Go $10. Your measured month is 38,541 requests; Go's DeepSeek cap covers <b>45,382</b> (~1.18×), so you are covered today with ~15% headroom. At most, buy <b>one India Observer week</b> (₹189 + 18% GST ≈ <b>₹223</b>), <b>cancel auto-renew immediately</b>, pin a model with <code>--model</code>, and measure <code>lucentracode usage</code> plus the routed-model header on non-sensitive code. Switch only if the meter and the served model reconcile, and you no longer need M4, Qwen, the free floor, ZDR or native OpenCode.</p>
+    </div>
+    <div class="card">
+      <h3 class="card-title">What would change this verdict</h3>
+      <ul class="clean tight">
+        <li>Lucentra publishes a <b>credit → token formula</b> and reconciles the marketing and platform tables.</li>
+        <li>A written <b>no-training / ZDR</b> option, a <b>public source repo</b>, and a <b>status/SLA</b> page.</li>
+        <li>Independent users report real burn rates and <b>pin-attestation</b> (the served model matches the requested model).</li>
+        <li>A trial on your actual workload shows the <b>pool spend matches</b> the model-equivalent figure you are buying.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="card-title">The one-week test protocol (₹223)</h3>
+      <ol class="clean tight">
+        <li>Buy <b>Observer weekly</b> (₹189 + GST). <b>Cancel auto-renew immediately</b>.</li>
+        <li>Pin a model with <code>--model</code>; do not use Smart Auto for the test.</li>
+        <li>Run one fixed, non-sensitive repo task; record <code>lucentracode usage</code> before/after.</li>
+        <li>Capture the <code>X-Lucen-Routed-Model</code> header for 20 requests; verify it matches the pinned model.</li>
+        <li>Measure 429s, queue time, p95 latency, and whether the pool burn matches the model-equivalent you expected.</li>
+        <li>If the meter and the served model do not reconcile, treat the $3,000 table as marketing and stay on Go.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card danger">
+    <h3 class="card-title">Caveats — read before paying Lucentra</h3>
+    <ul class="clean tight">
+      <li><b>Training is permitted by the policy.</b> `/privacy` §8 says prompts and related content may be used to “evaluate, improve, train, or fine-tune models”. No public plan-specific no-training commitment exists. Do not use it for client, PHI, proprietary or regulated code without a written exception.</li>
+      <li><b>No ZDR, no retention window, no subprocessor list, no SOC 2 / ISO 27001, no status page.</b> Data may be processed outside your country; third-party providers apply their own terms.</li>
+      <li><b>It is an OpenCode fork, not an OpenCode provider.</b> No BYOK, no public API, no documented base URL. The advertised `api.lucentracode.com` does not resolve and `@lucentracode/sdk` is not on npm.</li>
+      <li><b>The per-model numbers are contradictory.</b> Marketing vs platform gap up to 75×; some Observer cells exceed the pool; Kimi K3 goes $3,000 → $400 on upgrade. Treat every per-model dollar as marketing until measured.</li>
+      <li><b>India pricing is worse than the USD page</b> for Operator/Obsessed (~27% more after 18% GST); Observer bills ₹189 every 7 days with a $40 weekly pool. GST copy contradicts itself — verify at checkout.</li>
+      <li><b>“Unlimited” is contradictory:</b> Obsessed on `/pricing`, Operator+Obsessed on `/codex-alternative`, and the homepage says no plan is unlimited unless explicitly stated.</li>
+      <li><b>Very young vendor:</b> incorporated Jan 8, 2026; npm first published Sep 11, 2026; ~353 downloads/month; no independent reviews or published benchmarks. The logo wall is unverified.</li>
+    </ul>
+  </div>
+
+  <p class="small">Sources: <a href="https://lucentracode.com/pricing" target="_blank" rel="noopener">lucentracode.com/pricing</a> · <a href="https://lucentracode.com/models" target="_blank" rel="noopener">/models</a> · <a href="https://lucentracode.com/privacy" target="_blank" rel="noopener">/privacy</a> · <a href="https://lucentracode.com/terms" target="_blank" rel="noopener">/terms</a> · <a href="https://lucentracode.com/refund-policy" target="_blank" rel="noopener">/refund-policy</a> · <a href="https://platform.lucentracode.com/plans" target="_blank" rel="noopener">platform/plans</a> · npm <code>lucentracode</code> v0.2.10 · Go Dec 6 profile (`analysis/01`, `analysis/04`, `README.md`). Retrieved Dec 7, 2026. Re-check every price and term before purchase; both vendors change rosters frequently. MiMo was also checked and is not a switch candidate: Go is 6.3× cheaper per Flash request and 1.5× cheaper per Pro request at the Lite tier — details in <code>analysis/17-lucentra-vs-opencode.md</code>.</p>
+</section>
+
+
 <!-- ==================== INDIA ==================== -->
 <section id="india" class="tabpanel" aria-label="India">
   <h2>India availability — signup, phone, payment, model access</h2>
   <div class="card key">
     <h3 class="card-title">If you buy exactly one thing: OpenCode Go at $10</h3>
-    <p class="flush">It is the only plan where an Indian resident can pay by <b>UPI</b>, pass signup with <b>no phone verification</b>, get <b>31 models behind one key</b>, and keep working on zero-retention free models after the caps. Everything else is a specialist add-on.</p>
+    <p class="flush">It is the only plan where an Indian resident can pay by <b>UPI</b>, pass signup with <b>no phone verification</b>, get <b>32 models behind one key</b>, and keep working on zero-retention free models after the caps. Everything else is a specialist add-on.</p>
   </div>
+  <p class="small"><span class="chip chip-new">Dec 7</span> <b>LucentraCode's India offer is not a $10/mo plan:</b> Observer is <b>₹189 every 7 days + 18% GST</b> with a <b>$40 weekly pool</b>; Razorpay is the processor, UPI is not documented. It is a separate OpenCode fork with no ZDR. Stress test → <a href="#lucentra" data-tab-link="lucentra">Lucentra vs OpenCode</a>.</p>
 
 <p class="prose small">“Works in India” means all four gates pass: (1) country/region selectable at signup; (2) phone/identity without a US or Chinese number; (3) a payment instrument an Indian resident can hold; (4) models actually served to the account from India. <span class="chip chip-zdr">verified in official docs</span> · <span class="chip chip-r30">likely / partly documented</span> · <span class="chip chip-danger">blocked</span>.</p>
 
@@ -4125,13 +4440,15 @@ function markScrollable(){
 /* =====================================================================
    TABS — hash deep links + back button
    ===================================================================== */
-const TAB_IDS=['overview','models','bench','charts','tasks','value','limits','plans','india','omo','plugins','privacy','config','sources'];
+const TAB_IDS=['overview','models','bench','charts','tasks','value','limits','plans','india','lucentra','omo','plugins','privacy','config','sources'];
 /* A15: 'direct' folds into the money tab — old deep links still land there */
 const TAB_ALIAS={direct:'value'};
 function showTab(id,push){
   if(TAB_ALIAS[id]) id=TAB_ALIAS[id];
   if(TAB_IDS.indexOf(id)<0) id='overview';
   document.querySelectorAll('.tabpanel').forEach(s=>s.classList.toggle('active',s.id===id));
+  const notice=document.getElementById('refresh-notice');
+  if(notice) notice.style.display=id==='lucentra'?'none':'';
   document.querySelectorAll('.tabbtn').forEach(b=>{
     const on=b.dataset.tab===id;
     b.classList.toggle('active',on);
@@ -4152,6 +4469,7 @@ function redrawCharts(){
   redrawCharts.done=true;
   drawTaskScatter(); drawTaskBars(); drawSpeedScatter(); drawLadder();
   drawCapScatter(); drawValueBars(); drawUsage(); drawSlope();
+  drawLucentraDiscrepancy(); drawLucentraCapacity(); drawLucentraCost(); drawLucentraAA();
 }
 
 /* ============ motion pass (visual only) — reveal, chart draw-in, count-up, nav shadow, to-top ============ */
@@ -4280,6 +4598,349 @@ function initNavShadow(){
   });
 }
 
+/* =====================================================================
+   LUCENTRA VS OPENCODE — verified pool, marketing claims, live platform
+   Three cases per model: pool 1:1 (theoretical max), marketing, platform.
+   Go figures come from MODELS/perExact() on the Dec 6 measured profile.
+   ===================================================================== */
+const LUC_INR = 88; /* INR per USD assumption for the rupee columns */
+const MONTH_REQ = 38541; /* measured 30-day requests, Dec 6 pull */
+const LUC_POOL = 200; /* INTL Observer $10 pool */
+
+const LUCENTRA_ROSTER = [
+  /* common with Go */
+  {name:'Gemini 4 Argon', prov:'Google', aa:51, mkt:[120,240,540], pUS:[null,240,540], pIN:[24,240,540], go:'gemini-4-argon',
+   note:'Go cap cut to $15 after the promo ended. Marketing $120 is below the $200 pool; platform says “Varies”. 55-day retention on both — not ZDR.'},
+  {name:'Kimi K3.1 Pro', prov:'Moonshot', aa:47, mkt:[200,500,1000], pUS:[200,500,1000], pIN:[50,500,1000], go:'kimi-k3.1-pro',
+   note:'The one consistent premium row: $200 marketing = $200 platform US. Go cap is now $60, so Lucentra is 3.3× — not 13×.'},
+  {name:'Claude Haiku 5.5', prov:'Anthropic', aa:37, mkt:[35,70,170], pUS:[null,70,170], pIN:[7,70,170], go:'haiku-5.5-gt100k',
+   note:'>100K tier; the measured 170k-token mix always bills here. Marketing $35 is below the $200 pool; platform says “Varies”.' },
+  {name:'DeepSeek V4.1 Flash', prov:'DeepSeek', aa:32, mkt:[3000,6000,'∞'], pUS:[null,6000,'∞'], pIN:[80,6000,'∞'], go:'deepseek-v4.1-flash',
+   note:'The biggest contradiction: marketing $3,000, platform US “Varies”, platform IN $80/week. Hosted by LucentraCode. Go is pinned at $0.002204/req.'},
+  {name:'GLM-5.3', prov:'Z.ai', aa:32, mkt:[200,400,800], pUS:[40,400,800], pIN:[40,400,800], go:'glm-5.3',
+   note:'Marketing is a $200 tie with Go; the live platform Observer card says $40 — 0.2× Go. This is the clearest “do not trust the table” row.'},
+  {name:'GLM-5.3 Flash', prov:'Z.ai', aa:28, mkt:[3000,6000,'∞'], pUS:[40,6000,'∞'], pIN:[80,6000,'∞'], go:'glm-5.3-flash',
+   note:'Marketing $3,000 vs platform $40 — a 75× gap on the same Observer plan. Hosted by LucentraCode. “Unlimited” at Obsessed, no fair-use threshold.'},
+  {name:'MiniMax M3.1 Flash', prov:'MiniMax', aa:29, mkt:[300,600,1000], pUS:[300,600,1000], pIN:[60,600,1000], go:'minimax-m3.1-flash',
+   note:'Marketing $300 = platform US $300; 15× Go at $10. The clearest positive row, but still a vendor estimate.'},
+  {name:'GPT 6 Luna', prov:'OpenAI', aa:28, mkt:[200,400,800], pUS:[35,400,800], pIN:[40,400,800], go:'gpt-6-luna-lte272k',
+   note:'Marketing $200 vs platform ~$35. Go cap $15; 13.3× at the marketing value, 2.3× at the platform value.'},
+  {name:'GPT 5.6 Luna', prov:'OpenAI', aa:24, mkt:[175,350,800], pUS:[40,350,800], pIN:[35,350,800], go:'gpt-5.6-luna-lte272k',
+   note:'Marketing $175 vs platform ~$40. Go cap $15; 11.7× marketing, 2.7× platform.'},
+  {name:'Kimi K3', prov:'Moonshot', aa:17, mkt:[3000,400,800], pUS:[40,400,800], pIN:[80,400,800], go:'kimi-k3', bug:true,
+   note:'⚠ Observer $3,000 → Operator $400 is a vendor bug. Platform says ~$40. Excluded from value math. Go AA 17 is low-effort-only.'},
+
+  /* Lucentra-only */
+  {name:'Claude Opus 5.5', prov:'Anthropic', aa:59, mkt:[35,70,170], pUS:[10,70,170], pIN:[7,70,170], go:null,
+   note:'Highest intelligence; smallest allowance. Marketing $35, platform US $10, platform IN $7/week — a 5× gap.'},
+  {name:'GPT 6 Astra', prov:'OpenAI', aa:57, mkt:[300,600,1000], pUS:[40,600,1000], pIN:[60,600,1000], go:null,
+   note:'AA 57 for GPT-6 Astra; GPT-6.2 Astra is 62. Marketing $300 vs platform $40–60. SKU ambiguous.'},
+  {name:'GPT 6.1 SOL', prov:'OpenAI', aa:55, mkt:[300,600,1000], pUS:[null,600,1000], pIN:[60,600,1000], go:null,
+   note:'AA 55 frontier OpenAI. Marketing $300, platform US “Varies”, IN $60/week.'},
+  {name:'GPT-6.1 Terra', prov:'OpenAI', aa:51, mkt:[200,500,1000], pUS:[200,500,1000], pIN:[50,500,1000], go:null,
+   note:'AA 51; ties Go’s Argon ceiling. Marketing $200 = platform US $200; IN $50/week.'},
+  {name:'GPT 6 SOL', prov:'OpenAI', aa:44, mkt:[200,400,800], pUS:[35,400,800], pIN:[40,400,800], go:null,
+   note:'AA 44; older Sol. Marketing $200 vs platform ~$35–40.'},
+  {name:'Claude Opus 5', prov:'Anthropic', aa:null, mkt:[200,400,800], pUS:[10,400,800], pIN:[40,400,800], go:null,
+   note:'Not measured on v5.0.2. Marketing $200 vs platform US $10 — a 20× gap.'},
+  {name:'Claude Opus 4.6', prov:'Anthropic', aa:null, mkt:[200,400,800], pUS:[40,400,800], pIN:[40,400,800], go:null,
+   note:'Not measured on v5.0.2. Marketing $200 vs platform ~$40.'},
+  {name:'GPT 5.4', prov:'OpenAI', aa:null, mkt:[117,233,566], pUS:[33,233,566], pIN:[23,233,566], go:null,
+   note:'Not measured on v5.0.2. The lowest frontier marketing allowance at $10.'},
+  {name:'Gemini 3.8 Flash', prov:'Google', aa:null, mkt:[200,400,800], pUS:[null,400,800], pIN:[40,400,800], go:null,
+   note:'Not Go’s Gemini 4 Argon; unmeasured. Marketing $200, platform US “Varies”.' },
+  {name:'GPT 5.6 Sol', prov:'OpenAI', aa:null, mkt:[null,175,425], pUS:[25,175,425], pIN:[null,175,425], go:null,
+   note:'Platform-only; Observer says “varies”. Not on the public /models chart.'},
+  {name:'DeepSeek V4 Flash', prov:'DeepSeek', aa:null, mkt:[200,400,800], pUS:[40,400,800], pIN:[40,400,800], go:null,
+   note:'Retired upstream; superseded by V4.1 Flash. Marketing $200 vs platform ~$40.'}
+];
+
+const GO_ONLY = [
+  {id:'minimax-m4', note:'AA 47 — the biggest loss. 951 req/mo at a $15 cap, 1M ctx, 150 tok/s, ZDR. Go’s premium value anchor.'},
+  {id:'qwen4-max', note:'AA 43; 984k ctx; 443 req/mo. Visual/agentic Qwen lane; no Lucentra equivalent.'},
+  {id:'glm-5.4', note:'AA 42; 237 req/mo at $15. New Dec 3; capacity-poor next to Qwen4 Max.'},
+  {id:'step-5-preview', note:'AA 40 after the Nov 30 re-release; 562 req/mo; vision + 1M ctx.'},
+  {id:'muse-spark-1.3', note:'AA 37; 65,562 req/mo — but trains on data. Design/general lane, non-client only.'},
+  {id:'grok-4.7-lte200k', note:'AA 35; 128 req/mo. Expensive consult lane; ZDR disables stateful features.'},
+  {id:'hy4-ga', note:'AA 35; 4,383 req/mo at $60. Cheap Tencent lane, ZDR.'},
+  {id:'qwen3.8-max', note:'AA 34; 232 req/mo. OSWorld #1 (earlier pass) — visual QA/Playwright lane.'},
+  {id:'mimo-v2.6-pro', note:'AA 30; 5,167 req/mo at $15. Cheap ZDR reasoning; native omni input.'},
+  {id:'qwen3.8-flash', note:'AA 28; 5,690 req/mo at $30. Bulk vision lane.'},
+  {id:'mimo-v2.6-flash', note:'AA 27; 46,830 req/mo at $60. Cheapest AA task cost; omni input.'},
+  {id:'hy4-flash', note:'AA 24; 91,285 req/mo at $100. The highest-capacity paid lane on Go.'},
+  {id:'deepseek-v4-pro', note:'AA 23; 1,776 req/mo. Legacy; retired upstream but still listed.'},
+  {id:'minimax-m3-lte512k', note:'AA 19; 4,081 req/mo. Superseded by M4/M3.1.'},
+  {id:'hy3', note:'Unmeasured; 7,173 req/mo at $60. Cheap open-weights lane.'},
+  {id:'hy4-preview', note:'Unmeasured; 2,191 req/mo at $30. Separate SKU from Hy4 GA.'},
+  {id:'longcat-2.5', note:'Unmeasured; 18,547 req/mo at $60. China-hosted; needs Regions=Global.'},
+  {id:'qwen3.7-plus-lte256k', note:'Unmeasured; 4,409 req/mo at $60. Legacy Qwen tier.'},
+  {id:'muse-spark-1.2', note:'Unmeasured; 65,562 req/mo at $60. Previous Contributor; trains.'}
+];
+
+function lucFind(id){ return MODELS.find(m=>m.id===id)||null; }
+function lucPct(x){ return (x*100).toFixed(x>=10?0:1)+'%'; }
+function lucCap(n){
+  if(n==null||!isFinite(n)) return '—';
+  if(n>=1e6) return '~'+(n/1e6).toFixed(2)+'M';
+  if(n>=1e4) return '~'+Math.round(n/1e3)+'k';
+  if(n>=1e3) return '~'+(n/1e3).toFixed(1)+'k';
+  return String(Math.round(n));
+}
+function lucD(n,prefix){
+  if(n==null) return '—';
+  if(n==='∞') return '∞';
+  const p=prefix==null?'~$':prefix;
+  return p+n.toLocaleString('en-US');
+}
+function lucInr(n){ return n==null?'—':'₹'+n.toLocaleString('en-US',{maximumFractionDigits:n<10?2:0}); }
+
+function lucStats(){
+  return LUCENTRA_ROSTER.map(r=>{
+    const m=r.go?lucFind(r.go):null;
+    const per=m?perExact(m):null;
+    const aa=r.aa!=null?r.aa:(m?m.aa:null);
+    const goReq=(m&&per)?m.cap.go/per:null;
+    const poolReq=per?LUC_POOL/per:null;
+    const mktReq=(per&&typeof r.mkt[0]==='number')?r.mkt[0]/per:null;
+    const pUSReq=(per&&typeof r.pUS[0]==='number')?r.pUS[0]/per:null;
+    const pINReq=(per&&typeof r.pIN[0]==='number')?r.pIN[0]*4.33/per:null;
+    const goCost=goReq?10/goReq*1000:null;
+    const poolCost=poolReq?10/poolReq*1000:null;
+    const mktCost=mktReq?10/mktReq*1000:null;
+    const face=(typeof r.mkt[0]==='number')?r.mkt[0]/10:null;
+    const aa100=(aa!=null&&typeof r.mkt[0]==='number')?aa*100/r.mkt[0]:null;
+    return {r,m,per,aa,go:r.go,goReq,poolReq,mktReq,pUSReq,pINReq,goCost,poolCost,mktCost,face,aa100,
+      aaGo:(aa!=null&&goCost)?aa*1000/(goCost*LUC_INR):null,
+      aaPool:(aa!=null&&poolCost)?aa*1000/(poolCost*LUC_INR):null,
+      aaMkt:(aa!=null&&mktCost)?aa*1000/(mktCost*LUC_INR):null};
+  });
+}
+
+function renderLucentra(){
+  const stats=lucStats();
+
+  /* common table: four numbers per model */
+  const common=stats.filter(s=>s.go);
+  document.getElementById('luc-common-body').innerHTML=common.map(s=>{
+    const m=s.m;
+    return '<tr>'+
+      '<td class="name">'+esc(s.r.name)+' <span class="chip chip-legacy">'+esc(s.r.prov)+'</span></td>'+
+      '<td class="num" data-sort="'+(s.aa==null?-1:s.aa)+'">'+(s.aa==null?'—':s.aa)+'</td>'+
+      '<td class="num">$'+m.cap.go+'</td>'+
+      '<td class="num">'+lucD(LUC_POOL,'$')+'</td>'+
+      '<td class="num">'+lucD(s.r.mkt[0],'$')+'</td>'+
+      '<td class="num">'+(s.r.pUS[0]==null?'<span class="chip chip-unmeas">Varies</span>':lucD(s.r.pUS[0]))+'</td>'+
+      '<td class="num">'+(s.r.pIN[0]==null?'<span class="chip chip-unmeas">Varies</span>':lucD(s.r.pIN[0])+'<span class="small">/wk</span>')+'</td>'+
+      '<td class="note">'+esc(s.r.note)+'</td>'+
+    '</tr>';
+  }).join('');
+
+  /* mobile cards — same four numbers, readable at 390px */
+  document.getElementById('luc-common-cards').innerHTML=common.map(s=>{
+    const m=s.m;
+    const vals=s.r.bug?[]:[s.poolReq/s.goReq,s.mktReq/s.goReq];
+    if(!s.r.bug && s.pUSReq) vals.push(s.pUSReq/s.goReq);
+    const lo=vals.length?Math.min(...vals):null;
+    const hi=vals.length?Math.max(...vals):null;
+    const range=lo==null?'bug':(Math.abs(hi-lo)<0.05?lo.toFixed(1)+'×':lo.toFixed(1)+'×–'+hi.toFixed(1)+'×');
+    return '<div class="luc-card">'+
+      '<div class="lc-top"><span class="lc-name">'+esc(s.r.name)+'</span><span class="lc-aa">AA '+(s.aa==null?'—':s.aa)+'</span></div>'+
+      '<div class="lc-metrics">'+
+        '<div class="lc-metric">Go $10<b>$'+m.cap.go+'</b></div>'+
+        '<div class="lc-metric">Pool 1:1<b>$'+LUC_POOL+'</b></div>'+
+        '<div class="lc-metric">Marketing<b>'+lucD(s.r.mkt[0],'$')+'</b></div>'+
+        '<div class="lc-metric">Platform US<b>'+(s.r.pUS[0]==null?'Varies':lucD(s.r.pUS[0]))+'</b></div>'+
+        '<div class="lc-metric">Platform IN<b>'+(s.r.pIN[0]==null?'Varies':lucD(s.r.pIN[0])+'/wk')+'</b></div>'+
+        '<div class="lc-metric">Value vs Go<b>'+range+'</b></div>'+
+      '</div>'+
+      '<div class="lc-note">'+esc(s.r.note)+'</div>'+
+    '</div>';
+  }).join('');
+
+  /* month coverage */
+  const monthIds=['deepseek-v4.1-flash','glm-5.3-flash','minimax-m3.1-flash','gemini-4-argon','kimi-k3.1-pro'];
+  document.getElementById('luc-month-body').innerHTML=monthIds.map(id=>{
+    const s=stats.find(x=>x.go===id); if(!s) return '';
+    const g=s.goReq/MONTH_REQ, p=s.poolReq/MONTH_REQ, k=s.mktReq?s.mktReq/MONTH_REQ:null;
+    const f=(x)=>x==null?'—':(x>=1?'<b>'+x.toFixed(2)+'×</b>':'<b>'+lucPct(x)+'</b>');
+    const read=(x)=>x>=1?'covers':'short';
+    return '<tr>'+
+      '<td class="name">'+esc(s.r.name)+'</td>'+
+      '<td class="num">'+f(g)+'</td>'+
+      '<td class="num">'+f(p)+'</td>'+
+      '<td class="num">'+f(k)+'</td>'+
+      '<td class="note">Go '+read(g)+'; pool '+read(p)+'; marketing '+(k==null?'unknown':read(k))+'.</td>'+
+    '</tr>';
+  }).join('');
+
+  /* Lucentra-only */
+  document.getElementById('luc-only-body').innerHTML=stats.filter(s=>!s.go).map(s=>{
+    const mkt=s.r.mkt[0], pUS=s.r.pUS[0], pIN=s.r.pIN[0];
+    return '<tr>'+
+      '<td class="name">'+esc(s.r.name)+' <span class="chip chip-legacy">'+esc(s.r.prov)+'</span></td>'+
+      '<td class="num" data-sort="'+(s.aa==null?-1:s.aa)+'">'+(s.aa==null?'—':s.aa)+'</td>'+
+      '<td class="num">'+lucD(mkt,'$')+'</td>'+
+      '<td class="num">'+(pUS==null?'<span class="chip chip-unmeas">Varies</span>':lucD(pUS))+'</td>'+
+      '<td class="num">'+(pIN==null?'<span class="chip chip-unmeas">Varies</span>':lucD(pIN)+'<span class="small">/wk</span>')+'</td>'+
+      '<td class="num">'+(s.face?s.face.toFixed(1)+'×':'—')+'</td>'+
+      '<td class="num">'+(s.aa100?s.aa100.toFixed(0):'—')+'</td>'+
+      '<td class="note">'+esc(s.r.note)+'</td>'+
+    '</tr>';
+  }).join('');
+
+  /* Go-only */
+  document.getElementById('go-only-body').innerHTML=GO_ONLY.map(g=>{
+    const m=lucFind(g.id); if(!m) return '';
+    const per=perExact(m);
+    const req=m.cap.go==='∞'?Infinity:(per?m.cap.go/per:null);
+    const cost=req===Infinity?0:(req?10/req*1000:null);
+    const aa=m.aa;
+    const aaRupee=aa!=null&&cost?aa*1000/(cost*LUC_INR):null;
+    return '<tr>'+
+      '<td class="name">'+esc(m.name)+' <span class="chip chip-legacy">'+esc(m.prov)+'</span></td>'+
+      '<td class="num" data-sort="'+(aa==null?-1:aa)+'">'+(aa==null?'<span class="chip chip-unmeas">not measured</span>':aa)+'</td>'+
+      '<td class="num">'+(m.cap.go==='∞'?'∞':'$'+m.cap.go)+'</td>'+
+      '<td class="num">'+(req===Infinity?'∞':(req?lucCap(req):'—'))+'</td>'+
+      '<td class="num">'+(cost?lucInr(cost*LUC_INR):'—')+'</td>'+
+      '<td class="num">'+(aaRupee?lucCap(aaRupee):'—')+'</td>'+
+      '<td class="note">'+esc(g.note)+'</td>'+
+    '</tr>';
+  }).join('');
+}
+
+/* ---------- Lucentra charts ---------- */
+function lucChart(id){
+  const svg=document.getElementById(id); if(!svg) return null;
+  svg.innerHTML=''; return svg;
+}
+function lucGrid(svg,L,R,T,B,min,max,ticks,fmtTick,xTitle){
+  const lgMin=Math.log10(min), lgMax=Math.log10(max);
+  const xs=v=>L+(Math.log10(Math.max(v,min))-lgMin)/(lgMax-lgMin)*(R-L);
+  ticks.forEach(v=>{
+    const x=xs(v);
+    svgEl('line',{x1:x,y1:T-8,x2:x,y2:B+6,class:'gridline-soft'},svg);
+    axisText(svg,x,B+22,fmtTick(v));
+  });
+  if(xTitle) axisText(svg,(L+R)/2,B+44,xTitle,'middle','axis-title');
+  return xs;
+}
+function lucBarLabel(svg,x,y,w,txt,inside){
+  const t=svgEl('text',{x:inside?x+w-8:x+w+6,y:y,class:'lbl-strong','text-anchor':inside?'end':'start'},svg);
+  if(inside) t.setAttribute('fill','#fff');
+  t.textContent=txt; return t;
+}
+
+/* 1 — marketing vs platform */
+function drawLucentraDiscrepancy(){
+  const svg=lucChart('chart-luc-discrepancy'); if(!svg) return;
+  const rows=lucStats().filter(s=>s.go&&s.r.mkt[0]!=null).sort((a,b)=>b.aa-a.aa);
+  const W=1000,L=240,R=940,T=34;
+  const rowH=54, B=T+rows.length*rowH;
+  const min=1,max=5000;
+  const xs=lucGrid(svg,L,R,T,B,min,max,[1,10,100,1000,5000],
+    v=>v>=1000?'$'+(v/1000)+'k':'$'+v,'Model-equivalent dollars at Observer (log scale)');
+  rows.forEach((s,i)=>{
+    const y=T+i*rowH;
+    const lb=svgEl('text',{x:L-14,y:y+22,class:'lbl','text-anchor':'end'},svg);
+    lb.textContent=s.r.name;
+    const series=[
+      {v:s.r.mkt[0],fill:CLR.accent,label:'Marketing'},
+      {v:s.r.pUS[0],fill:CLR.frontier,label:'Platform US'},
+      {v:s.r.pIN[0],fill:cssVar('--amber'),label:'Platform IN'}
+    ];
+    series.forEach((d,j)=>{
+      if(d.v==null) return;
+      const w=Math.max(xs(d.v)-L,2);
+      const bar=svgEl('rect',{x:L,y:y+j*15,width:w,height:11,rx:2,fill:d.fill,class:'bar',opacity:.92},svg);
+      hot(svg,bar,esc(s.r.name)+' — '+d.label,lucD(d.v,d.label==='Marketing'?'$':'~$')+' model-equivalent'+(d.label==='Platform IN'?' per 7 days':' monthly'));
+      lucBarLabel(svg,L,y+9+j*15,w,lucD(d.v,d.label==='Marketing'?'$':'~$'),w>R-L-70);
+    });
+  });
+}
+
+/* 2 — capacity at $10 */
+function drawLucentraCapacity(){
+  const svg=lucChart('chart-luc-capacity'); if(!svg) return;
+  const rows=lucStats().filter(s=>s.go&&!s.r.bug&&s.goReq&&s.poolReq&&s.mktReq).sort((a,b)=>b.aa-a.aa);
+  const W=1000,L=240,R=940,T=34;
+  const rowH=48, B=T+rows.length*rowH;
+  const xs=lucGrid(svg,L,R,T,B,100,2e6,[100,1000,10000,100000,1000000],
+    v=>v>=1e6?'1M':v>=1e3?(v/1e3)+'k':String(v),'Monthly requests at $10 (log scale)');
+  rows.forEach((s,i)=>{
+    const y=T+i*rowH;
+    const lb=svgEl('text',{x:L-14,y:y+20,class:'lbl','text-anchor':'end'},svg);
+    lb.textContent=s.r.name;
+    const series=[
+      {v:s.goReq,fill:CLR.frontier,label:'Go'},
+      {v:s.poolReq,fill:cssVar('--green'),label:'Pool 1:1'},
+      {v:s.mktReq,fill:CLR.accent,label:'Marketing'}
+    ];
+    series.forEach((d,j)=>{
+      const w=Math.max(xs(d.v)-L,2);
+      const bar=svgEl('rect',{x:L,y:y+j*14,width:w,height:10,rx:2,fill:d.fill,class:'bar',opacity:.92},svg);
+      hot(svg,bar,esc(s.r.name)+' — '+d.label,lucCap(d.v)+' req/mo · '+(d.label==='Go'?'$'+s.m.cap.go+' cap':lucD(d.label==='Marketing'?s.r.mkt[0]:LUC_POOL)));
+      lucBarLabel(svg,L,y+8+j*14,w,lucCap(d.v),w>R-L-76);
+    });
+  });
+  const xm=xs(MONTH_REQ);
+  svgEl('line',{x1:xm,y1:T-14,x2:xm,y2:B+6,stroke:cssVar('--amber'),'stroke-width':2,'stroke-dasharray':'5 4'},svg);
+  const tm=axisText(svg,xm,T-22,'your measured month · 38,541','middle','annot');
+  tm.setAttribute('fill',cssVar('--amber'));
+}
+
+/* 3 — cost per 1,000 */
+function drawLucentraCost(){
+  const svg=lucChart('chart-luc-cost'); if(!svg) return;
+  const rows=lucStats().filter(s=>s.go&&!s.r.bug&&s.goCost&&s.poolCost&&s.mktCost).sort((a,b)=>b.aa-a.aa);
+  const W=1000,L=240,R=940,T=34;
+  const rowH=48, B=T+rows.length*rowH;
+  const xs=lucGrid(svg,L,R,T,B,0.1,10000,[0.1,1,10,100,1000,10000],
+    v=>v>=1000?'₹'+(v/1000)+'k':'₹'+v,'₹ per 1,000 heavy requests (log scale)');
+  rows.forEach((s,i)=>{
+    const y=T+i*rowH;
+    const lb=svgEl('text',{x:L-14,y:y+20,class:'lbl','text-anchor':'end'},svg);
+    lb.textContent=s.r.name;
+    const series=[
+      {v:s.goCost,fill:CLR.frontier,label:'Go'},
+      {v:s.poolCost,fill:cssVar('--green'),label:'Pool 1:1'},
+      {v:s.mktCost,fill:CLR.accent,label:'Marketing'}
+    ];
+    series.forEach((d,j)=>{
+      const w=Math.max(xs(d.v*LUC_INR)-L,2);
+      const bar=svgEl('rect',{x:L,y:y+j*14,width:w,height:10,rx:2,fill:d.fill,class:'bar',opacity:.92},svg);
+      hot(svg,bar,esc(s.r.name)+' — '+d.label,lucInr(d.v*LUC_INR)+' per 1,000 requests');
+      lucBarLabel(svg,L,y+8+j*14,w,lucInr(d.v*LUC_INR),w>R-L-76);
+    });
+  });
+}
+
+/* 4 — AA per rupee */
+function drawLucentraAA(){
+  const svg=lucChart('chart-luc-aa'); if(!svg) return;
+  const rows=lucStats().filter(s=>s.go&&!s.r.bug&&s.aaGo&&s.aaPool&&s.aaMkt).sort((a,b)=>b.aaMkt-a.aaMkt);
+  const W=1000,L=240,R=940,T=34;
+  const rowH=48, B=T+rows.length*rowH;
+  const xs=lucGrid(svg,L,R,T,B,10,100000,[10,100,1000,10000,100000],
+    v=>v>=1000?(v/1000)+'k':String(v),'AA points per ₹1,000 of request spend (log scale)');
+  rows.forEach((s,i)=>{
+    const y=T+i*rowH;
+    const lb=svgEl('text',{x:L-14,y:y+20,class:'lbl','text-anchor':'end'},svg);
+    lb.textContent=s.r.name;
+    const series=[
+      {v:s.aaGo,fill:CLR.frontier,label:'Go'},
+      {v:s.aaPool,fill:cssVar('--green'),label:'Pool 1:1'},
+      {v:s.aaMkt,fill:CLR.accent,label:'Marketing'}
+    ];
+    series.forEach((d,j)=>{
+      const w=Math.max(xs(d.v)-L,2);
+      const bar=svgEl('rect',{x:L,y:y+j*14,width:w,height:10,rx:2,fill:d.fill,class:'bar',opacity:.92},svg);
+      hot(svg,bar,esc(s.r.name)+' — '+d.label,lucCap(d.v)+' AA·req per ₹1,000 · AA '+s.aa);
+      lucBarLabel(svg,L,y+8+j*14,w,lucCap(d.v),w>R-L-76);
+    });
+  });
+}
+
+
 document.addEventListener('DOMContentLoaded',()=>{
   loadColors();
   renderRoster();
@@ -4289,11 +4950,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   renderPlanMath();
   renderBench();
   renderFrontier();
+  renderLucentra();
   clampMobileNotes();
 
   /* default sorts: models AA desc · money pts/$ desc (pts/$ is column 5 — Verdict rides at 2) */
   markDefaultSort('tbl-roster',2,'desc');
   markDefaultSort('tbl-money',5,'desc');
+  markDefaultSort('tbl-luc-common',2,'desc');
 
   document.querySelectorAll('table.tbl').forEach(wireSort);
   wireFilter('filter-roster','tbl-roster');

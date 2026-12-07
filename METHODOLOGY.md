@@ -43,6 +43,7 @@ Derived quantities: `$/req = (in·pi + out·po + cacheRead·pcr + write·pcw)/10
 - **Never invent numbers.** Unmeasured models are marked unmeasured; silent page removals are stated as exactly that (e.g. "GLM-5.3-Flash Free is in neither the free list nor the deprecated table — the page is silent").
 - **Never carry a data-policy claim forward.** Retention/training terms are re-read every cycle (Argon went Contributor → ZDR → 55-day across three refreshes).
 - **Never mix scales or scopes.** Heavy-mix columns stay labeled heavy; second-account rows aged out of the window are dropped with scope notes, not silently merged.
+- **Vendor estimates are labeled, never promoted to measurements.** The LucentraCode comparison shows the 20× pool as verified, but its per-model “model-equivalent” figures as scenarios (pool 1:1 / marketing / live platform). When the vendor’s own pages disagree by up to 75×, the contradiction is the finding — not a capacity number.
 - **Stale is labeled, not deleted.** Dated refresh sections stay in place so any figure can be traced to its basis.
 
 ## 5. Verification gates (must pass before any commit)
@@ -80,4 +81,4 @@ Derived quantities: `$/req = (in·pi + out·po + cacheRead·pcr + write·pcw)/10
 
 ---
 
-*Process history: three parallel research waves (Oct 1) → India/Go-vs-direct/plan-value add-ons (Oct 25) → AA v5.0.1 re-baseline + measured-profile value math + site rebuild (Nov 17) → motion/scaling pass + dual QA gates formalized (Nov 18) → v5.0.2 re-baseline + roster churn (Nov 27) → **Dec 6: MiniMax M4 + GLM-5.4 + SubQ, K3.1 Pro $60 / Argon $15 cap reset, Step 5 AA 40, usage re-pull 38,541 req / $81.34**. See [RESEARCH-GUIDE.md](./RESEARCH-GUIDE.md) for the per-cycle log and agent prompts.*
+*Process history: three parallel research waves (Oct 1) → India/Go-vs-direct/plan-value add-ons (Oct 25) → AA v5.0.1 re-baseline + measured-profile value math + site rebuild (Nov 17) → motion/scaling pass + dual QA gates formalized (Nov 18) → v5.0.2 re-baseline + roster churn (Nov 27) → **Dec 6: MiniMax M4 + GLM-5.4 + SubQ, K3.1 Pro $60 / Argon $15 cap reset, Step 5 AA 40, usage re-pull 38,541 req / $81.34**. → **Dec 7: LucentraCode vs OpenCode Go stress test — 20× pool verified, per-model marketing vs platform gap up to 75×, no-switch verdict.** See [RESEARCH-GUIDE.md](./RESEARCH-GUIDE.md) for the per-cycle log and agent prompts.*
