@@ -337,3 +337,30 @@ Model choice dominates the burn rate. At the benchmark’s short-prompt costs:
 **Verdict:** on the only user-facing meter, the Observer allowance is **$1.00**, not **$200** — a **200× gap**. The vendor’s “internal … not an invoice” wording leaves room for a separate credit pool, but no such pool, ledger, or conversion is exposed. Until the vendor reconciles the marketing pool, the ~$40 platform card, and the **$1.00** dashboard meter, the enforceable limit is the $1.00. This is a **material misrepresentation on the available evidence**, not a settled fraud finding.
 
 **Caveat:** the 231-request mix includes the 53 benchmark requests; a pure DeepSeek-heavy month may have a lower average. The dashboard’s own `settled_cost_usd` and `percent_used` are the authoritative meter for this period.
+
+### 11.7 Is the $1 internal meter equal to $1 of API list cost?
+
+**No.** The gateway’s `usage.cost` is a wholesale/internal cost, not the published official API price. For the confirmed 231-request session (26,716,323 input; 23,974,144 cached; 261,848 output):
+
+| Basis | Cost for the 231 requests | vs internal | $1 of this basis buys |
+|---|---:|---:|---:|
+| Gateway internal `usage.cost` | **$0.04137** | 1× | **5,583 requests** |
+| Wholesale `min_ask` (cache 0–20%) | $0.028–$0.064 | 0.7–1.6× | ~3,600–8,100 |
+| **Official list (cache 0–20%)** | **$0.568–$1.288** | **13.7–31.1×** | ~180–400 |
+| Direct API at official list | same as above | — | ~180–400 |
+| Advertised $200 pool (internal) | $200 | 200× | ~1.1M |
+| Marketing DeepSeek $3,000 | $3,000 | 3,000× | ~16.8M |
+
+The 10%-cache mid-case: official list **$0.928** (22.4× internal); `min_ask` **$0.046** (1.12×). So **$1 internal ≈ $14–$31 of official-list DeepSeek usage**, or roughly **$1 of wholesale `min_ask` usage**.
+
+Per-model, the internal-to-official ratio is not constant: ~**2×** for GPT 5.4, ~**3–7×** for Claude/GPT premium, ~**8×** for DeepSeek V4.1 Flash, ~**50–59×** for hosted GLM 5.3 / Kimi K3. The internal cost tracks the **`min_ask` wholesale array** (mostly 0.9–1.7×; hosted floors can be higher), not the official list.
+
+**Direct API and Go:**
+
+- **Direct DeepSeek API at official list:** ~**$0.57–$1.29** for the same 231 requests. **$10 buys ~1,800–4,000 requests** at this profile. The Lucentra **$1 internal** meter buys **5,583** — ~**1.4–3.1×** direct list, not 20×/200×.
+- **OpenCode Go $10:** the measured DeepSeek cap covers **~45,382 requests/month** (repo Dec 6 profile; ~$100 cap at $0.002204/req). At the current Lucentra mix, the **$1 meter covers 5,583**; Go covers **~8.1×** more requests per $10. Lucentra’s internal per-request cost is ~12× cheaper, but the plan gives **$1 of allowance** vs Go’s ~**$100 DeepSeek cap** — the cap, not the unit cost, is the constraint.
+- If the **$200 pool were the real allowance**, it would cover ~1.1M requests (~24.6× Go); the marketing $3,000 would cover ~16.8M (~370× Go). Neither is the dashboard meter.
+
+**The 15× coincidence:** $3,000 marketing ÷ $200 pool = **15×**, in the same range as the official/internal multiplier for the DeepSeek mix (13.7–31.1×). That is consistent with the per-model “model-equivalent” dollars being the **official-list equivalent of the $200 internal pool**, not a separate $3,000 credit. If so, marketing and pool can be reconciled — but the dashboard still shows a **$1 internal meter**, not the $200 pool, and does not show the conversion. Until it does, the $1 meter is the enforceable limit.
+
+**Bottom line:** the $1 internal meter is **not** $1 of advertised API costing. It is ~$1 of wholesale `min_ask`; at official list it is worth ~**$14–$31** for your DeepSeek-heavy profile. The $200 pool is **200×** the meter. On the cheapest $10 plan, Go’s measured cap covers ~**8×** more requests than the $1 meter; only the unverified $200 pool would make Lucentra the capacity winner.

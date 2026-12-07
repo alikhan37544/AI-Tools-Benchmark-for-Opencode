@@ -1332,6 +1332,24 @@ p.prose .chip{white-space:normal}
     <p><b>Verdict:</b> on the only user-facing meter, the allowance is <b>$1.00</b>, not <b>$200</b>. That is a material misrepresentation unless the vendor publishes the missing credit→meter conversion. The $1 meter is the enforceable limit today.</p>
   </div>
 
+  <div class="card warn">
+    <h3 class="card-title">Is $1 internal = $1 of API cost? No — it is wholesale</h3>
+    <p>For the confirmed 231-request session (26.7M input / 24.0M cached / 262k output), the gateway’s internal cost is <b>$0.04137</b>. The same tokens at the <b>official list</b> cost <b>$0.568–$1.288</b> (13.7–31.1× internal); at the wholesale <code>min_ask</code> they cost <b>$0.028–$0.064</b> (~0.7–1.6×). So <b>$1 internal ≈ $14–$31 of official-list DeepSeek usage</b>, not $1.</p>
+    <div class="tblwrap"><table class="tbl">
+      <thead><tr><th scope="col">Basis</th><th scope="col">231 requests</th><th scope="col">vs internal</th><th scope="col">$1 buys</th></tr></thead>
+      <tbody>
+        <tr><td class="name">Gateway internal</td><td><b>$0.04137</b></td><td>1×</td><td><b>5,583 req</b></td></tr>
+        <tr><td class="name">Wholesale min_ask</td><td>$0.028–$0.064</td><td>0.7–1.6×</td><td>~3,600–8,100</td></tr>
+        <tr><td class="name">Official list</td><td><b>$0.568–$1.288</b></td><td><b>13.7–31.1×</b></td><td>~180–400</td></tr>
+        <tr><td class="name">Direct API $10</td><td>—</td><td>—</td><td>~1,800–4,000</td></tr>
+        <tr><td class="name">OpenCode Go $10</td><td>—</td><td>—</td><td><b>~45,382/mo</b></td></tr>
+        <tr><td class="name">Advertised $200 pool</td><td>$200</td><td>200×</td><td>~1.1M</td></tr>
+        <tr><td class="name">Marketing DeepSeek $3,000</td><td>$3,000</td><td>3,000×</td><td>~16.8M</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Direct/Go read:</b> $10 of direct DeepSeek list buys ~1,800–4,000 requests at this profile; the $1 internal meter buys 5,583. Go’s measured DeepSeek cap covers ~45,382/month — ~<b>8.1×</b> the $1 meter. The 15× ($3,000/$200) is consistent with the per-model marketing figures being the <b>official-list equivalent</b> of the $200 internal pool, but the dashboard still meters <b>$1</b>, not $200.</p>
+  </div>
+
   <div class="card danger">
     <h3 class="card-title">Headline: do not switch on the $3,000 figure</h3>
     <p><b>Advertised:</b> $10 → <b>~$200 credits</b> (exactly 20×, pre-tax) — but the live dashboard meters <b>$1.00</b>, a <b>200× gap</b>. <b>Contradicted:</b> the per-model “model-equivalent” numbers. The marketing table gives GLM-5.3 Flash <b>$3,000</b>; the live platform Observer card gives <b>~$40</b>. DeepSeek V4.1 Flash is <b>$3,000</b> in marketing and <b>“Varies”</b> on the platform. Kimi K3 goes <b>$3,000 → ~$400</b> when you upgrade Observer → Operator. Some Observer cells meet or exceed the $200 pool (Terra $200, K3.1 Pro $200, M3.1 $300), which is impossible if the pool is a hard cap. <b>Treat the per-model dollars as marketing until you have measured one billing cycle.</b></p>
