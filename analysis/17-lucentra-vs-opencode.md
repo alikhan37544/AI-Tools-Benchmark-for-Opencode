@@ -364,3 +364,57 @@ Per-model, the internal-to-official ratio is not constant: ~**2×** for GPT 5.4,
 **The 15× coincidence:** $3,000 marketing ÷ $200 pool = **15×**, in the same range as the official/internal multiplier for the DeepSeek mix (13.7–31.1×). That is consistent with the per-model “model-equivalent” dollars being the **official-list equivalent of the $200 internal pool**, not a separate $3,000 credit. If so, marketing and pool can be reconciled — but the dashboard still shows a **$1 internal meter**, not the $200 pool, and does not show the conversion. Until it does, the $1 meter is the enforceable limit.
 
 **Bottom line:** the $1 internal meter is **not** $1 of advertised API costing. It is ~$1 of wholesale `min_ask`; at official list it is worth ~**$14–$31** for your DeepSeek-heavy profile. The $200 pool is **200×** the meter. On the cheapest $10 plan, Go’s measured cap covers ~**8×** more requests than the $1 meter; only the unverified $200 pool would make Lucentra the capacity winner.
+
+### 11.8 Value lab — highest multiplier, maximum usage, best balance
+
+Medians over the 3 recommended-model passes. Internal = gateway `usage.cost`; official = `official_in/out` on the same tokens (short prompt, no cache). Full table: **[`benchmarks/lucentracode-2026-12-07-value.md`](./benchmarks/lucentracode-2026-12-07-value.md)**.
+
+**Highest official/internal multiplier**
+
+| Model | × official | Internal $/req | Official $/req | AA | req/$1 |
+|---|---:|---:|---:|---:|---:|
+| `cb/kimi-k3` | **58.82×** | $0.000070 | $0.004104 | 17* | 14,333 |
+| `cb/glm-5.3` | **52.52×** | $0.000010 | $0.000525 | 32 | 100,000 |
+| `lucencode/smart-auto` | 10.06× | $0.000010 | $0.000101 | 29 | 100,000 |
+| `cb/minimax-m3.1-flash` | 9.76× | $0.000010 | $0.000098 | 29 | 100,000 |
+| `cb/deepseek-v4.1-flash` | 8.25× | $0.000010 | $0.000082 | 32 | 100,000 |
+| `cx/gpt-6-astra` | 6.67× | $0.000822 | $0.005480 | 57 | 1,217 |
+| `cx/gpt-6-sol` | 6.67× | $0.000164 | $0.001096 | 44 | 6,083 |
+| `cx/gpt-6.1-sol` | 6.67× | $0.000164 | $0.001096 | 55 | 6,083 |
+
+\* Kimi K3’s AA is the low variant; max is unscored, and 2/3 passes hit the 256-token cap. **Highest useful multiplier: GLM 5.3** — 52.5× with AA 32 and 100k req/$1.
+
+**Maximum usage (requests per $1 internal, short prompt)**
+
+| Model | req/$1 | Internal $/req | AA | Total |
+|---|---:|---:|---:|---:|
+| `lucencode/smart-auto` | **100,000** | $0.000010 | 29 | 2.20s |
+| `cb/deepseek-v4.1-flash` | **100,000** | $0.000010 | 32 | 1.90s |
+| `cb/glm-5.3` | **100,000** | $0.000010 | 32 | 2.47s |
+| `cb/minimax-m3.1-flash` | **100,000** | $0.000010 | 29 | 2.03s |
+| `zai/glm-5.3-flash` | **100,000** | $0.000010 | 28 | 3.09s |
+| `cx/gpt-6-luna` | 91,885 | $0.000011 | 28 | 9.90s |
+| `cc/claude-haiku-5-5` | 42,291 | $0.000024 | 37 | 1.15s |
+| `cx/gpt-6.1-terra` | 9,124 | $0.000110 | 51 | 3.47s |
+
+**Best balance — AA vs internal cost (Pareto frontier)**
+
+| Model | AA | Internal $/req | req/$1 | Total | × official |
+|---|---:|---:|---:|---:|---:|
+| `cb/deepseek-v4.1-flash` | 32 | $0.000010 | 100,000 | 1.90s | 8.25× |
+| `cc/claude-haiku-5-5` | 37 | $0.000024 | 42,291 | 1.15s | 4.06× |
+| `cx/gpt-6.1-terra` | 51 | $0.000110 | 9,124 | 3.47s | 5.00× |
+| `cx/gpt-6.1-sol` | 55 | $0.000164 | 6,083 | 3.95s | 6.67× |
+| `cc/claude-opus-5-5` | 59 | $0.000793 | 1,261 | 1.53s | 3.34× |
+
+**Picks by objective:**
+
+| Objective | Pick | Why |
+|---|---|---|
+| **Best balance (quality + usage)** | **GPT 6.1 Terra** | AA 51, 9,124 req/$1, 3.47s, 5.00× — the Pareto knee |
+| **Best speed + quality** | **Claude Sonnet 5.5** | AA 55, 2,982 req/$1, **1.52s**, 5.72× |
+| **Max quality** | **Claude Opus 5.5** | AA 59, 1.53s, 1,261 req/$1 |
+| **Max usage** | **DeepSeek V4.1 Flash** | AA 32, 100,000 req/$1, 1.90s — use Go for bulk |
+| **Highest usable multiplier** | **GLM 5.3** | 52.5×, AA 32, 100,000 req/$1 |
+
+**Bottom line:** the highest *multiplier* is Kimi K3/GLM 5.3, but the highest *value* depends on the objective. **GPT 6.1 Terra** is the best quality/usage balance; **Sonnet 5.5** the best speed/quality; **Opus 5.5** the quality ceiling; **DeepSeek/GLM 5.3** the volume floor. The request/$1 figures are short-prompt indices; the measured real-session capacity is ~5,583 requests/$1.
