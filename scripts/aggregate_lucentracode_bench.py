@@ -92,6 +92,7 @@ def main() -> None:
     dcost = float(after.get("settled_cost_usd") or 0) - float(before.get("settled_cost_usd") or 0)
     dpct = float(after.get("percent_used") or 0) - float(before.get("percent_used") or 0)
     avg = dcost / dreq if dreq else None
+    real_avg = float(after.get("settled_cost_usd") or 0) / (after.get("request_count") or 1)
 
     lines = [
         "# LucentraCode recommended-model benchmark — medians across repeated passes",
@@ -148,8 +149,8 @@ def main() -> None:
         "",
         f"- Marketing Observer pool: **$200**. Dashboard/API cap: **{USD(float(after.get('cost_cap_usd') or 0))}**. "
         "That is a **200× gap** on the only visible meter.",
-        f"- The measured real-session average from the dashboard (173 requests, $0.02878) was **$0.000166/request**; "
-        f"at that mix, $1 covers **~6,000** requests, while $200 would imply **~1.2M**.",
+        f"- The confirmed dashboard after the sweep ({after.get('request_count')} requests, ${after.get('settled_cost_usd')}) is "
+        f"**{USD(real_avg)}/request**; at that mix, $1 covers ~{int(1 / real_avg):,} requests, while $200 would imply ~{int(200 / real_avg):,}.",
         f"- This benchmark’s short-prompt average was **{USD(avg)}/request**; the difference from the real-session "
         "average is context size and cache mix, so use both numbers for different questions.",
         "",

@@ -305,27 +305,27 @@ Scoped to the vendor’s `lucencode_recommended` set + Smart Auto — **not** th
 - **GPT routes are slower:** GPT 6.1 Terra 3.47s, GPT 6 Sol 3.75s, GPT 6.1 Sol 3.95s, GPT 6 Astra 4.41s median — but Astra ranged **3.92–17.91s**, and GPT 6 Luna ranged **9.33–20.50s**. Single-sample numbers are misleading; use the median.
 - **Cost spread is ~85×:** cheap routes ~$0.00001; Opus 5.5 $0.000793, Astra $0.000822, GPT 5.4 $0.000876. At $1, cheap routes cover ~100k requests; the premium routes cover ~1.1k–1.3k.
 - **Kimi K3** completed 2/3 passes; one hit the 256-token cap with 155 reasoning tokens (`finish=length`). The “Reply” column measures completion under the cap, not model quality.
-- **Usage delta (3 passes):** **53 requests**, **$0.011298**, **1.13 pp** (3.01% → 4.14%), average **$0.000213/request**. After reload, the dashboard should show **231 requests / 4.14% / $0.04137** (from the screenshot’s 173 / 2.88% / $0.02878).
+- **Usage delta (3 passes):** **53 requests**, **$0.011298**, **1.13 pp** (3.01% → 4.14%), average **$0.000213/request**. Confirmed on the dashboard (8:26 PM): **231 requests / 4.1400% / $0.04137 / 0 in flight** (from the pre-sweep 173 / 2.88% / $0.02878).
 - **Limitations:** 3 passes, not a controlled load test; short non-agentic prompt; TTFT includes reasoning time; the catalog is dynamic; structural limits (32,768 output cap, concrete IDs, 1/3/6 parallel) are unchanged.
 
 Raw data: **[median table](./benchmarks/lucentracode-2026-12-07-recommended-median.md)** · **[pass 1](./benchmarks/lucentracode-2026-12-07-recommended.json)** · **[pass 2](./benchmarks/lucentracode-2026-12-07-recommended-r2.json)** · **[pass 3](./benchmarks/lucentracode-2026-12-07-recommended-r3.json)** · **[pass 1 summary](./benchmarks/lucentracode-2026-12-07-recommended.summary.md)**.
 
 ### 11.6 Advertised vs enforced: the $200 pool vs the $1.00 meter
 
-The dashboard screenshot (Dec 7, 2026) and `/v1/me/usage` agree exactly:
+The dashboard screenshots (Dec 7, 2026 — before and after the sweep) and `/v1/me/usage` agree exactly:
 
-- **173 requests**, **2.88%** used, **$0.02878 settled of $1.00**, period **2026-12-07 → 2026-12-13**.
-- API fields: `cost_cap_usd=1.00000000`, `settled_cost_usd=0.02878236`, `percent_used=2.88`, `input_tokens=26,710,276`, `output_tokens=255,614`, `cached_tokens=23,972,736`.
+- **Before the sweep:** **173 requests**, **2.8800%** used, **$0.02878 settled of $1.00**, period **2026-12-07 → 2026-12-13**.
+- **After the 3-pass recommended sweep (confirmed on the dashboard at 8:26 PM):** **231 requests**, **4.1400%** used, **$0.04137 settled**, **0 in flight**. The benchmark added **53 requests / $0.011298 / 1.13 pp**, average **$0.000213/request**.
+- API fields after the sweep: `cost_cap_usd=1.00000000`, `settled_cost_usd=0.04136942`, `percent_used=4.14`, `request_count=231`, `input_tokens=26,716,323`, `output_tokens=261,848`, `cached_tokens=23,974,144`, `inflight_requests=0`.
 - The dashboard labels the $1.00 an **“Internal model-cost allowance, not an invoice.”** The CLI uses the same wording. The **$200 marketing pool is not visible** in the dashboard or API.
-- After the 3-pass recommended sweep: **231 requests, 4.14%, $0.04137** (from the screenshot’s 173 / 2.88% / $0.02878). The benchmark itself added **53 requests / $0.011298 / 1.13 pp**, average **$0.000213/request**.
 
-| Source | Observer allowance | Requests covered at the measured real-session average |
+| Source | Observer allowance | Requests covered at the confirmed real-session average |
 |---|---:|---:|
-| Marketing `/pricing` | **$200** | ~1.2M |
-| Platform `/plans` (GLM-5.3 Flash) | ~$40/week | ~240k |
-| **Dashboard / API** | **$1.00** | **~6,000** |
+| Marketing `/pricing` | **$200** | ~1.1M |
+| Platform `/plans` (GLM-5.3 Flash) | ~$40/week | ~223k |
+| **Dashboard / API** | **$1.00** | **~5,600** |
 
-At the measured real-session average (`$0.02878236 ÷ 173 = $0.00016637/request`), the **$1.00** meter covers ~**6,000** requests; the advertised **$200** would cover ~**1.2M**. Your measured month (38,541 requests) would cost ~**$6.41** at this average — **6.4× the $1 cap**, while the $200 pool would cover ~**31 months**. At ~1,285 requests/day, the $1 meter lasts about **4.7 days**; the current period is **6 days**.
+At the confirmed real-session average (`$0.04136942 ÷ 231 = $0.00017909/request`), the **$1.00** meter covers ~**5,600** requests; the advertised **$200** would cover ~**1.1M**. Your measured month (38,541 requests) would cost ~**$6.90** at this average — **6.9× the $1 cap**, while the $200 pool would cover ~**29 months**. At ~1,285 requests/day, the $1 meter lasts about **4.3 days**; the current period is **6 days**.
 
 The benchmark’s short-prompt average was **$0.000213/request** (3 passes, 53 requests); at that mix, $1 covers ~**4,700** requests. The real-session average is the capacity-relevant number; the short-prompt average is the model-comparison number.
 
@@ -336,4 +336,4 @@ Model choice dominates the burn rate. At the benchmark’s short-prompt costs:
 
 **Verdict:** on the only user-facing meter, the Observer allowance is **$1.00**, not **$200** — a **200× gap**. The vendor’s “internal … not an invoice” wording leaves room for a separate credit pool, but no such pool, ledger, or conversion is exposed. Until the vendor reconciles the marketing pool, the ~$40 platform card, and the **$1.00** dashboard meter, the enforceable limit is the $1.00. This is a **material misrepresentation on the available evidence**, not a settled fraud finding.
 
-**Caveat:** the 173-request mix includes premium benchmark calls; a pure DeepSeek-heavy month may have a lower average. The dashboard’s own `settled_cost_usd` and `percent_used` are the authoritative meter for this period.
+**Caveat:** the 231-request mix includes the 53 benchmark requests; a pure DeepSeek-heavy month may have a lower average. The dashboard’s own `settled_cost_usd` and `percent_used` are the authoritative meter for this period.

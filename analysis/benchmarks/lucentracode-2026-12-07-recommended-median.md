@@ -42,7 +42,7 @@ The spread matters: a single sample overstated or understated some routes by sev
 ## Advertised vs enforced
 
 - Marketing Observer pool: **$200**. Dashboard/API cap: **$1.000000**. That is a **200× gap** on the only visible meter.
-- The measured real-session average from the dashboard (173 requests, $0.02878) was **$0.000166/request**; at that mix, $1 covers **~6,000** requests, while $200 would imply **~1.2M**.
+- The confirmed dashboard after the sweep (231 requests, $0.04136942) is **$0.000179/request**; at that mix, $1 covers ~5,583 requests, while $200 would imply ~1,116,766.
 - This benchmark’s short-prompt average was **$0.000213/request**; the difference from the real-session average is context size and cache mix, so use both numbers for different questions.
 
 **Caveats:** three passes per model (not a controlled load test); short non-agentic prompt; TTFT is first content delta; the catalog is dynamic; duplicate routes were excluded by using the vendor `recommended` flag. Cost is gateway-reported `usage.cost`, not the plan’s effective credit burn.
